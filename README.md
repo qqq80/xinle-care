@@ -4,7 +4,7 @@
 
 ## 下载安装
 
-- 最新安装包：打开 [Releases](https://github.com/qqq80/xinle-care/releases/latest) → 下载 `xinle-care-v{版本}.apk`（约 125 KB）
+- 最新安装包：打开 [Releases](https://github.com/qqq80/xinle-care/releases/latest) → 下载 `xinle-care-v{版本}.apk`（约 130 KB）
 - 系统要求：Android 8.0 及以上（minSdk 26，targetSdk 34）
 - 首次安装需在系统设置里允许「安装未知来源应用」
 - **升级请直接覆盖安装，不要先卸载旧版** —— 卸载会清掉本机的经期记录
@@ -19,13 +19,14 @@
 - AI 摘要分析（OpenAI 兼容接口，适配 DeepSeek）
 - 本地存储 + 镜像双写 + 备份恢复
 - 桌面提醒与备份导出
+- 自定义背景图（6 套柔和预设 + 相册自选，可调柔和度）
 
 ## 校验安装包签名
 
 每个正式版都用同一把签名密钥签署，升级能否覆盖安装取决于此。下载 APK 后可以用 Android SDK 的 `apksigner` 核对证书指纹：
 
 ```bash
-apksigner verify --print-certs xinle-care-v1.2.7.apk
+apksigner verify --print-certs xinle-care-v1.2.8.apk
 ```
 
 对得上的证书 SHA-256 指纹应是：
@@ -55,7 +56,7 @@ build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / ap
 环境：Android SDK（build-tools 34.0.0、platforms/android-34）、JDK 8+、Python 3。
 
 ```bash
-VERSION_CODE=20 VERSION_NAME=1.2.7 ./build.sh
+VERSION_CODE=21 VERSION_NAME=1.2.8 ./build.sh
 ```
 
 输出 `鑫乐关心-v{版本}.apk`。首次构建如缺少密钥会自动生成；**官方安装包的签名密钥仅本地备份，不随仓库公开**，要发布可覆盖安装的升级包必须使用自己的原密钥。
@@ -63,10 +64,10 @@ VERSION_CODE=20 VERSION_NAME=1.2.7 ./build.sh
 ## 发布流程
 
 1. 改 `app/assets/yueji.html`（页面与业务逻辑都在这一个文件里）
-2. 升版本号：`VERSION_CODE` **只能单调递增，不能回退**（当前 20），`VERSION_NAME` 同步改成如 `1.2.8`
-3. 构建：`VERSION_CODE=21 VERSION_NAME=1.2.8 ./build.sh`
-4. 校验指纹：`apksigner verify --print-certs 鑫乐关心-v1.2.8.apk`，确认为上面的 `72:F9:…:A2:EF`
-5. 打 tag 并发 Release：tag 用 `v1.2.8`，把 APK 作为附件上传（命名建议 `xinle-care-v1.2.8.apk`）
+2. 升版本号：`VERSION_CODE` **只能单调递增，不能回退**（当前 21），`VERSION_NAME` 同步改成如 `1.2.9`
+3. 构建：`VERSION_CODE=22 VERSION_NAME=1.2.9 ./build.sh`
+4. 校验指纹：`apksigner verify --print-certs 鑫乐关心-v1.2.9.apk`，确认为上面的 `72:F9:…:A2:EF`
+5. 打 tag 并发 Release：tag 用 `v1.2.9`，把 APK 作为附件上传（命名建议 `xinle-care-v1.2.9.apk`）
 6. 升级回归：先装旧版并录入几条记录 → 直接覆盖装新版 → 确认记录、设置、提醒都还在
 
 ## 数据与升级
@@ -83,4 +84,4 @@ VERSION_CODE=20 VERSION_NAME=1.2.7 ./build.sh
 
 ## 当前版本
 
-v1.2.7（versionCode 20）
+v1.2.8（versionCode 21）
