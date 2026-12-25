@@ -2,6 +2,16 @@
 
 个人经期记录 Android 应用。纯原生 WebView 壳 + 单文件 HTML，无 Gradle、无第三方依赖，离线可用。
 
+## 下载安装
+
+- 最新安装包：打开 [Releases](https://github.com/qqq80/xinle-care/releases/latest) → 下载 `xinle-care-v{版本}.apk`（约 125 KB）
+- 系统要求：Android 8.0 及以上（minSdk 26，targetSdk 34）
+- 首次安装需在系统设置里允许「安装未知来源应用」
+- **升级请直接覆盖安装，不要先卸载旧版** —— 卸载会清掉本机的经期记录
+- 换手机或清数据之前：应用内「我的 → 导出备份」存一份 JSON，到新设备「导入备份」恢复（DeepSeek API Key 不会写进备份，需重新填一次）
+
+权限只用三项：联网（仅「洞察」页点生成分析时调用 DeepSeek，其余全部离线）、通知（经期提醒）、开机自启（重启后恢复提醒）。应用关闭了系统云备份（`allowBackup=false`），记录只留在本机。
+
 ## 功能
 
 - 日历记录经期、痛经程度（5 档）、流量（4 档）
@@ -9,6 +19,22 @@
 - AI 摘要分析（OpenAI 兼容接口，适配 DeepSeek）
 - 本地存储 + 镜像双写 + 备份恢复
 - 桌面提醒与备份导出
+
+## 校验安装包签名
+
+每个正式版都用同一把签名密钥签署，升级能否覆盖安装取决于此。下载 APK 后可以用 Android SDK 的 `apksigner` 核对证书指纹：
+
+```bash
+apksigner verify --print-certs xinle-care-v1.2.7.apk
+```
+
+对得上的证书 SHA-256 指纹应是：
+
+```
+72:F9:C9:D7:DA:98:69:3E:54:9C:70:2F:AE:2D:07:DE:63:63:42:D8:DA:F2:EE:BB:7E:D8:EC:87:11:82:A2:EF
+```
+
+证书主题 `CN=Xinle Care, OU=Personal, O=Xinle`，自签名，有效期 2026-11-07 至 2056-10-30。指纹是公开信息，写在这里只为校验来源；签名密钥文件与口令不存放在本仓库，也不随安装包公开。
 
 ## 目录结构
 
@@ -34,12 +60,26 @@ VERSION_CODE=20 VERSION_NAME=1.2.7 ./build.sh
 
 输出 `鑫乐关心-v{版本}.apk`。首次构建如缺少密钥会自动生成；**官方安装包的签名密钥仅本地备份，不随仓库公开**，要发布可覆盖安装的升级包必须使用自己的原密钥。
 
+## 发布流程
+
+1. 改 `app/assets/yueji.html`（页面与业务逻辑都在这一个文件里）
+2. 升版本号：`VERSION_CODE` **只能单调递增，不能回退**（当前 20），`VERSION_NAME` 同步改成如 `1.2.8`
+3. 构建：`VERSION_CODE=21 VERSION_NAME=1.2.8 ./build.sh`
+4. 校验指纹：`apksigner verify --print-certs 鑫乐关心-v1.2.8.apk`，确认为上面的 `72:F9:…:A2:EF`
+5. 打 tag 并发 Release：tag 用 `v1.2.8`，把 APK 作为附件上传（命名建议 `xinle-care-v1.2.8.apk`）
+6. 升级回归：先装旧版并录入几条记录 → 直接覆盖装新版 → 确认记录、设置、提醒都还在
+
 ## 数据与升级
 
 - 数据存 `localStorage['yueji.v1']`，origin 固定 `https://localhost/`
 - 覆盖安装保留数据，**不要卸载后安装**
 - 包名 `com.xinle.care`、签名密钥 `keystore/xinlecare.jks`、origin 三者不可变
 - `keystore/` 务必保持备份，丢失后无法再发布可覆盖安装的升级包
+
+## 许可
+
+个人项目，仅供自用，保留所有权利；未经作者许可请勿二次发布或用于商业用途。
+预测结果基于已记录数据的统计估算，不构成医疗建议或避孕依据。
 
 ## 当前版本
 
