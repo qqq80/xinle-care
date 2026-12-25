@@ -117,18 +117,30 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(Color.parseColor("#fdf7f9"));
         web.addJavascriptInterface(new Bridge(), "YuejiBridge");
         web.setWebChromeClient(new WebChromeClient() {
-            // WebView 默认不会打开系统文件选择器，导入备份需要这一步
+            // WebView 默认不会打开系统文件选择器；按网页 accept 类型区分备份 JSON 与背景图片
             @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb,
                                              FileChooserParams params) {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
                 fileCallback = cb;
+                boolean wantImage = false;
+                String[] accept = params.getAcceptTypes();
+                if (accept != null) {
+                    for (String t : accept) {
+                        if (t != null && t.toLowerCase().contains("image/")) wantImage = true;
+                    }
+                }
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("application/json");
-                i.putExtra(Intent.EXTRA_MIME_TYPES, new String[] { "application/json", "text/plain", "*/*" });
+                if (wantImage) {
+                    i.setType("image/*");
+                    i.putExtra(Intent.EXTRA_MIME_TYPES, new String[] { "image/*" });
+                } else {
+                    i.setType("application/json");
+                    i.putExtra(Intent.EXTRA_MIME_TYPES, new String[] { "application/json", "text/plain", "*/*" });
+                }
                 try {
-                    startActivityForResult(Intent.createChooser(i, "选择备份文件"), REQ_FILE);
+                    startActivityForResult(Intent.createChooser(i, wantImage ? "选择背景图片" : "选择备份文件"), REQ_FILE);
                     return true;
                 } catch (Exception e) {
                     fileCallback = null;
