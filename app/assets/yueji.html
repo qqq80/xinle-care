@@ -6,7 +6,7 @@
 <meta data-page-node-id="zEWCpT5yweiTIkbgXYEwjs" content="yes" name="apple-mobile-web-app-capable">
 <meta data-page-node-id="QOUXFHE0rvrkDknlgL7mlQ" content="月记" name="apple-mobile-web-app-title">
 <meta data-page-node-id="97naAhHxlfNremubRSivUO" content="default" name="apple-mobile-web-app-status-bar-style">
-<meta data-page-node-id="QKgeLRhdaAlUX8KnxiHSm7" content="#F4F6F5" name="theme-color">
+<meta data-page-node-id="QKgeLRhdaAlUX8KnxiHSm7" content="#F5F5F7" name="theme-color">
 <title data-page-node-id="59uETyHdWagAoRAJcoOE0o" data-pnid-children="ppJxf8SfTg7BDfLzTAk7vl">月记 · 她的周期</title>
 <style data-page-node-id="SG5v3KL62QW9e9pEHuzVFe" data-pnid-children="fyYSBHQK5xtcrqOT9QGycr">
 :root{
@@ -78,7 +78,7 @@ body::after{width:320px;height:320px;bottom:60px;right:-130px;background:var(--u
 .bg-layer.show-img-next .bg-img-next{display:block}
 .bg-layer .bg-img-next.in{opacity:1}
 .bg-layer .bg-veil{z-index:1}
-body.bg-custom .card,body.bg-custom .mini,body.bg-custom .care-card,body.bg-custom .stat-box,body.bg-custom .me-nav-item{
+body.bg-custom .card,body.bg-custom .mini-grid,body.bg-custom .care-card,body.bg-custom .stat-row,body.bg-custom .me-nav-list{
   background:rgba(255,255,255,var(--ui-card-alpha,.80));
   backdrop-filter:blur(var(--ui-card-blur,0px));-webkit-backdrop-filter:blur(var(--ui-card-blur,0px))
 }
@@ -601,6 +601,262 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .me-sub-body{display:none}
 .me-sub-body.on{display:block;animation:meSubIn .30s var(--ease-standard) both}
 @keyframes meSubIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   Melody · Miuix 视觉层
+   中性黑白灰 + 单一玫红强调；大标题、大圆角、低对比阴影、毛玻璃胶囊
+   ============================================================ */
+:root{
+  --ui-bg:#F5F5F7; --ui-bg-soft:#EFEFF2;
+  --ui-surface:#FFFFFF; --ui-surface-muted:#F2F2F5;
+  --ui-line:rgba(60,60,67,.09); --ui-line-strong:rgba(60,60,67,.16);
+  --ui-ink:#1C1C1E; --ui-ink-2:#48484A; --ui-ink-3:#8E8E93;
+  --ui-primary:#E64980; --ui-primary-2:#EE8CAE;
+  --ui-primary-strong:#C2255C; --ui-primary-soft:#FCEAF1; --ui-on-primary:#FFFFFF;
+  --ui-gold:#A98A4E; --ui-gold-ink:#6B5A2E;
+  --ui-warn:#C45A4A; --ui-warn-ink:#9C3B2E;
+  --ui-info:#4E6E86; --ui-focus:#C2255C;
+  --ui-alert-soft:#F2F2F5; --ui-alert-ink:#6B5A2E;
+  --ui-radius-sm:12px; --ui-radius-md:18px; --ui-radius-lg:28px;
+  --ui-shadow-sm:0 1px 2px rgba(0,0,0,.03),0 2px 8px rgba(0,0,0,.025);
+  --ui-shadow-md:0 8px 26px rgba(0,0,0,.06);
+  --ui-shadow-card:0 1px 2px rgba(0,0,0,.02),0 8px 24px rgba(0,0,0,.04);
+  --ui-shadow-lg:0 18px 48px rgba(0,0,0,.14);
+  --ui-glass-bg:rgba(255,255,255,.84);
+  --ui-glass-shadow:0 10px 34px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.04);
+  --ui-heat-0:#F2F2F5; --ui-heat-1:#FBE3EC; --ui-heat-2:#F5B3CC; --ui-heat-3:#E64980; --ui-heat-4:#C2255C;
+  --r:28px; --shadow:var(--ui-shadow-card); --shadow-s:var(--ui-shadow-sm);
+}
+body{background:var(--ui-bg);color:var(--ui-ink)}
+body::before,body::after{display:none!important}
+.hero::before,.ai-hero::before,.care-card::before{display:none!important}
+.sec-title::before,.mini::before{display:none!important}
+.btn-primary::after{display:none!important}
+.care-art svg,.ai-orb,.welcome .wl{animation:none!important}
+.ai-orb::after{display:none!important}
+
+/* 页头：Melody 式大标题 */
+.page-head{padding:4px 4px 14px}
+.page-head h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.18;color:var(--ui-ink)}
+.page-head p{margin:5px 0 0;font-size:13px;color:var(--ui-ink-3)}
+
+/* 卡片与分节标题 */
+.card{border-radius:28px;background:var(--ui-surface);box-shadow:var(--ui-shadow-card);padding:20px}
+.card.flat{box-shadow:var(--ui-shadow-card)}
+.sec-title{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ui-ink);gap:0}
+.muted,.tiny{color:var(--ui-ink-3)}
+
+/* 今天 · 主卡 */
+.hero{padding:22px 18px 20px}
+.ring-track{stroke:#EFEFF2;stroke-width:12}
+.ring-prog{stroke:var(--ui-primary);stroke-width:12}
+.ring-num{font-size:62px;font-weight:800;letter-spacing:-.04em;background:none;color:var(--ui-ink);-webkit-text-fill-color:currentColor}
+.ring-unit{font-size:12px;font-weight:600;color:var(--ui-ink-3);margin-top:4px}
+.ring-label{font-size:11px;letter-spacing:.2px;color:var(--ui-ink-3);margin-top:2px}
+.phase-pill{background:var(--ui-surface-muted);color:var(--ui-ink-2);font-weight:600;padding:7px 14px;gap:6px}
+.phase-pill .dot{background:var(--ui-primary)}
+.hero-msg{font-size:13px;color:var(--ui-ink-2)}
+.hero-date{font-size:12px;color:var(--ui-ink-3)}
+
+/* 三列数据合并为一张卡 */
+.mini-grid{background:var(--ui-surface);border-radius:24px;box-shadow:var(--ui-shadow-card);padding:6px 2px;gap:0;margin-bottom:12px}
+.mini{background:transparent;border-radius:0;padding:14px 6px;box-shadow:none;overflow:visible}
+.mini:nth-child(n+2){border-left:1px solid var(--ui-line)}
+.mini b{font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--ui-ink)}
+.mini span{font-size:12px;color:var(--ui-ink-3)}
+
+/* 关怀卡 */
+.care-card{border-radius:24px;box-shadow:var(--ui-shadow-card);padding:16px;gap:14px;min-height:0}
+.care-art{width:52px;height:52px;border-radius:16px;background:var(--ui-primary-soft);color:var(--ui-primary-strong)}
+.care-art svg{width:30px;height:30px}
+.care-greet{font-size:14px;font-weight:700}
+.care-tip{font-size:12.5px;color:var(--ui-ink-2);line-height:1.65;margin-top:4px}
+
+/* 提示条去土橘 */
+.notice{background:var(--ui-surface-muted);border-radius:18px;padding:13px 15px;gap:10px;align-items:center;margin-bottom:12px}
+.notice .ic{width:20px;height:20px;background:transparent;color:var(--ui-ink-3)}
+.notice .ic svg{width:18px;height:18px}
+.notice p{color:var(--ui-ink-2);font-size:12px;line-height:1.6;margin:0}
+
+/* 按钮 */
+.btn{border-radius:999px;font-weight:600;box-shadow:none}
+.btn-primary{background:var(--ui-primary-strong);color:#fff;box-shadow:none}
+.btn-ghost{background:var(--ui-surface-muted);color:var(--ui-ink);box-shadow:none}
+.btn-sm{min-height:38px;padding:9px 16px;font-size:12px}
+
+/* 日历 */
+.cal-hero{align-items:flex-start;padding:4px 4px 14px}
+.cal-hero h2{margin:0;font-size:34px;font-weight:800;letter-spacing:-.035em;color:var(--ui-ink);line-height:1.18}
+.cal-hero .cal-sub{font-size:13px;color:var(--ui-ink-3);margin-top:5px}
+.cal-to-stats{font-size:13px;font-weight:600;color:var(--ui-ink-3);margin-top:12px}
+.cal-to-stats::after{font-size:17px}
+.cal-head{gap:12px;padding:0 0 10px}
+.cal-head b{font-size:15px;font-weight:700;color:var(--ui-ink);letter-spacing:0}
+.nav-btn{border-radius:50%;border:0;background:var(--ui-surface-muted);color:var(--ui-ink-2);width:32px;height:32px;font-size:18px}
+.nav-btn:active{background:#E8E8ED;transform:scale(.92)}
+.cal-week span{font-size:12px;font-weight:500;color:var(--ui-ink-3)}
+.cal-week span.sun{color:var(--ui-ink-3)}
+.cell .num{font-weight:500}
+.cell.is-follicular,.cell.is-luteal{background:transparent}
+.cell.is-period,.cell.is-ovu{box-shadow:none}
+.cell.is-today{border:0;box-shadow:0 0 0 2px var(--ui-primary-strong)}
+.cell.is-selected{box-shadow:0 0 0 2px var(--ui-ink)}
+.cell.is-today.is-selected{box-shadow:0 0 0 2px var(--ui-primary-strong)}
+.cal-legend{border-top:1px solid var(--ui-line);padding-top:12px;margin-top:10px;gap:8px 16px}
+.lg{font-size:12px;color:var(--ui-ink-3)}
+#page-calendar .card{padding:18px}
+
+/* 日历下方记录卡 */
+.dl-head{align-items:center;gap:8px;padding:0 2px 4px}
+.dl-head b{font-size:16px;font-weight:700}
+.dl-head span{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--ui-primary-soft);color:var(--ui-primary-strong)}
+.dl-row{padding:12px 2px;border-top:1px solid var(--ui-line)}
+.dl-label{font-size:14px;font-weight:600}
+.dl-ico{color:var(--ui-primary)}
+.dl-opt{border:0;background:var(--ui-surface-muted);color:var(--ui-ink-3);width:34px;height:34px}
+.dl-opt.on,.dl-flow .dl-opt.on,.dl-mood .dl-opt.on{background:var(--ui-primary-strong);color:#fff;box-shadow:none}
+.dl-note-input{font-size:13px}
+
+/* 统计 */
+.stat-row{background:var(--ui-surface);box-shadow:var(--ui-shadow-card);border-radius:24px;gap:0;margin-bottom:12px;overflow:hidden}
+.stat-box{background:transparent;box-shadow:none;border-radius:0;padding:18px 20px}
+.stat-box + .stat-box{border-left:1px solid var(--ui-line)}
+.stat-box b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--ui-ink);line-height:1.15}
+.stat-box span{font-size:12px;color:var(--ui-ink-3)}
+.stat-tabs{background:var(--ui-surface-muted);padding:3px;gap:2px}
+.stat-tab{font-weight:600;font-size:12px;color:var(--ui-ink-3);padding:8px 4px}
+.stat-tab.on{background:#fff;color:var(--ui-ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.chart .line{stroke:var(--ui-primary-strong);stroke-width:2.5}
+.chart .pt{stroke:var(--ui-primary-strong);stroke-width:2.2}
+.chart .line2{stroke:var(--ui-ink-3);stroke-width:2}
+.chart .pt2{fill:var(--ui-ink-3)}
+.chart .grid-line{stroke:rgba(60,60,67,.10)}
+.chart .grid-line.base{stroke:rgba(60,60,67,.16)}
+.chart .ax-label{fill:var(--ui-ink-3)}
+.chart .ax-label.l{fill:var(--ui-primary-strong)}
+.chart .ax-label.r{fill:var(--ui-ink-3)}
+.chart .area{fill:rgba(230,73,128,.06)}
+.chart-legend{color:var(--ui-ink-2);font-size:12px}
+.chart-legend i.lg-cycle{background:var(--ui-primary-strong)}
+.chart-legend i.lg-period{background:repeating-linear-gradient(90deg,var(--ui-ink-3) 0 4px,transparent 4px 7px)}
+.fc{height:14px;border-radius:8px}
+.hist-item{border-bottom:1px solid var(--ui-line);padding:12px 0}
+.hist-date{color:var(--ui-ink-2);font-size:12px}
+.hist-bar{background:var(--ui-surface-muted);height:8px}
+.hist-bar i{background:var(--ui-primary-strong);border-radius:8px}
+.hist-bar i.est{opacity:.35}
+.hist-val{color:var(--ui-ink);font-weight:700;font-size:12px}
+
+/* 洞察 */
+.ai-hero{padding:22px 20px;text-align:left}
+.ai-orb{width:46px;height:46px;border-radius:15px;margin:0 0 14px;background:var(--ui-primary-soft);box-shadow:none}
+.ai-orb svg{width:24px;height:24px;stroke:var(--ui-primary-strong)}
+.ai-hero>p{margin:0 0 18px;font-size:13px;line-height:1.7;color:var(--ui-ink-2)}
+.ai-state{font-size:12px;color:var(--ui-ink-3)}
+.ai-config-title{font-size:14px;font-weight:600}
+.ai-config label{color:var(--ui-ink-2);font-weight:600}
+.ai-config-arrow{color:var(--ui-ink-3);font-size:18px}
+.ai-config-status.ok{color:var(--ui-ink-2)}
+.key-input,.ai-select,.note-input,.date-input,.bulk-ta{background:var(--ui-surface-muted);border-radius:16px}
+.key-input:focus,.ai-select:focus,.note-input:focus,.date-input:focus,.bulk-ta:focus{box-shadow:0 0 0 2px rgba(230,73,128,.35)}
+.key-eye{background:var(--ui-surface-muted);border-radius:16px;color:var(--ui-ink-2)}
+.ai-link{color:var(--ui-primary-strong);border-bottom-color:rgba(194,37,92,.3)}
+.ai-preview summary::before,.algo-note summary::before{color:var(--ui-ink-3)}
+.ai-preview pre{background:var(--ui-surface-muted);border-radius:14px}
+.ai-sec{border-left:0;border-radius:24px;box-shadow:var(--ui-shadow-card);padding:18px 20px}
+.ai-sec-h i{width:28px;height:28px;border-radius:9px}
+.ai-stale{background:var(--ui-surface-muted);color:var(--ui-ink-2);border-radius:18px}
+.ai-empty,.ai-loading{border-radius:24px;box-shadow:var(--ui-shadow-card);background:var(--ui-surface)}
+.ai-loading .dots i{background:var(--ui-primary)}
+.ai-loading .dots i:nth-child(2){background:var(--ui-primary-2)}
+.ai-err{background:var(--ui-surface-muted);color:var(--ui-warn-ink);border-radius:18px}
+
+/* 我的 */
+.me-menu-title{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.18;padding:4px 4px 0;color:var(--ui-ink)}
+.me-menu-sub{padding:5px 4px 14px;font-size:13px;color:var(--ui-ink-3)}
+.me-nav-list{background:var(--ui-surface);border-radius:24px;box-shadow:var(--ui-shadow-card);gap:0;overflow:hidden}
+.me-nav-item{border-radius:0;box-shadow:none;background:transparent;padding:15px 16px;min-height:72px;gap:14px;transition:background .18s}
+.me-nav-item:active{background:var(--ui-surface-muted);transform:none;box-shadow:none}
+.me-nav-item + .me-nav-item{border-top:1px solid var(--ui-line)}
+.me-nav-ico,.me-nav-ico.ico-bg,.me-nav-ico.ico-data,.me-nav-ico.ico-about{width:40px;height:40px;border-radius:12px;background:var(--ui-surface-muted)}
+.me-nav-ico svg,.me-nav-ico.ico-bg svg,.me-nav-ico.ico-data svg,.me-nav-ico.ico-about svg{width:20px;height:20px;stroke:var(--ui-ink-2)}
+.me-nav-txt b{font-size:16px;font-weight:600}
+.me-nav-txt small{font-size:12px;color:var(--ui-ink-3)}
+.me-nav-arrow{font-size:20px;color:#C7C7CC}
+.me-menu-foot{font-size:12px;color:var(--ui-ink-3);padding:18px 0 8px}
+.me-sub-head{flex-wrap:wrap;gap:0;padding:0 0 12px;min-height:0}
+.me-back{font-size:14px;font-weight:500;color:var(--ui-ink-3);min-height:34px;padding:0 8px 0 0;gap:0}
+.me-back svg{width:18px;height:18px;stroke-width:2}
+.me-sub-title{width:100%;font-size:32px;font-weight:800;letter-spacing:-.03em;color:var(--ui-ink);line-height:1.2;padding:2px 4px 0}
+
+/* 设置列表与表单 */
+.set-row{padding:14px 0;border-bottom:1px solid var(--ui-line)}
+.set-row .lb{font-size:14px;font-weight:600}
+.set-row .sb{font-size:12px;color:var(--ui-ink-3)}
+.stepper button{width:32px;height:32px;border:0;border-radius:50%;background:var(--ui-surface-muted);color:var(--ui-ink);font-size:18px}
+.stepper button:active{background:#E8E8ED;transform:scale(.92)}
+.stepper span{font-size:15px;font-weight:600;color:var(--ui-ink)}
+.tune-entry,.tune-panel,.bulk-panel{background:var(--ui-surface-muted);border-radius:18px}
+.tune-close{color:var(--ui-ink-3)}
+.tune-box{border-color:var(--ui-line-strong);border-radius:7px}
+.tune-item{border-bottom:1px solid var(--ui-line)}
+.tune-item.on .tune-box{background:var(--ui-primary-strong)}
+.tune-tag{background:var(--ui-primary-soft);color:var(--ui-primary-strong);border-radius:999px;font-weight:600}
+.tune-tag.low,.tune-tag.none{background:var(--ui-surface);color:var(--ui-ink-2)}
+.tune-val b{color:var(--ui-ink)}
+.tune-foot .btn,.bulk-foot .btn{border-radius:999px}
+.bulk-mode label{border:0;background:var(--ui-surface);border-radius:999px}
+.bulk-pre{border:0;background:var(--ui-surface);border-radius:14px}
+.bulk-ta{background:var(--ui-surface)}
+.bg-act-list{background:var(--ui-surface-muted)}
+.bg-opt.on .bg-swatch{box-shadow:0 0 0 2px var(--ui-primary-strong),0 6px 14px rgba(0,0,0,.06)}
+.chip{border:0;background:var(--ui-surface-muted);color:var(--ui-ink-2);border-radius:14px}
+.chip.on{background:var(--ui-primary-strong);color:#fff;box-shadow:none}
+.scope-warn{background:var(--ui-surface-muted);border:0;color:var(--ui-ink-2);border-radius:14px}
+.scope-note b{color:var(--ui-ink)}
+
+/* 底部导航：白毛玻璃 + 灰选中胶囊（Melody） */
+.tabbar{height:64px;border-radius:32px;background:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 36px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.05);backdrop-filter:blur(28px) saturate(1.8);-webkit-backdrop-filter:blur(28px) saturate(1.8)}
+.tab-ind{top:9px;height:46px;border-radius:23px;background:rgba(118,118,128,.12);transition:transform .4s cubic-bezier(.3,1.2,.4,1),width .4s cubic-bezier(.3,1.2,.4,1)}
+.tab{color:var(--ui-ink-3);font-weight:500;font-size:11px;gap:2px}
+.tab svg{width:22px;height:22px;stroke-width:1.8}
+.tab.active{color:var(--ui-ink);font-weight:700}
+.tab.active svg{transform:none;stroke-width:2.1}
+
+/* 弹层 / 提示 */
+.toast{background:rgba(28,28,30,.92);border-radius:999px;padding:10px 18px;font-size:12.5px;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.sheet{border-radius:28px 28px 0 0}
+.sheet-bar{background:rgba(60,60,67,.18)}
+.cf-mask{background:rgba(0,0,0,.32)}
+.cf-box{border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.cf-ico{background:var(--ui-primary-soft);color:var(--ui-primary-strong);border-radius:16px}
+.cf-title{font-size:17px;font-weight:700}
+.cf-msg{font-size:13px;color:var(--ui-ink-2)}
+.cf-btn{border:0;background:var(--ui-surface-muted);color:var(--ui-ink);border-radius:999px;padding:13px 0}
+.cf-btn.yes{background:var(--ui-primary-strong);color:#fff;box-shadow:none}
+.welcome .wl{background:var(--ui-primary-strong);box-shadow:none}
+.welcome h2{font-size:24px;letter-spacing:-.01em}
+.welcome p{color:var(--ui-ink-2)}
+
+/* 视觉层修订 */
+.ring-num[data-empty]{font-size:44px;font-weight:700;color:var(--ui-ink-3);-webkit-text-fill-color:currentColor}
+.hist-val{width:auto;min-width:56px;white-space:nowrap}
+
+/* 壁纸开启时的文字对比 */
+body.bg-custom .page-head h1,body.bg-custom .page-head p,
+body.bg-custom .me-menu-title,body.bg-custom .me-menu-sub,
+body.bg-custom .me-sub-title,body.bg-custom .me-back,body.bg-custom .me-menu-foot{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+body.bg-custom .page > .tiny{color:var(--ui-ink-2);background:rgba(255,255,255,.66);border-radius:12px;padding:7px 10px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* 预设选中态：白间隙 + 玫红细环 */
+.bg-opt.on .bg-swatch{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ui-primary-strong),0 6px 14px rgba(0,0,0,.06);transform:none}
+.bg-opt.on:active .bg-swatch{transform:scale(.94)}
+
+/* 遗留小色块收口 */
+.chart-ax .ax.r{color:var(--ui-ink-3)}
+.ai-state b{color:var(--ui-ink)}
+.tune-val .same{color:var(--ui-primary-strong)}
+.bulk-pre .ok{color:var(--ui-primary-strong)}
+.bulk-mode input{accent-color:var(--ui-primary-strong)}
 </style>
 </head>
 <body data-page-node-id="dMUOU4NSieFj8UkLLzUr1P">
@@ -617,6 +873,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
   <main data-page-node-id="4Jscn2CU89p5P7KiLj6TiF">
     <!--pnid:LaL3WE30gdcuV2dDbo33b0--><!-- 今日 -->
     <section data-page-node-id="GkbKxJuYLZSyfKEquC16ka" class="page" id="page-today">
+      <header class="page-head"><h1>今天</h1><p>记下今天的自己</p></header>
       <div data-page-node-id="cD8J0qHKLdjUhRJCXZPPEd" class="stagger" id="todayStagger">
         <div data-page-node-id="L04KAEKGy8VV4zOC0dwBhp" class="card hero" style="--i:0">
           <div data-page-node-id="UFsznnhoYbeskPg96uzc84" class="ring-wrap">
@@ -707,10 +964,11 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 
     <!--pnid:6Pcneqr0KPTjbINijdm4ir--><!-- 统计 -->
     <section data-page-node-id="88vKiLT4utuvisqRgDMUZX" class="page" id="page-stats">
+      <header class="page-head"><h1>统计</h1><p>周期与经期的长期趋势</p></header>
       <div data-page-node-id="4UwIMIgjo4FJPWgvkFXH3S" class="stagger" id="statsStagger">
         <div data-page-node-id="EtL3xiflJLjdjqKpUHGXOi" class="stat-row" style="--i:0">
-          <div data-page-node-id="GwUTE8EmxBNpnPplV7nuOX" class="stat-box"><b data-page-node-id="JzOqXQ76MgymbNTDSSfID6" id="stAvg" style="color:var(--ui-primary)"><!--pnid:KW2JdMJv6K34pMdJ91ZDwH-->--</b><span data-page-node-id="WJyeiRpdb0GlOQ2m0qyGEU"><!--pnid:UEx4AGYxCZIyvuJDau7r1N-->平均周期 / 天</span></div>
-          <div data-page-node-id="QdSDMvsOOLRo9BXWDSJRlv" class="stat-box"><b data-page-node-id="Cwozo3a6aam8gSPPtNSzi8" id="stRange" style="color:var(--ui-primary-2)"><!--pnid:Xy6GLUDD6NvvVtViNyRPuu-->--</b><span data-page-node-id="qgViR4BkCofh3RvNHaJE57"><!--pnid:9YTTzW6I81edTGpbfT5jgG-->最短 — 最长 / 天</span></div>
+          <div data-page-node-id="GwUTE8EmxBNpnPplV7nuOX" class="stat-box"><b data-page-node-id="JzOqXQ76MgymbNTDSSfID6" id="stAvg"><!--pnid:KW2JdMJv6K34pMdJ91ZDwH-->--</b><span data-page-node-id="WJyeiRpdb0GlOQ2m0qyGEU"><!--pnid:UEx4AGYxCZIyvuJDau7r1N-->平均周期 / 天</span></div>
+          <div data-page-node-id="QdSDMvsOOLRo9BXWDSJRlv" class="stat-box"><b data-page-node-id="Cwozo3a6aam8gSPPtNSzi8" id="stRange"><!--pnid:Xy6GLUDD6NvvVtViNyRPuu-->--</b><span data-page-node-id="qgViR4BkCofh3RvNHaJE57"><!--pnid:9YTTzW6I81edTGpbfT5jgG-->最短 — 最长 / 天</span></div>
         </div>
         <div data-page-node-id="BHiMS8dmaRfZ5Rd7nPBP0d" class="card" style="--i:1">
           <div data-page-node-id="OZlw1H10xC1rJNdOVbwl6H" class="sec-title" style="margin:0 0 10px"><!--pnid:nlQqZUkS9apH8txN0LLdgI-->周期与经期趋势</div>
@@ -750,6 +1008,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
     <section data-page-node-id="bzM1wB04rNe49ZXB56XvbT" class="page" id="page-me">
       <div id="meMenu" class="stagger">
         <div class="me-menu-title" style="--i:0">我的</div>
+        <div class="me-menu-sub" style="--i:0">偏好、数据与本机信息</div>
         <div class="me-nav-list" style="--i:1">
           <button type="button" class="me-nav-item" data-sub="tune">
             <span class="me-nav-ico ico-tune"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="11" cy="17" r="2.2"/></svg></span>
@@ -781,7 +1040,6 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
           <span class="me-sub-title" id="meSubTitle"></span>
         </div>
         <div class="me-sub-body" data-sub="tune"><div class="stagger"><div data-page-node-id="fFfhWMbAm6OqSrNR04zh4v" class="card" style="--i:0">
-          <div data-page-node-id="JjogonnHz6lM6pfQSDfQ15" class="sec-title" style="margin:0 0 6px"><!--pnid:sa9IdYygsLipfs85AzUxuY-->预测设置</div>
           <div data-page-node-id="lCXyizSX6jRMOcifjc0Uxh" id="tuneSlot"></div>
           <div data-page-node-id="E9fIaCqqZsvgHjcmkZJGn6" class="set-row"><div data-page-node-id="i438WttzJr7F1LsalJjcHq"><div data-page-node-id="RurCjAWgt1bzy2zlKJYRyZ" class="lb"><!--pnid:Zw8IMQrY6r5qImfwu9g8OP-->默认周期长度</div><div data-page-node-id="jbskdceh1GomA4tgfdOdiS" class="sb"><!--pnid:dDY1xQ55Lmoys9KN8NMJ71-->记录不足两次时使用</div></div>
             <div data-page-node-id="mSXXcsY6cbQ8Gq0bJqf3ND" class="stepper" data-key="cycleLength" data-max="45" data-min="20"><button data-page-node-id="YpuKMGKaA47cnIZ9kio0Hi" data-d="-1"><!--pnid:zOaodWwnvDzI9MtG8KUTGc-->−</button><span data-page-node-id="loH4rPbEfN0VGVF7WUWRCn"></span><button data-page-node-id="71sPSJCLaAl6J04o6W7MdX" data-d="1"><!--pnid:iNdQlTDbAE6HZhnlg345e0-->+</button></div></div>
@@ -834,7 +1092,6 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
         </div>
 </div></div>
         <div class="me-sub-body" data-sub="data"><div class="stagger"><div data-page-node-id="tiUYbShVlNpMuq4XQCOdzj" class="card" style="--i:1">
-          <div data-page-node-id="pF4k0PMVqaBhUB7PBUr5JG" class="sec-title" style="margin:0 0 6px"><!--pnid:FG5M7SapqGcECuftccia13-->数据管理</div>
           <p data-page-node-id="KjAec0UeXgrVVJMI70U3qA" class="muted" style="margin:0 0 12px"><!--pnid:waYe9YoIAyAYsslw6UgyPy-->默认完全离线：记录只存在本机，无账号、无后台。只有你在「洞察」页主动点「生成分析」，才会向 DeepSeek 发送一份统计摘要，发送范围可在洞察页切换；API Key 不会写进备份文件。清除浏览器数据或换设备前请先导出备份。</p>
           <div data-page-node-id="Q9XHz9gCKkAVIXdKY2jUrZ" class="link-row">
             <button data-page-node-id="YFJjhsLHGn8wnaVLSosQFT" class="btn btn-ghost btn-sm" id="btnExport"><!--pnid:CJFblmsuJJ9Qgmy8r5zVt6-->导出备份</button>
@@ -847,7 +1104,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
         </div>
 </div></div>
         <div class="me-sub-body" data-sub="about"><div class="stagger">        <div data-page-node-id="yK9CF4dwmVkEpcvu6AtP7Q" class="about" style="--i:4">
-          <b data-page-node-id="YItyR07cjATZSVOVZFBQo2"><!--pnid:4GzU83j14sWOlj0MxXO4sP-->关于月记</b><br data-page-node-id="ncVAgezT1OAU4F48hq88pR"><!--pnid:2Uw9eqJhkXLlFpAj0yjRua-->
+          
           离线可用，添加到手机主屏幕后以全屏 App 方式打开。数据 100% 本地存储，默认不发起任何网络请求；仅在主动生成 AI 分析时联网一次。<br data-page-node-id="L3rIJ9wF7T8Ef4TVvMA08p"><br data-page-node-id="kADZGiY5vnI4EPpbmpRTiC">
           <b data-page-node-id="96z7xlx0IREdOnR2UUEDxN"><!--pnid:gkf637P3dPMCcwKvVKQJAs-->AI 分析</b><br data-page-node-id="xRIFzNmau3AlyTovpm8ddN"><!--pnid:YRSggcxBt7VDWkKHi8aM0P-->
           由 DeepSeek 生成，默认只接收聚合统计与相对周期日，不接收真实日期；「详细」档会额外附带脱敏备注摘录，可在洞察页切换。密钥仅存本机浏览器。<br data-page-node-id="8VZ0snzznSC1SGquv9cVDv"><br data-page-node-id="T5yrfEsmwst4CGHT4TT7AI">
@@ -876,11 +1133,11 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 
     <!--pnid:mM5TqdsCXEbe2yMAoWeUtJ--><!-- AI 洞察 -->
     <section data-page-node-id="fGRiQmpOMnhUiKtf2FTOeJ" class="page" id="page-ai">
+      <header class="page-head"><h1>洞察</h1><p>AI 周期分析</p></header>
       <div data-page-node-id="gBQlPCyvUgi7N7czN9HmM8" class="stagger" id="aiStagger">
         <div data-page-node-id="C1FOCtkutyl5utziM0gFEr" class="card ai-hero" style="--i:0">
           <div data-page-node-id="bBPGln9XCcjdupJqbq0CCq" class="ai-orb"><svg data-page-node-id="kSxau2fiHqxtQei1YUu5nI" viewBox="0 0 24 24"><path data-page-node-id="JwSztVmqBWqP0MlAGBTOHT" d="M12 2.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1-5.1-1.9 5.1-1.9z"/><path data-page-node-id="jfIDNTT9RmlZ2dVzSmbjwQ" d="M18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></div>
-          <h2 data-page-node-id="Wkgp2OfTWEITzzdrr4JrNi"><!--pnid:g6oNTuL2NVpkbOS5Oe17my-->周期洞察</h2>
-          <p data-page-node-id="yTF0JfXuONRIKa6v4FcHG0"><!--pnid:BiB4XMIlGKcUv4zgSMF3K6-->让 DeepSeek 读一读你的记录<br data-page-node-id="dV7cTjResNVXuwLYVffhu0"><!--pnid:jiSCnjPQjNB55RJq0A8KWb-->说说规律，也给几条能用上的小建议</p>
+          <p data-page-node-id="yTF0JfXuONRIKa6v4FcHG0">让 DeepSeek 读一读你的记录，说说规律，也给几条能用上的小建议</p>
           <button data-page-node-id="inV9uGvgBPUwhUWU6joBKd" class="btn btn-primary btn-block" id="btnAnalyze"><!--pnid:uuus5CRFJBnuhnFNDRyUL8-->生成分析</button>
           <div data-page-node-id="kId9pTYeIEizbMYO4wr54l" class="ai-state" id="aiState"></div>
         </div>
@@ -1439,10 +1696,11 @@ function renderToday(){
   var seg = findSegment(today, model.segs);
   var pill = $('phasePill');
   var heroNum = $('heroNum'), heroUnit = $('heroUnit'), heroLabel = $('heroLabel');
+  delete heroNum.dataset.empty;
 
   if(!seg || model.overdue || (seg && today > seg.next)){
     var info = PHASE_INFO.unknown;
-    heroNum.textContent = '—';
+    heroNum.textContent = '—'; heroNum.dataset.empty = '1';
     heroUnit.textContent = '等待更新';
     heroLabel.textContent = '好久没记录啦';
     $('heroMsg').textContent = model.overdue
@@ -1463,7 +1721,7 @@ function renderToday(){
     var pi = PHASE_INFO[phase] || PHASE_INFO.unknown;
     if(phase === 'period'){
       if(periodDone){
-        heroNum.textContent = '✓'; heroNum.dataset.v = 0;
+        delete heroNum.dataset.empty; heroNum.textContent = '✓'; heroNum.dataset.v = 0;
         heroUnit.textContent = '经期已结束';
         heroLabel.textContent = '本次经期 ' + (seg.periodLen || dayOfCycle) + ' 天';
       }else{
@@ -1477,14 +1735,13 @@ function renderToday(){
       heroUnit.textContent = '天后预计来潮';
       heroLabel.textContent = cycleLabel;
     }else{
-      heroNum.textContent = Math.abs(daysToNext);
+      delete heroNum.dataset.empty; heroNum.textContent = Math.abs(daysToNext);
       heroUnit.textContent = '天已过预计日';
       heroLabel.textContent = cycleLabel;
     }
     $('heroMsg').textContent = pi.msg;
-    pill.style.background = phase === 'period' ? 'var(--ui-primary-soft)' :
-      (phase === 'luteal' ? 'var(--ui-alert-soft)' : (phase === 'follicular' ? 'var(--ui-primary-soft)' : 'var(--ui-primary-soft)'));
-    pill.style.color = pi.color;
+    pill.style.background = 'var(--ui-surface-muted)';
+    pill.style.color = 'var(--ui-ink-2)';
     $('phaseText').textContent = pi.text;
     $('heroDate').textContent = '今天 ' + fmtCN(today) + ' · 预计 ' + fmtCN(seg.next);
     setRing(Math.max(0, Math.min(1, (dayOfCycle - 1) / seg.len)));
@@ -1837,8 +2094,8 @@ function renderTrend(done, recent){
     + (any ? '<path class="line2" d="' + d2 + '"/>' : '') + circles + c2;
   legend.style.display = any ? '' : 'none';
   legend.innerHTML = '<i class="lg-period"></i>经期天数（右轴 0–' + hiP + ' 天）';
-  $('chartHint').textContent = '最近 ' + recent.length + ' 次 · 粉线周期长度 ' + Math.round(lo) + '–' + Math.round(hi) + ' 天'
-    + (any ? ' / 紫虚线经期天数 0–' + hiP + ' 天' : '（记下结束日后显示经期天数）');
+  $('chartHint').textContent = '最近 ' + recent.length + ' 次 · 实线周期长度 ' + Math.round(lo) + '–' + Math.round(hi) + ' 天'
+    + (any ? ' / 虚线经期天数 0–' + hiP + ' 天' : '（记下结束日后显示经期天数）');
 }
 
 // 一行 = 一次经期，一列 = 经期第 N 天，颜色 = 当天流量档位
