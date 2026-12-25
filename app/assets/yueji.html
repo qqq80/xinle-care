@@ -68,26 +68,30 @@ body::before{width:340px;height:340px;top:-120px;left:-110px;background:var(--ui
 body::after{width:320px;height:320px;bottom:60px;right:-130px;background:var(--ui-primary-soft);animation:float 19s ease-in-out infinite alternate-reverse}
 @keyframes float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(28px,34px,0) scale(1.16)}}
 
-/* 背景图层 */
-
-.bg-layer .bg-img{position:absolute;display:none;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none}
-.bg-layer.show-img .bg-img{display:block}
+/* 背景图层（Melody 式交叉淡入淡出） */
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:1;transition:opacity .32s var(--ease-standard)}
+.bg-layer.bg-fading{opacity:0}
+.bg-layer .bg-img{position:absolute;display:none;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none;
+  filter:blur(var(--bg-blur,0px));opacity:0;transition:opacity .32s var(--ease-standard);will-change:filter,opacity}
+.bg-layer.show-img .bg-img:not(.bg-img-next){display:block;opacity:1}
+.bg-layer .bg-img-next{z-index:0;transition:opacity .22s var(--ease-standard)}
+.bg-layer.show-img-next .bg-img-next{display:block}
+.bg-layer .bg-img-next.in{opacity:1}
 .bg-layer .bg-veil{z-index:1}
-body.bg-custom .card,body.bg-custom .mini,body.bg-custom .care-card,body.bg-custom .stat-box{
-  background:rgba(255,255,255,var(--ui-card-alpha,.72));
-  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)
+body.bg-custom .card,body.bg-custom .mini,body.bg-custom .care-card,body.bg-custom .stat-box,body.bg-custom .me-nav-item{
+  background:rgba(255,255,255,var(--ui-card-alpha,.80));
+  backdrop-filter:blur(var(--ui-card-blur,0px));-webkit-backdrop-filter:blur(var(--ui-card-blur,0px))
 }
 .bg-framer-wrap{display:none;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
 .bg-framer-wrap.show{display:flex}
-.bg-framer{width:156px;height:338px;border-radius:18px;overflow:hidden;position:relative;background:var(--ui-surface-muted);box-shadow:var(--ui-shadow-md);touch-action:none;cursor:grab}
-.bg-framer:active{cursor:grabbing}
+.bg-framer{width:156px;height:338px;border-radius:18px;overflow:hidden;position:relative;background:var(--ui-surface-muted);box-shadow:var(--ui-shadow-md);touch-action:none;cursor:grab;transition:transform .2s var(--ease-spring),box-shadow .2s}
+.bg-framer.dragging{transform:scale(.985);box-shadow:var(--ui-shadow-lg);cursor:grabbing}
 .bg-framer img{position:absolute;max-width:none;max-height:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
-.bg-framer-hint{font-size:11px;color:var(--ui-ink-3)}
-
-.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;transition:background-image .35s var(--ease-standard)}
+.bg-framer-hint{font-size:11px;color:var(--ui-ink-3);transition:color .2s}
 .bg-layer .bg-veil{position:absolute;inset:0;background:transparent;transition:background .25s var(--ease-standard)}
 body.has-bg::before,body.has-bg::after{display:none}
-body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stats{text-shadow:0 1px 10px rgba(255,255,255,.9)}
+body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stats{text-shadow:0 1px 12px rgba(255,255,255,.95),0 0 22px rgba(255,255,255,.85)}
+body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-surface);text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .bg-layer.bg-blush{background-image:radial-gradient(circle at 18% 12%,#FBD9E6 0,transparent 52%),linear-gradient(160deg,#FCECF2 0%,#F6F1F4 58%,#FBEAF1 100%)}
 .bg-layer.bg-sakura{background-image:radial-gradient(circle at 82% 18%,#FFE0EC 0,transparent 48%),radial-gradient(circle at 16% 82%,#FBE3EE 0,transparent 52%),linear-gradient(150deg,#FFF8FB,#F7EFF5)}
 .bg-layer.bg-mint{background-image:radial-gradient(circle at 18% 18%,#D8F1E7 0,transparent 52%),linear-gradient(160deg,#EDF7F3 0%,#F3F6F4 60%,#E7F3EE 100%)}
@@ -95,9 +99,11 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
 .bg-layer.bg-linen{background-image:radial-gradient(circle at 22% 78%,#F6E5D2 0,transparent 52%),linear-gradient(160deg,#FBF6EF 0%,#F5F4F1 60%,#FAF0E5 100%)}
 .bg-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
 .bg-opt{border:0;background:transparent;padding:0;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink-3);font-size:11px}
-.bg-swatch{width:100%;height:52px;border-radius:14px;display:grid;place-items:center;background-size:cover;background-position:center;box-shadow:var(--ui-shadow-sm);transition:transform .2s var(--ease-spring),box-shadow .2s}
+.bg-swatch{width:100%;height:52px;border-radius:14px;display:grid;place-items:center;background-size:cover;background-position:center;box-shadow:var(--ui-shadow-sm);transition:transform .28s var(--ease-spring),box-shadow .2s}
 .bg-swatch b{font-size:18px;font-weight:400;color:var(--ink-3)}
+.bg-opt:active .bg-swatch{transform:scale(.94);transition:transform .1s var(--ease-standard)}
 .bg-opt.on .bg-swatch{box-shadow:0 0 0 2px var(--ui-primary-strong),0 6px 14px rgba(190,59,104,.18);transform:translateY(-2px)}
+.bg-opt.on:active .bg-swatch{transform:translateY(-2px) scale(.94)}
 .bg-opt.on span{color:var(--ui-primary-strong);font-weight:700}
 .bg-p-default{background:var(--ui-bg)}
 .bg-p-blush{background-image:radial-gradient(circle at 18% 12%,#FBD9E6 0,transparent 52%),linear-gradient(160deg,#FCECF2,#FBEAF1)}
@@ -106,10 +112,35 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
 .bg-p-dusk{background-image:radial-gradient(circle at 82% 14%,#E6D8F4 0,transparent 50%),linear-gradient(160deg,#F8F1F8,#F1E8F6)}
 .bg-p-linen{background-image:radial-gradient(circle at 22% 78%,#F6E5D2 0,transparent 52%),linear-gradient(160deg,#FBF6EF,#FAF0E5)}
 .bg-p-custom{background:var(--ui-surface-muted)}
-.bg-mask-row{display:none;align-items:center;gap:10px;margin-top:12px;padding:11px 14px;background:var(--ui-surface-muted);border-radius:16px;font-size:12px;color:var(--ink-2)}
-.bg-mask-row .lb{flex:none;font-weight:600}
-.bg-mask-row input[type=range]{flex:1;min-width:0;accent-color:var(--ui-primary-strong);height:24px}
-.bg-mask-row #bgMaskVal{flex:none;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.bg-act-list{margin-top:14px;border-radius:18px;background:var(--ui-surface-muted);overflow:hidden}
+.bg-act-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:50px;padding:0 15px;border:0;border-top:1px solid var(--ui-line);background:transparent;
+  font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.bg-act-row:first-child{border-top:0}
+.bg-act-row{transition:background .18s var(--ease-standard),transform .12s var(--ease-standard)}
+.bg-act-row:active{background:rgba(16,20,26,.05);transform:scale(.988)}
+.bg-act-row i{font-style:normal;font-size:21px;color:var(--ink3);font-weight:300;line-height:1;transition:transform .2s var(--ease-spring)}
+.bg-act-row:active i{transform:translateX(3px)}
+.bg-act-row .sw{pointer-events:none}
+.bg-act-row.bg-act-danger{color:var(--ui-primary-strong)}
+#bgCustomBox{transition:opacity .24s var(--ease-standard)}
+#bgCustomBox.bg-disabled{opacity:.42;pointer-events:none}
+.bg-slider-list{margin-top:16px;border-top:1px solid var(--ui-line)}
+.bg-slider-row{padding:12px 2px 10px;border-bottom:1px solid var(--ui-line)}
+.bg-slider-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px;font-size:13px;font-weight:600;color:var(--ink)}
+.bg-slider-head em{font-style:normal;font-size:12px;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums;transition:color .16s}
+.bg-slider-row.dragging .bg-slider-head em{color:var(--ui-primary-strong)}
+.bg-slider-row input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.bg-slider-row input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;
+  background:linear-gradient(90deg,var(--ui-primary-strong) var(--pct,0%),var(--ui-line-strong) var(--pct,0%))}
+.bg-slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;
+  background:var(--ui-surface);border:2px solid var(--ui-primary-strong);box-shadow:0 2px 8px rgba(190,59,104,.26);
+  transition:transform .22s var(--ease-spring),box-shadow .22s}
+.bg-slider-row input[type=range]:active::-webkit-slider-thumb{transform:scale(1.24);box-shadow:0 3px 14px rgba(190,59,104,.42)}
+.bg-slider-row input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--ui-line-strong)}
+.bg-slider-row input[type=range]::-moz-range-progress{height:4px;border-radius:99px;background:var(--ui-primary-strong)}
+.bg-slider-row input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ui-surface);border:2px solid var(--ui-primary-strong);box-shadow:0 2px 8px rgba(190,59,104,.26)}
 
 #app{max-width:470px;margin:0 auto;min-height:100vh;position:relative;z-index:1;padding:calc(10px + max(env(safe-area-inset-top),var(--sbh,0px))) 16px calc(108px + max(env(safe-area-inset-bottom),var(--nbh,0px)))}
 .topbar{display:none}
@@ -573,7 +604,7 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
 </style>
 </head>
 <body data-page-node-id="dMUOU4NSieFj8UkLLzUr1P">
-  <div id="bgLayer" class="bg-layer" aria-hidden="true"><img id="bgImg" class="bg-img" alt=""><div class="bg-veil" id="bgVeil"></div></div>
+  <div id="bgLayer" class="bg-layer" aria-hidden="true"><img id="bgImg" class="bg-img" alt=""><img id="bgImgNext" class="bg-img bg-img-next" alt=""><div class="bg-veil" id="bgVeil"></div></div>
 <div data-page-node-id="6Mqvxj81k9U3dALXmmGIua" id="app">
   <header data-page-node-id="ncWAwrdUqeLuFnqf8lBNb9" class="topbar">
     <div data-page-node-id="uZMV4ldjd1fv3J9lFbZd9B" class="brand">
@@ -763,33 +794,41 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
         </div>
 </div></div>
         <div class="me-sub-body" data-sub="bg"><div class="stagger">                <div class="card" style="--i:1">
-          <div class="sec-title" style="margin:0 0 6px">背景图</div>
-          <p class="muted" style="margin:0 0 12px">选一套柔和底色，或从相册挑喜欢的图片；可拖动取景并调节卡片透亮度。</p>
+          <div class="sec-title" style="margin:0 0 6px">更换壁纸</div>
+          <p class="muted" style="margin:0 0 12px">建议配合调整模糊与卡片不透明度，使视觉效果更佳。</p>
           <div class="bg-presets" id="bgPresets"></div>
-          <div class="link-row" style="margin-top:12px">
-            <button type="button" class="btn btn-ghost btn-sm" id="btnBgPick">从相册选图</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="btnBgReset">恢复默认</button>
+          <div class="bg-act-list">
+            <button type="button" class="bg-act-row" id="btnBgPick"><span id="btnBgPickLabel">选择壁纸</span><i aria-hidden="true">›</i></button>
+            <div class="bg-act-row" id="bgEnableRow"><span>关闭壁纸</span><button type="button" class="sw" id="bgEnableSw" role="switch" aria-checked="false"></button></div>
+            <button type="button" class="bg-act-row bg-act-danger" id="btnBgReset"><span>移除壁纸</span></button>
           </div>
           <input accept="image/*" id="bgFileInput" type="file" style="display:none">
           <div id="bgCustomBox">
             <div class="bg-framer-wrap" id="bgFramerWrap">
               <div class="bg-framer" id="bgFramer"><img id="bgFrameImg" alt=""></div>
-              <div class="bg-framer-hint">先调缩放，再按住图片拖动取景</div>
+              <div class="bg-framer-hint" id="bgFramerHint">先调缩放，再按住图片拖动取景</div>
             </div>
-            <div class="bg-mask-row" id="bgScaleRow">
-              <span class="lb">背景缩放</span>
-              <input type="range" id="bgScale" min="1" max="2" step="0.05" value="1">
-              <span id="bgScaleVal">1.00×</span>
-            </div>
-            <div class="bg-mask-row" id="bgMaskRow">
-              <span class="lb">背景柔和度</span>
-              <input type="range" id="bgMask" min="20" max="80" step="5" value="25">
-              <span id="bgMaskVal">25%</span>
-            </div>
-            <div class="bg-mask-row" id="bgAlphaRow">
-              <span class="lb">卡片透亮度</span>
-              <input type="range" id="bgAlpha" min="55" max="100" step="1" value="72">
-              <span id="bgAlphaVal">72%</span>
+            <div class="bg-slider-list">
+              <div class="bg-slider-row">
+                <div class="bg-slider-head"><span>背景缩放</span><em id="bgScaleVal">1.00×</em></div>
+                <input type="range" id="bgScale" min="1" max="2" step="0.05" value="1">
+              </div>
+              <div class="bg-slider-row">
+                <div class="bg-slider-head"><span>壁纸模糊</span><em id="bgBlurVal">0 px</em></div>
+                <input type="range" id="bgBlur" min="0" max="30" step="1" value="0">
+              </div>
+              <div class="bg-slider-row">
+                <div class="bg-slider-head"><span>壁纸压暗</span><em id="bgDimVal">20%</em></div>
+                <input type="range" id="bgDim" min="0" max="85" step="5" value="20">
+              </div>
+              <div class="bg-slider-row">
+                <div class="bg-slider-head"><span>卡片不透明度</span><em id="bgOpacityVal">80%</em></div>
+                <input type="range" id="bgOpacity" min="10" max="100" step="1" value="80">
+              </div>
+              <div class="bg-slider-row">
+                <div class="bg-slider-head"><span>卡片模糊</span><em id="bgCardBlurVal">0 px</em></div>
+                <input type="range" id="bgCardBlur" min="0" max="24" step="3" value="0">
+              </div>
             </div>
           </div>
         </div>
@@ -1239,7 +1278,10 @@ var BG_PRESETS = [
   { id:'sakura', name:'樱轻' },  { id:'mint',  name:'薄荷' },
   { id:'dusk',   name:'暮色' },  { id:'linen', name:'亚麻暖' }
 ];
-function defaultBg(){ return { preset:'default', image:'', mask:25, posX:50, posY:50, scale:1, cardAlpha:72 }; }
+function defaultBg(){
+  return { preset:'default', image:'', enabled:true, blur:0, dim:20, cardOpacity:80, cardBlur:0,
+           posX:50, posY:50, scale:1 };
+}
 function normalizeBg(b){
   var d = defaultBg();
   if(!b || typeof b !== 'object') return d;
@@ -1248,11 +1290,14 @@ function normalizeBg(b){
   var img = typeof b.image === 'string' ? b.image : '';
   d.image = (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(img) && img.length < 900000) ? img : '';
   if(d.preset === 'custom' && !d.image) d.preset = 'default';
-  d.mask = clampNum(b.mask, 20, 80, 45);
+  d.enabled = b.enabled !== false;
+  d.blur = clampNum(b.blur, 0, 30, 0);
+  d.dim = clampNum(b.dim, 0, 85, 20);
+  d.cardOpacity = clampNum(b.cardOpacity, 10, 100, 80);
+  d.cardBlur = clampNum(b.cardBlur, 0, 24, 0);
   d.posX = clampNum(b.posX, 0, 100, 50);
   d.posY = clampNum(b.posY, 0, 100, 50);
   var sc = Number(b.scale); d.scale = isFinite(sc) ? Math.min(2, Math.max(1, sc)) : 1;
-  d.cardAlpha = clampNum(b.cardAlpha, 55, 100, 72);
   return d;
 }
 function defaultState(){
@@ -2595,11 +2640,11 @@ async function applyBulk(){
 
 
 /* ---------- 背景图 ---------- */
-function positionBgImg(box, img, bg){
+function positionBgImg(box, img, bg, blurPad){
   var W = box.clientWidth, H = box.clientHeight;
   var iw = img.naturalWidth, ih = img.naturalHeight;
   if(!W || !H || !iw || !ih) return null;
-  var k = Math.max(W / iw, H / ih) * (bg.scale || 1);
+  var k = Math.max(W / iw, H / ih) * (bg.scale || 1) * (1 + (blurPad || 0));
   var w = iw * k, h = ih * k;
   img.style.width = w + 'px'; img.style.height = h + 'px';
   var maxX = Math.max(0, (w - W) / 2), maxY = Math.max(0, (h - H) / 2);
@@ -2612,30 +2657,81 @@ function positionBgImg(box, img, bg){
 function layoutBgImage(){
   var bg = normalizeBg(state.bg);
   if(bg.preset === 'custom' && bg.image){
-    positionBgImg($('bgLayer'), $('bgImg'), bg);
+    positionBgImg($('bgLayer'), $('bgImg'), bg, bg.enabled === false ? 0 : bg.blur / 40);
     if($('bgFramerWrap').classList.contains('show')) positionBgImg($('bgFramer'), $('bgFrameImg'), bg);
   }
 }
-function applyBg(){
+var bgSaveTimer = null, bgFadeTimer = null, bgCrossTimer = null, bgCrossPending = false;
+function scheduleBgSave(){
+  clearTimeout(bgSaveTimer);
+  bgSaveTimer = setTimeout(function(){ bgSaveTimer = null; saveState(); }, 260);
+}
+function flushBgSave(){
+  clearTimeout(bgSaveTimer); bgSaveTimer = null; saveState();
+}
+function applyBgVisuals(skipSrc){
   var bg = normalizeBg(state.bg);
   state.bg = bg;
   var el = $('bgLayer'), veil = $('bgVeil'), img = $('bgImg');
   if(!el) return;
   var isPreset = bg.preset !== 'default' && bg.preset !== 'custom';
-  var isCustom = (bg.preset === 'custom' && !!bg.image);
-  el.className = 'bg-layer' + (isPreset ? ' bg-' + bg.preset : '') + (isCustom ? ' show-img' : '');
+  var hasCustom = (bg.preset === 'custom' && !!bg.image);
+  var isCustom = hasCustom && bg.enabled !== false;
+  el.classList.toggle('show-img', isCustom);
+  BG_PRESETS.forEach(function(p){ el.classList.toggle('bg-' + p.id, isPreset && bg.preset === p.id); });
   document.body.classList.toggle('has-bg', isPreset || isCustom);
   document.body.classList.toggle('bg-custom', isCustom);
-  document.documentElement.style.setProperty('--ui-card-alpha', isCustom ? (bg.cardAlpha / 100).toFixed(2) : '1');
+  document.documentElement.style.setProperty('--ui-card-alpha', isCustom ? (bg.cardOpacity / 100).toFixed(2) : '1');
+  document.documentElement.style.setProperty('--ui-card-blur', isCustom ? (bg.cardBlur + 'px') : '0px');
+  document.documentElement.style.setProperty('--bg-blur', isCustom ? (bg.blur + 'px') : '0px');
   if(isCustom){
-    if(img.getAttribute('src') !== bg.image) img.src = bg.image;
-    veil.style.background = 'rgba(244,246,245,' + (bg.mask / 100).toFixed(2) + ')';
+    if(!skipSrc && img.getAttribute('src') !== bg.image) img.src = bg.image;
+    veil.style.background = 'rgba(0,0,0,' + (bg.dim / 100).toFixed(2) + ')';
     if(img.complete && img.naturalWidth) layoutBgImage();
     else img.onload = layoutBgImage;
   }else{
     veil.style.background = 'transparent';
-    img.removeAttribute('src');
+    if(!bgCrossPending) img.removeAttribute('src');
   }
+}
+function crossFadeBgImage(src, bg){
+  var layer = $('bgLayer'), next = $('bgImgNext');
+  if(!next || !src){ applyBg(); return; }
+  clearTimeout(bgCrossTimer);
+  bgCrossPending = true;
+  applyBgVisuals(true);
+  next.classList.remove('in');
+  layer.classList.add('show-img-next');
+  next.src = src;
+  var start = function(){
+    if(!next.complete || !next.naturalWidth) return;
+    positionBgImg(layer, next, bg, bg.blur / 40);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ next.classList.add('in'); }); });
+    bgCrossTimer = setTimeout(function(){
+      bgCrossTimer = null; bgCrossPending = false;
+      var img = $('bgImg');
+      img.src = src;
+      layoutBgImage();
+      next.classList.remove('in');
+      layer.classList.remove('show-img-next');
+      next.removeAttribute('src');
+    }, 240);
+  };
+  if(next.complete && next.naturalWidth) start();
+  else next.onload = start;
+}
+function fadeSwitchBg(mutate){
+  var layer = $('bgLayer');
+  if(!layer){ mutate(); return; }
+  clearTimeout(bgFadeTimer);
+  layer.classList.add('bg-fading');
+  bgFadeTimer = setTimeout(function(){
+    mutate();
+    requestAnimationFrame(function(){ layer.classList.remove('bg-fading'); bgFadeTimer = null; });
+  }, 120);
+}
+function applyBg(){
+  applyBgVisuals();
   renderBgSettings();
 }
 function renderBgSettings(){
@@ -2650,13 +2746,28 @@ function renderBgSettings(){
           '<i class="bg-swatch bg-p-custom"' + (bg.image ? ' style="background-image:url(' + bg.image + ')"' : '') + '>' +
           (bg.image ? '' : '<b>＋</b>') + '</i><span>自选</span></button>';
   box.innerHTML = html;
-  var customOn = (bg.preset === 'custom' && !!bg.image);
-  $('bgCustomBox').style.display = customOn ? 'block' : 'none';
-  $('bgFramerWrap').classList.toggle('show', customOn);
-  $('bgMask').value = bg.mask; $('bgMaskVal').textContent = bg.mask + '%';
+  var hasCustom = (bg.preset === 'custom' && !!bg.image);
+  $('bgCustomBox').style.display = hasCustom ? 'block' : 'none';
+  $('bgFramerWrap').classList.toggle('show', hasCustom);
+  $('bgEnableRow').style.display = hasCustom ? 'flex' : 'none';
+  $('btnBgReset').style.display = hasCustom ? 'flex' : 'none';
+  $('btnBgPickLabel').textContent = hasCustom ? '更改壁纸' : '选择壁纸';
+  $('bgEnableSw').classList.toggle('on', bg.enabled === false);
+  $('bgEnableSw').setAttribute('aria-checked', bg.enabled === false ? 'true' : 'false');
+  $('bgCustomBox').classList.toggle('bg-disabled', bg.enabled === false);
+  $('bgFramerHint').textContent = bg.enabled === false ? '壁纸已关闭，打开上方开关即可继续调节' : '先调缩放，再按住图片拖动取景';
   $('bgScale').value = bg.scale; $('bgScaleVal').textContent = Number(bg.scale).toFixed(2) + '×';
-  $('bgAlpha').value = bg.cardAlpha; $('bgAlphaVal').textContent = bg.cardAlpha + '%';
-  if(customOn){
+  $('bgBlur').value = bg.blur; $('bgBlurVal').textContent = bg.blur + ' px';
+  $('bgDim').value = bg.dim; $('bgDimVal').textContent = bg.dim + '%';
+  $('bgOpacity').value = bg.cardOpacity; $('bgOpacityVal').textContent = bg.cardOpacity + '%';
+  $('bgCardBlur').value = bg.cardBlur; $('bgCardBlurVal').textContent = bg.cardBlur + ' px';
+  ['bgScale','bgBlur','bgDim','bgOpacity','bgCardBlur'].forEach(function(id){
+    var el = $(id);
+    if(!el) return;
+    var lo = Number(el.min), hi = Number(el.max);
+    el.style.setProperty('--pct', hi > lo ? ((Number(el.value) - lo) / (hi - lo) * 100).toFixed(1) + '%' : '0%');
+  });
+  if(hasCustom){
     var f = $('bgFrameImg');
     if(f.getAttribute('src') !== bg.image) f.src = bg.image;
     if(f.complete && f.naturalWidth) positionBgImg($('bgFramer'), f, bg);
@@ -2972,12 +3083,11 @@ $('bgPresets').addEventListener('click', function(e){
   if(!t) return;
   var id = t.dataset.bg;
   if(id === 'custom'){
-    if(state.bg.image){ state.bg.preset = 'custom'; saveState(); applyBg(); }
+    if(state.bg.image){ fadeSwitchBg(function(){ state.bg.preset = 'custom'; flushBgSave(); applyBg(); }); }
     else $('bgFileInput').click();
     return;
   }
-  state.bg.preset = id;
-  saveState(); applyBg();
+  fadeSwitchBg(function(){ state.bg.preset = id; flushBgSave(); applyBg(); });
 });
 $('btnBgPick').addEventListener('click', function(){ $('bgFileInput').click(); });
 $('bgFileInput').addEventListener('change', function(){
@@ -2989,43 +3099,60 @@ $('bgFileInput').addEventListener('change', function(){
     var prevPreset = state.bg.preset;
     state.bg.image = dataUrl;
     state.bg.preset = 'custom';
-    state.bg.mask = 25; state.bg.posX = 50; state.bg.posY = 50; state.bg.scale = 1; state.bg.cardAlpha = 72;
+    state.bg.enabled = true; state.bg.blur = 0; state.bg.dim = 20; state.bg.cardOpacity = 80;
+    state.bg.cardBlur = 0; state.bg.posX = 50; state.bg.posY = 50; state.bg.scale = 1;
     if(!saveState()){
       state.bg.image = prev; state.bg.preset = prevPreset;
       applyBg(); return;
     }
-    applyBg(); toast('背景图已更换');
+    renderBgSettings();
+    crossFadeBgImage(dataUrl, normalizeBg(state.bg));
+    toast('壁纸已设置');
   });
 });
-$('btnBgReset').addEventListener('click', function(){
-  state.bg = defaultBg();
-  saveState(); applyBg(); toast('已恢复默认背景');
+$('btnBgReset').addEventListener('click', async function(){
+  if(!await uiConfirm('是否确认移除壁纸？', '移除壁纸')) return;
+  fadeSwitchBg(function(){ state.bg = defaultBg(); flushBgSave(); applyBg(); });
+  toast('壁纸已删除');
 });
-$('bgMask').addEventListener('input', function(){
-  state.bg.mask = clampNum(this.value, 20, 80, 45);
-  $('bgMaskVal').textContent = state.bg.mask + '%';
-  applyBg();
+$('bgEnableRow').addEventListener('click', function(){
+  state.bg.enabled = state.bg.enabled === false;
+  flushBgSave(); applyBg();
 });
-$('bgMask').addEventListener('change', saveState);
-$('bgScale').addEventListener('input', function(){
-  var v = Number(this.value);
-  state.bg.scale = isFinite(v) ? Math.min(2, Math.max(1, v)) : 1;
-  $('bgScaleVal').textContent = state.bg.scale.toFixed(2) + '×';
-  layoutBgImage();
+function bindBgSlider(id, key, valId, unit, onChange){
+  var input = $(id), row = input.closest('.bg-slider-row');
+  function syncView(){
+    var lo = Number(input.min), hi = Number(input.max), v = Number(input.value);
+    state.bg[key] = key === 'scale'
+      ? (isFinite(v) ? Math.min(hi, Math.max(lo, v)) : 1)
+      : clampNum(v, lo, hi, defaultBg()[key]);
+    input.style.setProperty('--pct', hi > lo ? ((Number(input.value) - lo) / (hi - lo) * 100).toFixed(1) + '%' : '0%');
+    $(valId).textContent = (key === 'scale' ? Number(state.bg.scale).toFixed(2) : state.bg[key]) + unit;
+    onChange();
+  }
+  input.addEventListener('pointerdown', function(){ row.classList.add('dragging'); });
+  input.addEventListener('input', function(){ syncView(); scheduleBgSave(); });
+  input.addEventListener('change', function(){ row.classList.remove('dragging'); syncView(); flushBgSave(); });
+  ['pointerup','pointercancel','blur'].forEach(function(ev){
+    input.addEventListener(ev, function(){ row.classList.remove('dragging'); });
+  });
+}
+bindBgSlider('bgScale', 'scale', 'bgScaleVal', '×', function(){ layoutBgImage(); });
+bindBgSlider('bgBlur', 'blur', 'bgBlurVal', ' px', function(){ applyBgVisuals(); });
+bindBgSlider('bgDim', 'dim', 'bgDimVal', '%', function(){ applyBgVisuals(); });
+bindBgSlider('bgOpacity', 'cardOpacity', 'bgOpacityVal', '%', function(){
+  document.documentElement.style.setProperty('--ui-card-alpha', (state.bg.cardOpacity / 100).toFixed(2));
 });
-$('bgScale').addEventListener('change', saveState);
-$('bgAlpha').addEventListener('input', function(){
-  state.bg.cardAlpha = clampNum(this.value, 55, 100, 72);
-  $('bgAlphaVal').textContent = state.bg.cardAlpha + '%';
-  document.documentElement.style.setProperty('--ui-card-alpha', (state.bg.cardAlpha / 100).toFixed(2));
+bindBgSlider('bgCardBlur', 'cardBlur', 'bgCardBlurVal', ' px', function(){
+  document.documentElement.style.setProperty('--ui-card-blur', state.bg.cardBlur + 'px');
 });
-$('bgAlpha').addEventListener('change', saveState);
 var framerDrag = null;
 $('bgFramer').addEventListener('pointerdown', function(e){
   if(!state.bg.image) return;
   var b = positionBgImg($('bgFramer'), $('bgFrameImg'), state.bg);
   if(!b) return;
   framerDrag = { x:e.clientX, y:e.clientY, px:state.bg.posX, py:state.bg.posY, rx:b.maxX, ry:b.maxY };
+  $('bgFramer').classList.add('dragging');
   try{ $('bgFramer').setPointerCapture(e.pointerId); }catch(err){}
 });
 $('bgFramer').addEventListener('pointermove', function(e){
@@ -3034,9 +3161,12 @@ $('bgFramer').addEventListener('pointermove', function(e){
   if(d.rx > 1) state.bg.posX = clampNum(d.px - (e.clientX - d.x) / d.rx * 50, 0, 100);
   if(d.ry > 1) state.bg.posY = clampNum(d.py - (e.clientY - d.y) / d.ry * 50, 0, 100);
   layoutBgImage();
+  scheduleBgSave();
 });
 ['pointerup','pointercancel'].forEach(function(ev){
-  $('bgFramer').addEventListener(ev, function(){ if(framerDrag){ framerDrag = null; saveState(); } });
+  $('bgFramer').addEventListener(ev, function(){
+    if(framerDrag){ framerDrag = null; $('bgFramer').classList.remove('dragging'); flushBgSave(); }
+  });
 });
 
 $('btnExport').addEventListener('click', exportData);

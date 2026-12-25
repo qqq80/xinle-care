@@ -19,7 +19,7 @@
 - AI 摘要分析（OpenAI 兼容接口，适配 DeepSeek）
 - 本地存储 + 镜像双写 + 备份恢复
 - 桌面提醒与备份导出
-- 自定义背景图（6 套柔和预设 + 相册自选，可调取景、柔和度与卡片透亮度）
+- 自定义背景图（6 套柔和预设 + 相册自选，可调取景、壁纸模糊/压暗、卡片不透明度/模糊，换图与切换带淡入淡出）
 - 「我的」页二级菜单（预测设置 / 背景图 / 数据管理 / 关于月记）
 
 ## 校验安装包签名
@@ -27,7 +27,7 @@
 每个正式版都用同一把签名密钥签署，升级能否覆盖安装取决于此。下载 APK 后可以用 Android SDK 的 `apksigner` 核对证书指纹：
 
 ```bash
-apksigner verify --print-certs xinle-care-v1.3.0.apk
+apksigner verify --print-certs xinle-care-v1.3.1.apk
 ```
 
 对得上的证书 SHA-256 指纹应是：
@@ -57,7 +57,7 @@ build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / ap
 环境：Android SDK（build-tools 34.0.0、platforms/android-34）、JDK 8+、Python 3。
 
 ```bash
-VERSION_CODE=23 VERSION_NAME=1.3.0 ./build.sh
+VERSION_CODE=24 VERSION_NAME=1.3.1 ./build.sh
 ```
 
 输出 `鑫乐关心-v{版本}.apk`。首次构建如缺少密钥会自动生成；**官方安装包的签名密钥仅本地备份，不随仓库公开**，要发布可覆盖安装的升级包必须使用自己的原密钥。
@@ -65,10 +65,10 @@ VERSION_CODE=23 VERSION_NAME=1.3.0 ./build.sh
 ## 发布流程
 
 1. 改 `app/assets/yueji.html`（页面与业务逻辑都在这一个文件里）
-2. 升版本号：`VERSION_CODE` **只能单调递增，不能回退**（当前 23），`VERSION_NAME` 同步改成如 `1.4.0`
-3. 构建：`VERSION_CODE=23 VERSION_NAME=1.3.0 ./build.sh`
-4. 校验指纹：`apksigner verify --print-certs 鑫乐关心-v1.3.0.apk`，确认为上面的 `72:F9:…:A2:EF`
-5. 打 tag 并发 Release：tag 用 `v1.3.0`，把 APK 作为附件上传（命名建议 `xinle-care-v1.3.0.apk`）
+2. 升版本号：`VERSION_CODE` **只能单调递增，不能回退**（当前 24），`VERSION_NAME` 同步改成如 `1.4.0`
+3. 构建：`VERSION_CODE=24 VERSION_NAME=1.3.1 ./build.sh`
+4. 校验指纹：`apksigner verify --print-certs 鑫乐关心-v1.3.1.apk`，确认为上面的 `72:F9:…:A2:EF`
+5. 打 tag 并发 Release：tag 用 `v1.3.1`，把 APK 作为附件上传（命名建议 `xinle-care-v1.3.1.apk`）
 6. 升级回归：先装旧版并录入几条记录 → 直接覆盖装新版 → 确认记录、设置、提醒都还在
 
 ## 数据与升级
@@ -85,4 +85,4 @@ VERSION_CODE=23 VERSION_NAME=1.3.0 ./build.sh
 
 ## 当前版本
 
-v1.3.0（versionCode 23）
+v1.3.1（versionCode 24）
