@@ -1,0 +1,15 @@
+# 签名密钥（仅本地保存，绝不入库/公开）
+keystore/
+
+# 构建产物
+build/
+*.apk
+*.idsig
+
+# Python
+__pycache__/
+*.pyc
+
+# 日志与临时文件
+*.log
+.DS_Store
