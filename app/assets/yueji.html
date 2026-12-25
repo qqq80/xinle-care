@@ -25,6 +25,13 @@
   --ui-heat-0:#EEF2EF; --ui-heat-1:#FBE0E9; --ui-heat-2:#F4B9CE;
   --ui-heat-3:#E7799B; --ui-heat-4:#C84C77;
   --ui-alert-soft:#F4DFD9; --ui-alert-ink:#A34B35;
+  /* 日历相位配色（保留粉→紫→薄荷/暖杏层次） */
+  --cal-period-1:#ff90a9; --cal-period-2:#ee6d8e;
+  --cal-predict-a:#fff0f5; --cal-predict-b:#ffe4ed; --cal-predict-line:#f4a9bf;
+  --cal-fertile-bg:#f1e7fb; --cal-fertile-ink:#8353ad;
+  --cal-ovu-1:#c495e9; --cal-ovu-2:#a877d4;
+  --cal-follicular:#f4fbf8; --cal-luteal:#fff8f1;
+  --cal-sel-ring:#a877d4; --cal-sel-glow:rgba(168,119,212,.16);
   --ui-space-4:4px; --ui-space-8:8px; --ui-space-12:12px; --ui-space-16:16px;
   --ui-space-20:20px; --ui-space-24:24px; --ui-space-32:32px; --ui-space-40:40px;
   --ui-content-max:520px; --ui-gutter:16px; --ui-tap-min:44px; --ui-row-min:48px;
@@ -176,7 +183,7 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
 .cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .cal-week{margin-bottom:7px}
 .cal-week span{text-align:center;font-size:12px;color:var(--ink3)}
-.cal-week span.sun{color:var(--ui-primary)}
+.cal-week span.sun{color:var(--cal-period-2)}
 .cell{aspect-ratio:1/1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;border:1px solid transparent;background:transparent;transition:transform .22s,background .3s,box-shadow .25s;animation:cellIn .42s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--d,0)*13ms)}
 @keyframes cellIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
 .cell:active{transform:scale(.89)}
@@ -185,20 +192,20 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
 .cell .num{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;position:relative;z-index:2}
 .cell.future .num{color:var(--ink3)}
 .cell .mark{width:4px;height:4px;border-radius:50%;position:absolute;bottom:4px;left:50%;transform:translateX(-50%);z-index:2}
-.cell.is-period{background:var(--ui-primary);box-shadow:0 5px 13px rgba(190,59,104,.22)}
+.cell.is-period{background:linear-gradient(150deg,var(--cal-period-1),var(--cal-period-2));box-shadow:0 5px 13px rgba(238,109,142,.28)}
 .cell.is-period .num{color:var(--ui-surface);font-weight:700}
-.cell.is-predict{background:repeating-linear-gradient(135deg,var(--ui-primary-soft),var(--ui-primary-soft) 5px,var(--ui-primary-soft) 5px,var(--ui-primary-soft) 10px);border:1px dashed var(--ui-primary-2)}
+.cell.is-predict{background:repeating-linear-gradient(135deg,var(--cal-predict-a),var(--cal-predict-a) 5px,var(--cal-predict-b) 5px,var(--cal-predict-b) 10px);border:1px dashed var(--cal-predict-line)}
 .cell.is-predict .num{color:var(--pink-d)}
-.cell.is-fertile{background:var(--purple-s)}
-.cell.is-fertile .num{color:var(--ui-primary-strong)}
-.cell.is-ovu{background:var(--ui-primary-2);box-shadow:0 5px 13px rgba(190,59,104,.14)}
+.cell.is-fertile{background:var(--cal-fertile-bg)}
+.cell.is-fertile .num{color:var(--cal-fertile-ink)}
+.cell.is-ovu{background:linear-gradient(150deg,var(--cal-ovu-1),var(--cal-ovu-2));box-shadow:0 5px 13px rgba(168,119,212,.3)}
 .cell.is-ovu .num{color:var(--ui-surface);font-weight:700}
-.cell.is-follicular{background:var(--ui-surface-muted)}
-.cell.is-luteal{background:var(--ui-surface-muted)}
+.cell.is-follicular{background:var(--cal-follicular)}
+.cell.is-luteal{background:var(--cal-luteal)}
 .cell.has-log .mark{background:var(--pink)}
 .cell.is-period.has-log .mark,.cell.is-ovu.has-log .mark{background:var(--ui-surface)}
-.cell.is-today{border:2px solid var(--pink);box-shadow:0 0 0 3px rgba(190,59,104,.13)}
-.cell.is-selected{box-shadow:0 0 0 3px var(--purple),0 0 0 5px rgba(168,119,212,.16);z-index:3}
+.cell.is-today{border:2px solid var(--pink);box-shadow:0 0 0 3px rgba(238,109,142,.13)}
+.cell.is-selected{box-shadow:0 0 0 3px var(--cal-sel-ring),0 0 0 5px var(--cal-sel-glow);z-index:3}
 .cell.is-selected .num{font-weight:800}
 .cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 20px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
 .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
@@ -469,7 +476,7 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .btn-row.three{grid-template-columns:repeat(3,1fr);gap:8px}
 .btn-row.three .btn{padding:13px 4px;font-size:13px}
-.cell.is-period-end::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--ui-surface);box-shadow:0 0 0 2px rgba(190,59,104,.6);z-index:3}
+.cell.is-period-end::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--ui-surface);box-shadow:0 0 0 2px rgba(238,109,142,.6);z-index:3}
 .hist-date small{display:block;font-size:12px;color:var(--ink3);line-height:1.35}
 /* 预测设置智能推荐 */
 .tune-entry{background:var(--ui-surface-muted);border:0;border-radius:16px;padding:14px 15px;margin:0 0 8px}
@@ -586,10 +593,10 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
         <div data-page-node-id="vKZwp7OBwyHf5DUaSFapXU" class="cal-week"><span data-page-node-id="yf80yKWdFagsoiex4SlQMq"><!--pnid:OqGsvMzexJXgUMUABVK6uO-->一</span><span data-page-node-id="Ra0rEaa7mhW2XZp6xPJc3C"><!--pnid:iYCn5oBu097qPt1gkXpbG4-->二</span><span data-page-node-id="72iTfci1971703DJoQ1Qps"><!--pnid:E4ZxE5RJuYSDPQbmBmkoNy-->三</span><span data-page-node-id="QyMcepQBnMWn1jp9ggAXO9"><!--pnid:1PkjLGZOlhn87TUOfW5f2Y-->四</span><span data-page-node-id="zNzlgxvUd88wY57jAJxsQt"><!--pnid:roH4wtZhOglbww2ckibzEN-->五</span><span data-page-node-id="B1EofggVTnjyehrFOLa01L"><!--pnid:kE7NSH2QJkWcm6fZvcoDaC-->六</span><span data-page-node-id="OERqFKX85OQq7xSCsc8pfz" class="sun"><!--pnid:ztztNJGHoPbVc6GnwRRV6X-->日</span></div>
         <div data-page-node-id="tXWrQquCRz2R63ZnqC7RmN" class="cal-grid" id="calGrid"></div>
         <div data-page-node-id="oeP97zf2qn3tkvpJ1EySOp" class="cal-legend">
-          <span data-page-node-id="GnVbgNYyuBpaRezErwIRYq" class="lg"><i data-page-node-id="74OPGdpKaGcFVgYKV4NRmX" style="background:linear-gradient(150deg,var(--ui-primary-2),var(--ui-primary))"></i><!--pnid:VfPcvSi78RSg20xeJ5sNpj-->月经期</span>
-          <span data-page-node-id="BWKqWnfxnvm6ffvB9lwEtB" class="lg"><i data-page-node-id="taXWDCTAU4bRAsk3hkHAVL" style="background:var(--ui-primary-soft); border:1px dashed var(--ui-primary-2)"></i><!--pnid:o26pEypeMBkIWpz6Vwfhy1-->预测经期</span>
-          <span data-page-node-id="WV5g8en0VT8WT4ULD6tXlU" class="lg"><i data-page-node-id="2DzpwLnCFlLqX9WY33gJLn" style="background:var(--ui-primary-soft)"></i><!--pnid:UzjptsyEOSOIK1KArlX2VT-->易孕期</span>
-          <span data-page-node-id="Uyhdjv29tV0ohh9WCaeTXD" class="lg"><i data-page-node-id="XHlP4ewyq3AfJRRGxb7YuK" style="background:var(--ui-primary-2)"></i><!--pnid:NJnQdl6fek2z6Yz7AyyljW-->排卵日</span>
+          <span data-page-node-id="GnVbgNYyuBpaRezErwIRYq" class="lg"><i data-page-node-id="74OPGdpKaGcFVgYKV4NRmX" style="background:linear-gradient(150deg,var(--cal-period-1),var(--cal-period-2))"></i><!--pnid:VfPcvSi78RSg20xeJ5sNpj-->月经期</span>
+          <span data-page-node-id="BWKqWnfxnvm6ffvB9lwEtB" class="lg"><i data-page-node-id="taXWDCTAU4bRAsk3hkHAVL" style="background:var(--cal-predict-b); border:1px dashed var(--cal-predict-line)"></i><!--pnid:o26pEypeMBkIWpz6Vwfhy1-->预测经期</span>
+          <span data-page-node-id="WV5g8en0VT8WT4ULD6tXlU" class="lg"><i data-page-node-id="2DzpwLnCFlLqX9WY33gJLn" style="background:var(--cal-fertile-bg)"></i><!--pnid:UzjptsyEOSOIK1KArlX2VT-->易孕期</span>
+          <span data-page-node-id="Uyhdjv29tV0ohh9WCaeTXD" class="lg"><i data-page-node-id="XHlP4ewyq3AfJRRGxb7YuK" style="background:var(--cal-ovu-2)"></i><!--pnid:NJnQdl6fek2z6Yz7AyyljW-->排卵日</span>
         </div>
       </div>
       <div class="card daylog" id="daylogCard">
