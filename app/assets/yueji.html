@@ -69,6 +69,21 @@ body::after{width:320px;height:320px;bottom:60px;right:-130px;background:var(--u
 @keyframes float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(28px,34px,0) scale(1.16)}}
 
 /* 背景图层 */
+
+.bg-layer .bg-img{position:absolute;display:none;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none}
+.bg-layer.show-img .bg-img{display:block}
+.bg-layer .bg-veil{z-index:1}
+body.bg-custom .card,body.bg-custom .mini,body.bg-custom .care-card,body.bg-custom .stat-box{
+  background:rgba(255,255,255,var(--ui-card-alpha,.72));
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)
+}
+.bg-framer-wrap{display:none;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.bg-framer-wrap.show{display:flex}
+.bg-framer{width:156px;height:338px;border-radius:18px;overflow:hidden;position:relative;background:var(--ui-surface-muted);box-shadow:var(--ui-shadow-md);touch-action:none;cursor:grab}
+.bg-framer:active{cursor:grabbing}
+.bg-framer img{position:absolute;max-width:none;max-height:none;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.bg-framer-hint{font-size:11px;color:var(--ui-ink-3)}
+
 .bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;transition:background-image .35s var(--ease-standard)}
 .bg-layer .bg-veil{position:absolute;inset:0;background:transparent;transition:background .25s var(--ease-standard)}
 body.has-bg::before,body.has-bg::after{display:none}
@@ -524,10 +539,41 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
 .bulk-foot .btn{padding:11px 8px;font-size:12px;border-radius:12px}
 .bulk-hint{font-size:12px;color:var(--ink3);margin-top:9px;line-height:1.65}
 
+
+/* ---- 我的页二级菜单 ---- */
+.me-menu-title{font-size:23px;font-weight:800;color:var(--ink);padding:6px 6px 14px;letter-spacing:-.02em}
+.me-nav-list{display:flex;flex-direction:column;gap:10px}
+.me-nav-item{width:100%;display:flex;align-items:center;gap:13px;text-align:left;font-family:inherit;
+  background:var(--ui-surface);border:0;border-radius:20px;box-shadow:var(--ui-shadow-card);
+  padding:14px 16px;min-height:74px;cursor:pointer;color:var(--ink);
+  transition:transform .22s var(--ease-standard),box-shadow .22s var(--ease-standard);
+  -webkit-tap-highlight-color:transparent}
+.me-nav-item:active{transform:scale(.975);box-shadow:var(--ui-shadow-sm)}
+.me-nav-ico{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--ui-primary-soft)}
+.me-nav-ico svg{width:21px;height:21px;fill:none;stroke:var(--ui-primary-strong);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.me-nav-ico.ico-bg{background:var(--cal-fertile-bg)}
+.me-nav-ico.ico-bg svg{stroke:var(--cal-fertile-ink)}
+.me-nav-ico.ico-data{background:var(--cal-follicular)}
+.me-nav-ico.ico-data svg{stroke:#3E7A6B}
+.me-nav-ico.ico-about{background:var(--cal-luteal)}
+.me-nav-ico.ico-about svg{stroke:var(--ui-gold-ink)}
+.me-nav-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.me-nav-txt b{font-size:15px;font-weight:750;color:var(--ink);line-height:1.3}
+.me-nav-txt small{font-size:12px;color:var(--ink3);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-nav-arrow{font-size:24px;color:var(--ink3);line-height:1;font-weight:300;flex:none;padding:0 2px}
+.me-menu-foot{text-align:center;font-size:12px;color:var(--ink3);padding:20px 0 8px}
+.me-sub-head{display:flex;align-items:center;gap:8px;padding:4px 0 12px;min-height:48px}
+.me-back{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 10px 0 2px;
+  border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:700;color:var(--ui-primary-strong);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.me-back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.me-sub-title{font-size:15px;font-weight:600;color:var(--ink3)}
+.me-sub-body{display:none}
+.me-sub-body.on{display:block;animation:meSubIn .30s var(--ease-standard) both}
+@keyframes meSubIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body data-page-node-id="dMUOU4NSieFj8UkLLzUr1P">
-  <div id="bgLayer" class="bg-layer" aria-hidden="true"><div class="bg-veil" id="bgVeil"></div></div>
+  <div id="bgLayer" class="bg-layer" aria-hidden="true"><img id="bgImg" class="bg-img" alt=""><div class="bg-veil" id="bgVeil"></div></div>
 <div data-page-node-id="6Mqvxj81k9U3dALXmmGIua" id="app">
   <header data-page-node-id="ncWAwrdUqeLuFnqf8lBNb9" class="topbar">
     <div data-page-node-id="uZMV4ldjd1fv3J9lFbZd9B" class="brand">
@@ -671,8 +717,39 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
 
     <!--pnid:4JYYg4OShZs4ekYKqBQGCe--><!-- 我的 -->
     <section data-page-node-id="bzM1wB04rNe49ZXB56XvbT" class="page" id="page-me">
-      <div data-page-node-id="deLPVEALTg7KbZpNU5mteu" class="stagger" id="meStagger">
-        <div data-page-node-id="fFfhWMbAm6OqSrNR04zh4v" class="card" style="--i:0">
+      <div id="meMenu" class="stagger">
+        <div class="me-menu-title" style="--i:0">我的</div>
+        <div class="me-nav-list" style="--i:1">
+          <button type="button" class="me-nav-item" data-sub="tune">
+            <span class="me-nav-ico ico-tune"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="12" r="2.2"/><circle cx="11" cy="17" r="2.2"/></svg></span>
+            <span class="me-nav-txt"><b>预测设置</b><small>周期、经期、提醒与黄体期</small></span>
+            <span class="me-nav-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="me-nav-item" data-sub="bg">
+            <span class="me-nav-ico ico-bg"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 3.5 3.5L16 12l4 4.5"/></svg></span>
+            <span class="me-nav-txt"><b>背景图</b><small>预设、相册自选、取景与透亮度</small></span>
+            <span class="me-nav-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="me-nav-item" data-sub="data">
+            <span class="me-nav-ico ico-data"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span>
+            <span class="me-nav-txt"><b>数据管理</b><small>导出备份、导入与批量补录</small></span>
+            <span class="me-nav-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="me-nav-item" data-sub="about">
+            <span class="me-nav-ico ico-about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg></span>
+            <span class="me-nav-txt"><b>关于月记</b><small>隐私说明、设计借鉴与免责声明</small></span>
+            <span class="me-nav-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+        <div class="me-menu-foot" style="--i:2">数据仅存本机，离线可用</div>
+      </div>
+
+      <div id="meSub" style="display:none">
+        <div class="me-sub-head">
+          <button type="button" class="me-back" id="btnMeBack" aria-label="返回我的"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>我的</span></button>
+          <span class="me-sub-title" id="meSubTitle"></span>
+        </div>
+        <div class="me-sub-body" data-sub="tune"><div class="stagger"><div data-page-node-id="fFfhWMbAm6OqSrNR04zh4v" class="card" style="--i:0">
           <div data-page-node-id="JjogonnHz6lM6pfQSDfQ15" class="sec-title" style="margin:0 0 6px"><!--pnid:sa9IdYygsLipfs85AzUxuY-->预测设置</div>
           <div data-page-node-id="lCXyizSX6jRMOcifjc0Uxh" id="tuneSlot"></div>
           <div data-page-node-id="E9fIaCqqZsvgHjcmkZJGn6" class="set-row"><div data-page-node-id="i438WttzJr7F1LsalJjcHq"><div data-page-node-id="RurCjAWgt1bzy2zlKJYRyZ" class="lb"><!--pnid:Zw8IMQrY6r5qImfwu9g8OP-->默认周期长度</div><div data-page-node-id="jbskdceh1GomA4tgfdOdiS" class="sb"><!--pnid:dDY1xQ55Lmoys9KN8NMJ71-->记录不足两次时使用</div></div>
@@ -684,22 +761,40 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
           <div data-page-node-id="oXMQIGshmGnXW9aAlRvEzh" class="set-row"><div data-page-node-id="jPQO3dBYfRuLkfT0KsKrxb"><div data-page-node-id="8WxuzMkh4AErixGqRtSrhC" class="lb"><!--pnid:0Jt39NHVB81EIQcMU9izx9-->黄体期长度</div><div data-page-node-id="RpajPBgib1U8vbjr0JrpwM" class="sb"><!--pnid:ednF9HWsY13yf0IVBpSzbu-->排卵日由下次经期倒推，默认 14 天</div></div>
             <div data-page-node-id="bZkzlkUca4oKV39L9TBZqf" class="stepper" data-key="luteal" data-max="20" data-min="10"><button data-page-node-id="yHKfKyTpQqUJrTuXWdIMZk" data-d="-1"><!--pnid:tjqWPGbonirrIcsWCWOp5w-->−</button><span data-page-node-id="gK3vrwmDm0DAufakP34WeY"></span><button data-page-node-id="ROXVUA5n1HupgLHzfUl0de" data-d="1"><!--pnid:EjEj4b6OEhU0it9wspwVqu-->+</button></div></div>
         </div>
-                <div class="card" style="--i:1">
+</div></div>
+        <div class="me-sub-body" data-sub="bg"><div class="stagger">                <div class="card" style="--i:1">
           <div class="sec-title" style="margin:0 0 6px">背景图</div>
-          <p class="muted" style="margin:0 0 12px">选一套柔和底色，或从相册挑喜欢的图片；卡片保持纯白，文字依然清晰。</p>
+          <p class="muted" style="margin:0 0 12px">选一套柔和底色，或从相册挑喜欢的图片；可拖动取景并调节卡片透亮度。</p>
           <div class="bg-presets" id="bgPresets"></div>
           <div class="link-row" style="margin-top:12px">
             <button type="button" class="btn btn-ghost btn-sm" id="btnBgPick">从相册选图</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btnBgReset">恢复默认</button>
           </div>
           <input accept="image/*" id="bgFileInput" type="file" style="display:none">
-          <div class="bg-mask-row" id="bgMaskRow">
-            <span class="lb">背景柔和度</span>
-            <input type="range" id="bgMask" min="20" max="80" step="5" value="45">
-            <span id="bgMaskVal">45%</span>
+          <div id="bgCustomBox">
+            <div class="bg-framer-wrap" id="bgFramerWrap">
+              <div class="bg-framer" id="bgFramer"><img id="bgFrameImg" alt=""></div>
+              <div class="bg-framer-hint">先调缩放，再按住图片拖动取景</div>
+            </div>
+            <div class="bg-mask-row" id="bgScaleRow">
+              <span class="lb">背景缩放</span>
+              <input type="range" id="bgScale" min="1" max="2" step="0.05" value="1">
+              <span id="bgScaleVal">1.00×</span>
+            </div>
+            <div class="bg-mask-row" id="bgMaskRow">
+              <span class="lb">背景柔和度</span>
+              <input type="range" id="bgMask" min="20" max="80" step="5" value="25">
+              <span id="bgMaskVal">25%</span>
+            </div>
+            <div class="bg-mask-row" id="bgAlphaRow">
+              <span class="lb">卡片透亮度</span>
+              <input type="range" id="bgAlpha" min="55" max="100" step="1" value="72">
+              <span id="bgAlphaVal">72%</span>
+            </div>
           </div>
         </div>
-<div data-page-node-id="tiUYbShVlNpMuq4XQCOdzj" class="card" style="--i:1">
+</div></div>
+        <div class="me-sub-body" data-sub="data"><div class="stagger"><div data-page-node-id="tiUYbShVlNpMuq4XQCOdzj" class="card" style="--i:1">
           <div data-page-node-id="pF4k0PMVqaBhUB7PBUr5JG" class="sec-title" style="margin:0 0 6px"><!--pnid:FG5M7SapqGcECuftccia13-->数据管理</div>
           <p data-page-node-id="KjAec0UeXgrVVJMI70U3qA" class="muted" style="margin:0 0 12px"><!--pnid:waYe9YoIAyAYsslw6UgyPy-->默认完全离线：记录只存在本机，无账号、无后台。只有你在「洞察」页主动点「生成分析」，才会向 DeepSeek 发送一份统计摘要，发送范围可在洞察页切换；API Key 不会写进备份文件。清除浏览器数据或换设备前请先导出备份。</p>
           <div data-page-node-id="Q9XHz9gCKkAVIXdKY2jUrZ" class="link-row">
@@ -711,7 +806,8 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
           <div data-page-node-id="W7ReWWtdSDWTLhUYM4H1I6" id="bulkSlot"></div>
           <button data-page-node-id="qZxYfLXgOOmzxEytKxAJ0T" class="btn btn-ghost btn-sm btn-block" id="btnClear" style="margin-top:10px; color:var(--ui-warn-ink)"><!--pnid:We4YByxl1dTcziX5xY283o-->清空全部记录</button>
         </div>
-        <div data-page-node-id="yK9CF4dwmVkEpcvu6AtP7Q" class="about" style="--i:4">
+</div></div>
+        <div class="me-sub-body" data-sub="about"><div class="stagger">        <div data-page-node-id="yK9CF4dwmVkEpcvu6AtP7Q" class="about" style="--i:4">
           <b data-page-node-id="YItyR07cjATZSVOVZFBQo2"><!--pnid:4GzU83j14sWOlj0MxXO4sP-->关于月记</b><br data-page-node-id="ncVAgezT1OAU4F48hq88pR"><!--pnid:2Uw9eqJhkXLlFpAj0yjRua-->
           离线可用，添加到手机主屏幕后以全屏 App 方式打开。数据 100% 本地存储，默认不发起任何网络请求；仅在主动生成 AI 分析时联网一次。<br data-page-node-id="L3rIJ9wF7T8Ef4TVvMA08p"><br data-page-node-id="kADZGiY5vnI4EPpbmpRTiC">
           <b data-page-node-id="96z7xlx0IREdOnR2UUEDxN"><!--pnid:gkf637P3dPMCcwKvVKQJAs-->AI 分析</b><br data-page-node-id="xRIFzNmau3AlyTovpm8ddN"><!--pnid:YRSggcxBt7VDWkKHi8aM0P-->
@@ -735,6 +831,7 @@ body.has-bg .cal-hero h2,body.has-bg .cal-hero .cal-sub,body.has-bg .cal-to-stat
             <p class="algo-src">口径参考：Clue（预测用近 12 周期、均值用近 6 周期）、Natural Cycles（检测到新数据即更新预测）。</p>
           </div>
         </details>
+</div></div>
       </div>
     </section>
 
@@ -1142,7 +1239,7 @@ var BG_PRESETS = [
   { id:'sakura', name:'樱轻' },  { id:'mint',  name:'薄荷' },
   { id:'dusk',   name:'暮色' },  { id:'linen', name:'亚麻暖' }
 ];
-function defaultBg(){ return { preset:'default', image:'', mask:45 }; }
+function defaultBg(){ return { preset:'default', image:'', mask:25, posX:50, posY:50, scale:1, cardAlpha:72 }; }
 function normalizeBg(b){
   var d = defaultBg();
   if(!b || typeof b !== 'object') return d;
@@ -1152,6 +1249,10 @@ function normalizeBg(b){
   d.image = (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(img) && img.length < 900000) ? img : '';
   if(d.preset === 'custom' && !d.image) d.preset = 'default';
   d.mask = clampNum(b.mask, 20, 80, 45);
+  d.posX = clampNum(b.posX, 0, 100, 50);
+  d.posY = clampNum(b.posY, 0, 100, 50);
+  var sc = Number(b.scale); d.scale = isFinite(sc) ? Math.min(2, Math.max(1, sc)) : 1;
+  d.cardAlpha = clampNum(b.cardAlpha, 55, 100, 72);
   return d;
 }
 function defaultState(){
@@ -2494,20 +2595,47 @@ async function applyBulk(){
 
 
 /* ---------- 背景图 ---------- */
+function positionBgImg(box, img, bg){
+  var W = box.clientWidth, H = box.clientHeight;
+  var iw = img.naturalWidth, ih = img.naturalHeight;
+  if(!W || !H || !iw || !ih) return null;
+  var k = Math.max(W / iw, H / ih) * (bg.scale || 1);
+  var w = iw * k, h = ih * k;
+  img.style.width = w + 'px'; img.style.height = h + 'px';
+  var maxX = Math.max(0, (w - W) / 2), maxY = Math.max(0, (h - H) / 2);
+  var x = (bg.posX / 100 - .5) * 2 * maxX;
+  var y = (bg.posY / 100 - .5) * 2 * maxY;
+  img.style.left = ((W - w) / 2 + x) + 'px';
+  img.style.top = ((H - h) / 2 + y) + 'px';
+  return { maxX:maxX, maxY:maxY };
+}
+function layoutBgImage(){
+  var bg = normalizeBg(state.bg);
+  if(bg.preset === 'custom' && bg.image){
+    positionBgImg($('bgLayer'), $('bgImg'), bg);
+    if($('bgFramerWrap').classList.contains('show')) positionBgImg($('bgFramer'), $('bgFrameImg'), bg);
+  }
+}
 function applyBg(){
   var bg = normalizeBg(state.bg);
   state.bg = bg;
-  var el = $('bgLayer'), veil = $('bgVeil');
+  var el = $('bgLayer'), veil = $('bgVeil'), img = $('bgImg');
   if(!el) return;
   var isPreset = bg.preset !== 'default' && bg.preset !== 'custom';
-  el.className = 'bg-layer' + (isPreset ? ' bg-' + bg.preset : '');
-  el.style.backgroundImage = (bg.preset === 'custom' && bg.image) ? 'url("' + bg.image + '")' : '';
-  if(bg.preset === 'custom' && bg.image){
+  var isCustom = (bg.preset === 'custom' && !!bg.image);
+  el.className = 'bg-layer' + (isPreset ? ' bg-' + bg.preset : '') + (isCustom ? ' show-img' : '');
+  document.body.classList.toggle('has-bg', isPreset || isCustom);
+  document.body.classList.toggle('bg-custom', isCustom);
+  document.documentElement.style.setProperty('--ui-card-alpha', isCustom ? (bg.cardAlpha / 100).toFixed(2) : '1');
+  if(isCustom){
+    if(img.getAttribute('src') !== bg.image) img.src = bg.image;
     veil.style.background = 'rgba(244,246,245,' + (bg.mask / 100).toFixed(2) + ')';
+    if(img.complete && img.naturalWidth) layoutBgImage();
+    else img.onload = layoutBgImage;
   }else{
     veil.style.background = 'transparent';
+    img.removeAttribute('src');
   }
-  document.body.classList.toggle('has-bg', isPreset || (bg.preset === 'custom' && !!bg.image));
   renderBgSettings();
 }
 function renderBgSettings(){
@@ -2523,9 +2651,17 @@ function renderBgSettings(){
           (bg.image ? '' : '<b>＋</b>') + '</i><span>自选</span></button>';
   box.innerHTML = html;
   var customOn = (bg.preset === 'custom' && !!bg.image);
-  $('bgMaskRow').style.display = customOn ? 'flex' : 'none';
-  $('bgMask').value = bg.mask;
-  $('bgMaskVal').textContent = bg.mask + '%';
+  $('bgCustomBox').style.display = customOn ? 'block' : 'none';
+  $('bgFramerWrap').classList.toggle('show', customOn);
+  $('bgMask').value = bg.mask; $('bgMaskVal').textContent = bg.mask + '%';
+  $('bgScale').value = bg.scale; $('bgScaleVal').textContent = Number(bg.scale).toFixed(2) + '×';
+  $('bgAlpha').value = bg.cardAlpha; $('bgAlphaVal').textContent = bg.cardAlpha + '%';
+  if(customOn){
+    var f = $('bgFrameImg');
+    if(f.getAttribute('src') !== bg.image) f.src = bg.image;
+    if(f.complete && f.naturalWidth) positionBgImg($('bgFramer'), f, bg);
+    else f.onload = function(){ positionBgImg($('bgFramer'), f, bg); };
+  }
 }
 function compressBgImage(file, cb){
   if(!file || !/^image\//.test(file.type || '')){ toast('请选择图片文件'); return; }
@@ -2536,13 +2672,13 @@ function compressBgImage(file, cb){
     img.onload = function(){
       var w = img.naturalWidth, h = img.naturalHeight;
       if(!w || !h){ toast('图片读取失败'); return; }
-      var scale = Math.min(1, 1000 / Math.max(w, h));
+      var scale = Math.min(1, 1200 / Math.max(w, h));
       var c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(w * scale));
       c.height = Math.max(1, Math.round(h * scale));
       try{
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        cb(c.toDataURL('image/jpeg', .72));
+        cb(c.toDataURL('image/jpeg', .75));
       }catch(e){ toast('图片处理失败'); }
     };
     img.onerror = function(){ toast('图片读取失败'); };
@@ -2551,7 +2687,6 @@ function compressBgImage(file, cb){
   r.onerror = function(){ toast('图片读取失败'); };
   r.readAsDataURL(file);
 }
-
 /* ---------- 数据管理 ---------- */
 function exportData(){
   // 备份绝不携带 API Key 与 AI 缓存结果，避免密钥随备份文件外泄
@@ -2616,6 +2751,7 @@ function moveTabIndicator(){
 }
 function switchPage(name){
   if(name === 'today') checkDayRollover();
+  if(name !== 'me') closeMeSub();
   Array.prototype.forEach.call(document.querySelectorAll('.page'), function(p){
     p.classList.toggle('active', p.id === 'page-' + name);
   });
@@ -2650,6 +2786,38 @@ function renderAll(){
   renderToday(); renderCalendar(); renderStats(); renderMe(); renderTuner();
   renderAIShell(); renderAIResult();
 }
+
+
+/* ---- 我的页二级菜单 ---- */
+var ME_SUB_TITLES = { tune:'预测设置', bg:'背景图', data:'数据管理', about:'关于月记' };
+function openMeSub(key){
+  if(!ME_SUB_TITLES[key]) return;
+  $('meMenu').style.display = 'none';
+  $('meSub').style.display = '';
+  $('meSubTitle').textContent = ME_SUB_TITLES[key];
+  Array.prototype.forEach.call(document.querySelectorAll('.me-sub-body'), function(el){
+    var on = el.dataset.sub === key;
+    el.classList.toggle('on', on);
+    if(on){
+      Array.prototype.forEach.call(el.querySelectorAll('.stagger > *'), function(c, i){
+        c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
+        c.style.setProperty('--i', i);
+      });
+    }
+  });
+  window.scrollTo(0, 0);
+}
+function closeMeSub(){
+  $('meSub').style.display = 'none';
+  $('meMenu').style.display = '';
+  Array.prototype.forEach.call(document.querySelectorAll('.me-sub-body'), function(el){ el.classList.remove('on'); });
+  window.scrollTo(0, 0);
+}
+$('meMenu').addEventListener('click', function(e){
+  var btn = e.target.closest('.me-nav-item');
+  if(btn) openMeSub(btn.dataset.sub);
+});
+$('btnMeBack').addEventListener('click', closeMeSub);
 
 /* ---------- 事件绑定 ---------- */
 Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
@@ -2821,6 +2989,7 @@ $('bgFileInput').addEventListener('change', function(){
     var prevPreset = state.bg.preset;
     state.bg.image = dataUrl;
     state.bg.preset = 'custom';
+    state.bg.mask = 25; state.bg.posX = 50; state.bg.posY = 50; state.bg.scale = 1; state.bg.cardAlpha = 72;
     if(!saveState()){
       state.bg.image = prev; state.bg.preset = prevPreset;
       applyBg(); return;
@@ -2838,6 +3007,37 @@ $('bgMask').addEventListener('input', function(){
   applyBg();
 });
 $('bgMask').addEventListener('change', saveState);
+$('bgScale').addEventListener('input', function(){
+  var v = Number(this.value);
+  state.bg.scale = isFinite(v) ? Math.min(2, Math.max(1, v)) : 1;
+  $('bgScaleVal').textContent = state.bg.scale.toFixed(2) + '×';
+  layoutBgImage();
+});
+$('bgScale').addEventListener('change', saveState);
+$('bgAlpha').addEventListener('input', function(){
+  state.bg.cardAlpha = clampNum(this.value, 55, 100, 72);
+  $('bgAlphaVal').textContent = state.bg.cardAlpha + '%';
+  document.documentElement.style.setProperty('--ui-card-alpha', (state.bg.cardAlpha / 100).toFixed(2));
+});
+$('bgAlpha').addEventListener('change', saveState);
+var framerDrag = null;
+$('bgFramer').addEventListener('pointerdown', function(e){
+  if(!state.bg.image) return;
+  var b = positionBgImg($('bgFramer'), $('bgFrameImg'), state.bg);
+  if(!b) return;
+  framerDrag = { x:e.clientX, y:e.clientY, px:state.bg.posX, py:state.bg.posY, rx:b.maxX, ry:b.maxY };
+  try{ $('bgFramer').setPointerCapture(e.pointerId); }catch(err){}
+});
+$('bgFramer').addEventListener('pointermove', function(e){
+  if(!framerDrag) return;
+  var d = framerDrag;
+  if(d.rx > 1) state.bg.posX = clampNum(d.px - (e.clientX - d.x) / d.rx * 50, 0, 100);
+  if(d.ry > 1) state.bg.posY = clampNum(d.py - (e.clientY - d.y) / d.ry * 50, 0, 100);
+  layoutBgImage();
+});
+['pointerup','pointercancel'].forEach(function(ev){
+  $('bgFramer').addEventListener(ev, function(){ if(framerDrag){ framerDrag = null; saveState(); } });
+});
 
 $('btnExport').addEventListener('click', exportData);
 $('btnImport').addEventListener('click', function(){ $('fileInput').click(); });
@@ -2943,6 +3143,7 @@ renderAll();
 renderBulk();
 moveTabIndicator();
 window.addEventListener('resize', moveTabIndicator);
+window.addEventListener('resize', layoutBgImage);
 // app 从后台切回前台 = 一次新的打开：静默重绘今天页，贴士重新随机取一条
 document.addEventListener('visibilitychange', function(){
   if(!document.hidden){
