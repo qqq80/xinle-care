@@ -79,12 +79,12 @@ jobs:
 
       - name: 构建测试 APK
         env:
-          VC: ${{ steps.meta.outputs.code }}
-          VN: ${{ steps.meta.outputs.name }}
+          VERSION_CODE: ${{ steps.meta.outputs.code }}
+          VERSION_NAME: ${{ steps.meta.outputs.name }}
         run: |
           set -euo pipefail
           YUEJI_REQUIRE_EXISTING_KEY=1 ./build.sh
-          ls -lh "鑫乐关心-v${VN}.apk"
+          ls -lh "鑫乐关心-v${VERSION_NAME}.apk"
 
       - name: 校验签名指纹
         env:
