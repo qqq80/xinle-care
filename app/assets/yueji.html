@@ -7,6 +7,8 @@
 <meta data-page-node-id="QOUXFHE0rvrkDknlgL7mlQ" content="月记" name="apple-mobile-web-app-title">
 <meta data-page-node-id="97naAhHxlfNremubRSivUO" content="default" name="apple-mobile-web-app-status-bar-style">
 <meta data-page-node-id="QKgeLRhdaAlUX8KnxiHSm7" content="#F5F5F7" name="theme-color">
+<meta name="app-version" content="1.5.3">
+<meta name="app-build" content="30">
 <title data-page-node-id="59uETyHdWagAoRAJcoOE0o" data-pnid-children="ppJxf8SfTg7BDfLzTAk7vl">月记 · 她的周期</title>
 <style data-page-node-id="SG5v3KL62QW9e9pEHuzVFe" data-pnid-children="fyYSBHQK5xtcrqOT9QGycr">
 :root{
@@ -84,7 +86,7 @@ body::after{width:320px;height:320px;bottom:60px;right:-130px;background:var(--u
 .bg-layer.show-img-next .bg-img-next{display:block}
 .bg-layer .bg-img-next.in{opacity:1}
 .bg-layer .bg-veil{z-index:1}
-body.bg-custom .card,body.bg-custom .mini-grid,body.bg-custom .care-card,body.bg-custom .stat-row,body.bg-custom .me-nav-list,body.bg-custom .ai-sec,body.bg-custom .ai-empty,body.bg-custom .ai-loading,body.bg-custom .ai-stale,body.bg-custom .ai-err,body.bg-custom .notice{
+body.bg-custom .card,body.bg-custom .mini-grid,body.bg-custom .care-card,body.bg-custom .stat-row,body.bg-custom .me-nav-list,body.bg-custom .ai-sec,body.bg-custom .ai-empty,body.bg-custom .ai-loading,body.bg-custom .ai-stale,body.bg-custom .ai-err,body.bg-custom .notice,body.bg-custom .ab-group{
   background:rgba(255,255,255,var(--ui-card-alpha,.80));
   backdrop-filter:blur(var(--ui-card-blur,0px));-webkit-backdrop-filter:blur(var(--ui-card-blur,0px));
   /* 卡片透出壁纸时，卡内文字整体加深一档，避免透出的深色壁纸把灰色小字吃掉；
@@ -1020,6 +1022,48 @@ body.bg-custom .card.bg-card{
 .bg-card .bg-slider-list:last-child{padding-bottom:4px}
 .bg-scale-list{padding:0 0 10px}
 .bg-scale-list .bg-slider-row{border-top:1px solid var(--ui-line);margin-top:2px}
+
+/* 关于页：Melody · Miuix 式居中徽标 + 分组卡片 */
+.ab-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 20px 24px}
+.ab-logo{width:68px;height:68px;border-radius:22px;background:var(--ui-primary-grad);display:grid;place-items:center;box-shadow:0 12px 26px rgba(var(--ui-primary-rgb),.26)}
+.ab-logo svg{width:34px;height:34px}
+.ab-name{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--ui-ink);margin-top:14px}
+.ab-tag{font-size:12.5px;color:var(--ui-ink-3);margin-top:6px;line-height:1.5}
+.ab-ver{display:inline-flex;align-items:center;gap:6px;margin-top:13px;padding:6px 13px;border-radius:999px;background:var(--ui-surface-muted);font-size:12px;color:var(--ui-ink-2);font-variant-numeric:tabular-nums}
+.ab-ver b{font-weight:700;color:var(--ui-ink)}
+.ab-ver i{font-style:normal;font-weight:500;color:var(--ui-ink-3)}
+.ab-ver i:not(:empty)::before{content:"·";margin-right:6px}
+.ab-group{background:var(--ui-surface);border-radius:24px;box-shadow:var(--ui-shadow-card);overflow:hidden;margin-bottom:14px}
+.ab-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;background:none;border:0;font-family:inherit;text-align:left;text-decoration:none;color:var(--ui-ink);cursor:pointer}
+.ab-row + .ab-row{border-top:1px solid var(--ui-line)}
+.ab-row:active{background:var(--ui-surface-muted)}
+.ab-row-ico{width:32px;height:32px;border-radius:10px;background:var(--ui-surface-muted);display:grid;place-items:center;flex:none}
+.ab-row-ico svg{width:18px;height:18px;stroke:var(--ui-ink-2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ab-row-main{flex:1;min-width:0}
+.ab-row-main b{display:block;font-size:14px;font-weight:600;line-height:1.35}
+.ab-row-main small{display:block;font-size:12px;color:var(--ui-ink-3);margin-top:2px;line-height:1.45;word-break:break-all}
+.ab-row-val{flex:none;font-size:12.5px;color:var(--ui-ink-3);font-weight:500;font-variant-numeric:tabular-nums}
+.ab-arrow{flex:none;font-size:18px;line-height:1;color:#C7C7CC}
+.ab-sec{padding:18px 20px}
+.ab-sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ab-sec-h b{font-size:15px;font-weight:700;color:var(--ui-ink)}
+.ab-sec p{margin:8px 0 0;font-size:12.5px;line-height:1.75;color:var(--ui-ink-2)}
+.ab-sec p b{color:var(--ui-ink)}
+.ab-cred{display:grid;gap:11px;margin-top:2px}
+.ab-cred div{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:baseline}
+.ab-cred b{font-size:13px;font-weight:600;color:var(--ui-ink)}
+.ab-cred span{font-size:11px;font-weight:600;color:var(--ui-ink-3);background:var(--ui-surface-muted);border-radius:999px;padding:1px 8px}
+.ab-cred small{grid-column:1/-1;font-size:12px;color:var(--ui-ink-3);line-height:1.5}
+.ab-sec .ab-note{color:var(--ui-ink-3)}
+details.ab-sec summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;color:var(--ui-ink)}
+details.ab-sec summary::-webkit-details-marker{display:none}
+details.ab-sec summary::after{content:"›";font-size:18px;color:#C7C7CC;transition:transform .25s;line-height:1}
+details.ab-sec[open] summary::after{transform:rotate(90deg)}
+.ab-algo p{font-size:12px;line-height:1.75;margin:9px 0 0}
+.ab-algo .algo-src{color:var(--ui-ink-3)}
+.ab-disclaim{background:var(--ui-surface-muted);box-shadow:none}
+.ab-disclaim b{display:block;font-size:13px;font-weight:700;color:var(--ui-ink-2)}
+.ab-foot{text-align:center;font-size:11.5px;color:var(--ui-ink-3);padding:4px 0 2px;line-height:1.6}
 </style>
 </head>
 <body data-page-node-id="dMUOU4NSieFj8UkLLzUr1P">
@@ -1202,7 +1246,7 @@ body.bg-custom .card.bg-card{
           </button>
           <button type="button" class="me-nav-item" data-sub="about">
             <span class="me-nav-ico ico-about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg></span>
-            <span class="me-nav-txt"><b>关于月记</b><small>隐私说明、设计借鉴与免责声明</small></span>
+            <span class="me-nav-txt"><b>关于月记</b><small>版本信息、隐私说明与免责声明</small></span>
             <span class="me-nav-arrow" aria-hidden="true">›</span>
           </button>
         </div>
@@ -1234,12 +1278,12 @@ body.bg-custom .card.bg-card{
           <div class="card bg-card" style="--i:1">
             <div class="bg-sec-title">主色系</div>
             <div class="look-themes" id="lookThemes"></div>
-            <p class="look-note">改变按钮、选中态、进度环与热力色阶；经期格与预测色随主色一起变。</p>
+            <p class="look-note">改变按钮、选中态、进度环与热力色阶；不影响日历页配色。</p>
           </div>
           <div class="card bg-card" style="--i:2">
             <div class="bg-sec-title">日历色系</div>
             <div class="look-cals" id="lookCals"></div>
-            <p class="look-note">只调整卵泡期、黄体期、易孕期与排卵日的底色，经期仍跟随主色系。</p>
+            <p class="look-note">整套日历配色（经期、预测、易孕、排卵、卵泡、黄体），与主色系互不影响。</p>
           </div>
         </div></div>
         <div class="me-sub-body" data-sub="general"><div class="stagger">
@@ -1315,32 +1359,64 @@ body.bg-custom .card.bg-card{
           <button data-page-node-id="qZxYfLXgOOmzxEytKxAJ0T" class="btn btn-ghost btn-sm btn-block" id="btnClear" style="margin-top:10px; color:var(--ui-warn-ink)"><!--pnid:We4YByxl1dTcziX5xY283o-->清空全部记录</button>
         </div>
 </div></div>
-        <div class="me-sub-body" data-sub="about"><div class="stagger">        <div data-page-node-id="yK9CF4dwmVkEpcvu6AtP7Q" class="about" style="--i:4">
-          
-          离线可用，添加到手机主屏幕后以全屏 App 方式打开。数据 100% 本地存储，默认不发起任何网络请求；仅在主动生成 AI 分析时联网一次。<br data-page-node-id="L3rIJ9wF7T8Ef4TVvMA08p"><br data-page-node-id="kADZGiY5vnI4EPpbmpRTiC">
-          <b data-page-node-id="96z7xlx0IREdOnR2UUEDxN"><!--pnid:gkf637P3dPMCcwKvVKQJAs-->AI 分析</b><br data-page-node-id="xRIFzNmau3AlyTovpm8ddN"><!--pnid:YRSggcxBt7VDWkKHi8aM0P-->
-          由 DeepSeek 生成，默认只接收聚合统计与相对周期日，不接收真实日期；「详细」档会额外附带脱敏备注摘录，可在洞察页切换。密钥仅存本机浏览器。<br data-page-node-id="8VZ0snzznSC1SGquv9cVDv"><br data-page-node-id="T5yrfEsmwst4CGHT4TT7AI">
-          <b data-page-node-id="HDyiCyoaadeps3yPXlcxMo"><!--pnid:mv6nEaHCBDxySBZwhCZkHL-->设计借鉴</b><br data-page-node-id="R2YweECHUJpaZbt1nigBgm"><!--pnid:MFBx3ZHtkKBHEifXYO4yZq-->
-          IraSoro/peri（MIT）：移动 App 形态、日历相位着色与阶段说明；<br data-page-node-id="fWz3XSqyi4u4vJYZ1vE7og"><!--pnid:D76xAVJseIYcAiRzZX6pEK-->
-          ovumcy/ovumcy-web（AGPL-3.0）：公开的周期预测规格与测试向量；<br data-page-node-id="WrR2Dj6CoRiZ0Hxov24loF"><!--pnid:0B7amdNWzu0Yi2hxTYXwim-->
-          getify/youperiod.app（MIT）：本地优先、无账号的隐私架构。<br data-page-node-id="DqDkR9w8Xnf7JZtsNfvy5k"><!--pnid:uaL5MwsLxwZw9xMIS7fIIK-->
-          预测逻辑按公开规格独立实现，未复制上述项目的源码。<br data-page-node-id="OmTpdXNt1GXQbu8xrgIaGW"><br data-page-node-id="RxTv0NtCei4VtAmkwdgMIk">
-          <b>项目地址</b><br>
-          <a href="https://github.com/qqq80/xinle-care" target="_blank" rel="noopener">github.com/qqq80/xinle-care</a><br><br>
-          <b data-page-node-id="LNJjwV0PWFZr9A4YqomgRh"><!--pnid:6A5T8v7UwQycmV86sbh9vM-->免责声明</b><br data-page-node-id="4PN13m38lRFW2CtASkCDAE"><!--pnid:NznfmSNWjeuEYXCkqOywdS-->
-          预测为统计学估算，不规律周期误差较大，不构成医疗建议或避孕依据。
-        </div>
-
-        <details class="about algo-note" style="--i:3">
-          <summary>周期预测权重怎么算？</summary>
-          <div class="algo-body">
-            <p><b>取样</b>：近 6 次完整周期（相邻两次经期开始日的间隔），按时间由远到近排列。</p>
-            <p><b>权重</b>：指数加权，每往前 2 个周期权重减半（半衰期 2 个周期）。6 次依次为 0.18 / 0.25 / 0.35 / 0.50 / 0.71 / 1.00，最近一次约为最早一次的 5.7 倍。<br>建议值 = Σ(权重 × 该次天数) ÷ Σ(权重)。</p>
-            <p><b>异常</b>：超出 21–45 天的间隔按边界值代入，且该次权重再乘 0.4，避免一次漏记或异常周期把预测带偏。</p>
-            <p><b>其他</b>：经期天数用同一套加权（正常 2–10 天）；提醒提前天数按裁剪后的周期极差估算。推荐值与首页「平均周期」共用同一函数，口径一致。</p>
-            <p class="algo-src">口径参考：Clue（预测用近 12 周期、均值用近 6 周期）、Natural Cycles（检测到新数据即更新预测）。</p>
+        <div class="me-sub-body" data-sub="about"><div class="stagger">
+          <div class="card ab-hero" style="--i:0">
+            <span class="ab-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z" fill="#fff" opacity=".95"/></svg></span>
+            <div class="ab-name">鑫乐关心</div>
+            <div class="ab-tag">月记 · 她的周期 · 数据只留在本机</div>
+            <span class="ab-ver"><b id="aboutVer">v1.5.3</b><i id="aboutBuild">构建 30</i></span>
           </div>
-        </details>
+
+          <div class="ab-group" style="--i:1">
+            <div class="ab-row">
+              <span class="ab-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg></span>
+              <span class="ab-row-main"><b>当前版本</b><small>升级时直接覆盖安装，记录与设置保留</small></span>
+              <span class="ab-row-val" id="aboutVerRow">1.5.3（30）</span>
+            </div>
+            <a class="ab-row" href="https://github.com/qqq80/xinle-care" target="_blank" rel="noopener">
+              <span class="ab-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
+              <span class="ab-row-main"><b>项目地址</b><small>github.com/qqq80/xinle-care</small></span>
+              <span class="ab-arrow" aria-hidden="true">›</span>
+            </a>
+            <a class="ab-row" href="https://github.com/qqq80/xinle-care/releases" target="_blank" rel="noopener">
+              <span class="ab-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M9 12h7M9 16h5"/></svg></span>
+              <span class="ab-row-main"><b>更新日志</b><small>每个版本改了什么</small></span>
+              <span class="ab-arrow" aria-hidden="true">›</span>
+            </a>
+          </div>
+
+          <div class="card ab-sec" style="--i:2">
+            <div class="ab-sec-h"><b>隐私与数据</b></div>
+            <p>离线可用，记录与设置 100% 存在这台手机本地，不上传、不需要账号；除主动发起的 AI 分析外不联网。</p>
+            <p><b>AI 分析</b>　由 DeepSeek 生成。默认只发送聚合统计与相对周期日，不发送真实日期；「详细」档额外附带脱敏备注摘录。API Key 仅存在本机。</p>
+          </div>
+
+          <div class="card ab-sec" style="--i:3">
+            <div class="ab-sec-h"><b>设计借鉴</b></div>
+            <div class="ab-cred">
+              <div><b>IraSoro/peri</b><span>MIT</span><small>移动 App 形态、日历相位着色与阶段说明</small></div>
+              <div><b>ovumcy/ovumcy-web</b><span>AGPL-3.0</span><small>公开的周期预测规格与测试向量</small></div>
+              <div><b>getify/youperiod.app</b><span>MIT</span><small>本地优先、无账号的隐私架构</small></div>
+            </div>
+            <p class="ab-note">预测逻辑按公开规格独立实现，未复制上述项目的源码。</p>
+          </div>
+
+          <details class="card ab-sec ab-algo" style="--i:4">
+            <summary>周期预测权重怎么算？</summary>
+            <div class="algo-body">
+              <p><b>取样</b>：近 6 次完整周期（相邻两次经期开始日的间隔），按时间由远到近排列。</p>
+              <p><b>权重</b>：指数加权，每往前 2 个周期权重减半（半衰期 2 个周期）。6 次依次为 0.18 / 0.25 / 0.35 / 0.50 / 0.71 / 1.00，最近一次约为最早一次的 5.7 倍。<br>建议值 = Σ(权重 × 该次天数) ÷ Σ(权重)。</p>
+              <p><b>异常</b>：超出 21–45 天的间隔按边界值代入，且该次权重再乘 0.4，避免一次漏记或异常周期把预测带偏。</p>
+              <p><b>其他</b>：经期天数用同一套加权（正常 2–10 天）；提醒提前天数按裁剪后的周期极差估算。推荐值与首页「平均周期」共用同一函数，口径一致。</p>
+              <p class="algo-src">口径参考：Clue（预测用近 12 周期、均值用近 6 周期）、Natural Cycles（检测到新数据即更新预测）。</p>
+            </div>
+          </details>
+
+          <div class="card ab-sec ab-disclaim" style="--i:5">
+            <b>免责声明</b>
+            <p>预测为统计学估算，不规律周期误差较大，不构成医疗建议或避孕依据。</p>
+          </div>
+          <div class="ab-foot" style="--i:6">鑫乐关心 · 本地优先，安心记录</div>
 </div></div>
       </div>
     </section>
@@ -3428,10 +3504,30 @@ function switchPage(name){
   window.scrollTo(0, 0);
 }
 function renderAll(){
-  renderToday(); renderCalendar(); renderStats(); renderMe(); renderTuner();
+  renderToday(); renderCalendar(); renderStats(); renderMe(); renderTuner(); renderAbout();
   renderAIShell(); renderAIResult();
 }
 
+
+/* ---- 关于页：版本信息（APK 内取原生包信息，网页预览读 meta 兜底） ---- */
+function appVersionInfo(){
+  try{
+    if(window.YuejiBridge && typeof YuejiBridge.appVersionName === 'function'){
+      var n = String(YuejiBridge.appVersionName() || '').trim();
+      var c = typeof YuejiBridge.appVersionCode === 'function' ? Number(YuejiBridge.appVersionCode()) || 0 : 0;
+      if(n) return { name:n, code:c };
+    }
+  }catch(e){}
+  var m = document.querySelector('meta[name="app-version"]');
+  var b = document.querySelector('meta[name="app-build"]');
+  return { name: (m && m.content) || '', code: Number(b && b.content) || 0 };
+}
+function renderAbout(){
+  var v = appVersionInfo();
+  var el = $('aboutVer'); if(el) el.textContent = v.name ? 'v' + v.name : '—';
+  var bd = $('aboutBuild'); if(bd) bd.textContent = v.code ? '构建 ' + v.code : '';
+  var rv = $('aboutVerRow'); if(rv) rv.textContent = v.name ? (v.name + (v.code ? '（' + v.code + '）' : '')) : '—';
+}
 
 /* ---- 外观与默认首页 ---- */
 function applyLook(){
