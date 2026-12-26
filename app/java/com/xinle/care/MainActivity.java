@@ -60,6 +60,7 @@ public class MainActivity extends Activity {
     private MirrorStore mirror;
     private String pageCache;
     private ValueCallback<Uri[]> fileCallback;
+    private boolean backPending = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -368,8 +369,25 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        if (web == null) { exitApp(); return; }
+        if (backPending) return;
+        backPending = true;
+        web.evaluateJavascript(
+            "(function(){try{return window.__yuejiBack?String(window.__yuejiBack()):'false';}catch(e){return 'false';}})()",
+            new ValueCallback<String>() {
+                @Override public void onReceiveValue(String value) {
+                    backPending = false;
+                    boolean handled = "true".equals(value) || "\"true\"".equals(value);
+                    if (handled) return;
+                    if (web != null && web.canGoBack()) web.goBack();
+                    else exitApp();
+                }
+            });
+    }
+
+    /** 逐级返回都未消费时才退出 App。 */
+    private void exitApp() {
+        super.onBackPressed();
     }
 
     @Override

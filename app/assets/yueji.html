@@ -17,16 +17,16 @@
   --ui-line:#E6ECE8; --ui-line-strong:#D2DBD6;
   --ui-ink:#151916; --ui-ink-2:#4B574F; --ui-ink-3:#7C8880;
   /* 柔和粉主色：仅替换这 5 项即可换整套主色 */
-  --ui-primary:#E7799B; --ui-primary-2:#F2A8C0;
-  --ui-primary-strong:#BE3B68; --ui-primary-soft:#FCE9F0; --ui-on-primary:#FFFFFF;
+  --ui-primary:#FF86A6; --ui-primary-2:#FFC2D3;
+  --ui-primary-strong:#FF7696; --ui-primary-soft:#FFF0F5; --ui-on-primary:#FFFFFF;
   --ui-gold:#C69B52; --ui-gold-ink:#82612B;
   --ui-warn:#C9715B; --ui-warn-ink:#A34B35;
-  --ui-info:#3E6F82; --ui-focus:#BE3B68;
-  --ui-heat-0:#EEF2EF; --ui-heat-1:#FBE0E9; --ui-heat-2:#F4B9CE;
-  --ui-heat-3:#E7799B; --ui-heat-4:#C84C77;
+  --ui-info:#4E6E86; --ui-focus:#FF7696;
+  --ui-heat-0:#F2F2F5; --ui-heat-1:#FFE8F0; --ui-heat-2:#FFC4D6;
+  --ui-heat-3:#FF86A6; --ui-heat-4:#FF7696;
   --ui-alert-soft:#F4DFD9; --ui-alert-ink:#A34B35;
   /* 日历相位配色（保留粉→紫→薄荷/暖杏层次） */
-  --cal-period-1:#ff90a9; --cal-period-2:#ee6d8e;
+  --cal-period-1:#FF95B3; --cal-period-2:#FF7696;
   --cal-predict-a:#fff0f5; --cal-predict-b:#ffe4ed; --cal-predict-line:#f4a9bf;
   --cal-fertile-bg:#f1e7fb; --cal-fertile-ink:#8353ad;
   --cal-ovu-1:#c495e9; --cal-ovu-2:#a877d4;
@@ -102,7 +102,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .bg-swatch{width:100%;height:52px;border-radius:14px;display:grid;place-items:center;background-size:cover;background-position:center;box-shadow:var(--ui-shadow-sm);transition:transform .28s var(--ease-spring),box-shadow .2s}
 .bg-swatch b{font-size:18px;font-weight:400;color:var(--ink-3)}
 .bg-opt:active .bg-swatch{transform:scale(.94);transition:transform .1s var(--ease-standard)}
-.bg-opt.on .bg-swatch{box-shadow:0 0 0 2px var(--ui-primary-strong),0 6px 14px rgba(190,59,104,.18);transform:translateY(-2px)}
+.bg-opt.on .bg-swatch{box-shadow:0 0 0 2px var(--ui-primary-strong),0 6px 14px rgba(247,92,134,.18);transform:translateY(-2px)}
 .bg-opt.on:active .bg-swatch{transform:translateY(-2px) scale(.94)}
 .bg-opt.on span{color:var(--ui-primary-strong);font-weight:700}
 .bg-p-default{background:var(--ui-bg)}
@@ -135,17 +135,17 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .bg-slider-row input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;
   background:linear-gradient(90deg,var(--ui-primary-strong) var(--pct,0%),var(--ui-line-strong) var(--pct,0%))}
 .bg-slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;
-  background:var(--ui-surface);border:2px solid var(--ui-primary-strong);box-shadow:0 2px 8px rgba(190,59,104,.26);
+  background:var(--ui-surface);border:2px solid var(--ui-primary-strong);box-shadow:0 2px 8px rgba(247,92,134,.26);
   transition:transform .22s var(--ease-spring),box-shadow .22s}
-.bg-slider-row input[type=range]:active::-webkit-slider-thumb{transform:scale(1.24);box-shadow:0 3px 14px rgba(190,59,104,.42)}
+.bg-slider-row input[type=range]:active::-webkit-slider-thumb{transform:scale(1.24);box-shadow:0 3px 14px rgba(247,92,134,.42)}
 .bg-slider-row input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--ui-line-strong)}
 .bg-slider-row input[type=range]::-moz-range-progress{height:4px;border-radius:99px;background:var(--ui-primary-strong)}
-.bg-slider-row input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ui-surface);border:2px solid var(--ui-primary-strong);box-shadow:0 2px 8px rgba(190,59,104,.26)}
+.bg-slider-row input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ui-surface);border:2px solid var(--ui-primary-strong);box-shadow:0 2px 8px rgba(247,92,134,.26)}
 
 #app{max-width:470px;margin:0 auto;min-height:100vh;position:relative;z-index:1;padding:calc(10px + max(env(safe-area-inset-top),var(--sbh,0px))) 16px calc(108px + max(env(safe-area-inset-bottom),var(--nbh,0px)))}
 .topbar{display:none}
 .brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;letter-spacing:.5px}
-.brand .logo{width:29px;height:29px;border-radius:10px;background:linear-gradient(135deg,var(--pink),var(--purple));display:grid;place-items:center;box-shadow:0 5px 14px rgba(190,59,104,.32)}
+.brand .logo{width:29px;height:29px;border-radius:10px;background:linear-gradient(135deg,var(--pink),var(--purple));display:grid;place-items:center;box-shadow:0 5px 14px rgba(247,92,134,.32)}
 .brand .logo svg{width:17px;height:17px}
 .brand small{display:block;font-size:12px;font-weight:500;color:var(--ink3);letter-spacing:1.4px;line-height:1}
 .today-btn{border:1px solid var(--line);background:rgba(255,255,255,.8);color:var(--ink2);font-size:12px;padding:6px 13px;border-radius:20px;cursor:pointer;transition:.25s}
@@ -184,7 +184,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 /* 按钮 */
 .btn{border:0;border-radius:24px;padding:13px 20px;min-height:48px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .42s var(--ease-spring),box-shadow .25s;position:relative;overflow:hidden;font-family:inherit}
 .btn:active{transform:scale(.95);transition:transform .10s var(--ease-standard)}
-.btn-primary{background:var(--ui-primary-strong);color:var(--ui-on-primary);box-shadow:0 10px 22px rgba(190,59,104,.28)}
+.btn-primary{background:var(--ui-primary-strong);color:var(--ui-on-primary);box-shadow:0 10px 22px rgba(247,92,134,.28)}
 .btn-primary::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:0 0 0 0 rgba(231,121,155,.45);animation:pulse 2.6s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(231,121,155,.36)}70%{box-shadow:0 0 0 14px rgba(231,121,155,0)}100%{box-shadow:0 0 0 0 rgba(231,121,155,0)}}
 .btn-ghost{background:var(--ui-surface-muted);color:var(--ui-ink-2);border:0;box-shadow:var(--ui-shadow-sm)}
@@ -238,7 +238,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .cell .num{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;position:relative;z-index:2}
 .cell.future .num{color:var(--ink3)}
 .cell .mark{width:4px;height:4px;border-radius:50%;position:absolute;bottom:4px;left:50%;transform:translateX(-50%);z-index:2}
-.cell.is-period{background:linear-gradient(150deg,var(--cal-period-1),var(--cal-period-2));box-shadow:0 5px 13px rgba(238,109,142,.28)}
+.cell.is-period{background:linear-gradient(150deg,var(--cal-period-1),var(--cal-period-2));box-shadow:0 5px 13px rgba(255,118,150,.28)}
 .cell.is-period .num{color:var(--ui-surface);font-weight:700}
 .cell.is-predict{background:repeating-linear-gradient(135deg,var(--cal-predict-a),var(--cal-predict-a) 5px,var(--cal-predict-b) 5px,var(--cal-predict-b) 10px);border:1px dashed var(--cal-predict-line)}
 .cell.is-predict .num{color:var(--pink-d)}
@@ -250,7 +250,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .cell.is-luteal{background:var(--cal-luteal)}
 .cell.has-log .mark{background:var(--pink)}
 .cell.is-period.has-log .mark,.cell.is-ovu.has-log .mark{background:var(--ui-surface)}
-.cell.is-today{border:2px solid var(--pink);box-shadow:0 0 0 3px rgba(238,109,142,.13)}
+.cell.is-today{border:2px solid var(--pink);box-shadow:0 0 0 3px rgba(255,118,150,.13)}
 .cell.is-selected{box-shadow:0 0 0 3px var(--cal-sel-ring),0 0 0 5px var(--cal-sel-glow);z-index:3}
 .cell.is-selected .num{font-weight:800}
 .cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 20px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
@@ -274,8 +274,8 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .dl-opt{width:33px;height:33px;border-radius:50%;border:1.5px solid var(--line);background:var(--ui-surface);color:var(--ui-ink-3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;line-height:1;flex:none}
 .dl-opt svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .dl-opt:active{transform:scale(.88)}
-.dl-opt.on{background:var(--ui-primary-strong);border-color:transparent;color:var(--ui-on-primary);box-shadow:0 4px 11px rgba(190,59,104,.22)}
-.dl-flow .dl-opt.on,.dl-mood .dl-opt.on{background:var(--ui-primary-strong);border-color:transparent;color:var(--ui-on-primary);box-shadow:0 4px 11px rgba(190,59,104,.22)}
+.dl-opt.on{background:var(--ui-primary-strong);border-color:transparent;color:var(--ui-on-primary);box-shadow:0 4px 11px rgba(247,92,134,.22)}
+.dl-flow .dl-opt.on,.dl-mood .dl-opt.on{background:var(--ui-primary-strong);border-color:transparent;color:var(--ui-on-primary);box-shadow:0 4px 11px rgba(247,92,134,.22)}
 /* 痛经闪电：选中档位实心填充 */
 .dl-pain .dl-opt.on svg path{fill:var(--ui-surface)}
 /* 水滴填充部分随选中变白 */
@@ -362,6 +362,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .link-row .btn{flex:1}
 .about{font-size:12px;color:var(--ink3);line-height:1.85;margin-top:16px;padding:0 4px}
 .about b{color:var(--ink2)}
+.about a{color:var(--ui-primary-strong);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 .algo-note{margin-top:14px;padding:0 4px}
 .algo-note summary{cursor:pointer;list-style:none;font-size:12px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:6px}
 .algo-note summary::-webkit-details-marker{display:none}
@@ -374,7 +375,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 /* AI 洞察 */
 .ai-hero{background:var(--ui-surface);text-align:center;padding:24px 20px 22px}
 .ai-hero::before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(231,121,155,.14),transparent 70%);top:-85px;left:50%;transform:translateX(-50%);pointer-events:none;animation:breathe 5s ease-in-out infinite}
-.ai-orb{width:64px;height:64px;border-radius:23px;margin:2px auto 14px;display:grid;place-items:center;background:var(--ui-primary-strong);box-shadow:0 12px 28px rgba(190,59,104,.24);position:relative;animation:aiFloat 4.5s ease-in-out infinite}
+.ai-orb{width:64px;height:64px;border-radius:23px;margin:2px auto 14px;display:grid;place-items:center;background:var(--ui-primary-strong);box-shadow:0 12px 28px rgba(247,92,134,.24);position:relative;animation:aiFloat 4.5s ease-in-out infinite}
 @keyframes aiFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
 .ai-orb svg{width:31px;height:31px;stroke:var(--ui-surface);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ai-orb::after{content:"";position:absolute;inset:-7px;border-radius:29px;border:1px dashed rgba(168,119,212,.38);animation:spin 12s linear infinite}
@@ -458,7 +459,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--ui-surface-muted);color:var(--ink2);padding:8px 13px;border-radius:12px;font-size:12px;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,color .25s,border-color .25s;font-family:inherit}
 .chip:active{transform:scale(.95)}
-.chip.on{background:var(--ui-primary-strong);border-color:transparent;color:var(--ui-on-primary);box-shadow:0 6px 16px rgba(190,59,104,.22);animation:chipPop .35s var(--ease-spring)}
+.chip.on{background:var(--ui-primary-strong);border-color:transparent;color:var(--ui-on-primary);box-shadow:0 6px 16px rgba(247,92,134,.22);animation:chipPop .35s var(--ease-spring)}
 @keyframes chipPop{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 .note-input{width:100%;border:0;background:var(--ui-surface-muted);border-radius:18px;padding:14px;font-size:13px;font-family:inherit;color:var(--ink);outline:none;transition:box-shadow .25s}
 .note-input:focus{box-shadow:0 0 0 2px var(--ui-primary-2)}
@@ -483,7 +484,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .welcome{position:fixed;inset:0;z-index:60;background:var(--ui-bg);display:flex;align-items:center;justify-content:center;padding:26px;transition:opacity .5s,visibility .5s}
 .welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
 .welcome-in{width:min(360px,100%);text-align:center;animation:rise .7s cubic-bezier(.22,1,.36,1)}
-.welcome .wl{width:76px;height:76px;border-radius:24px;background:var(--ui-primary-strong);margin:0 auto 20px;display:grid;place-items:center;box-shadow:0 14px 32px rgba(190,59,104,.24);animation:breathe 4s ease-in-out infinite}
+.welcome .wl{width:76px;height:76px;border-radius:24px;background:var(--ui-primary-strong);margin:0 auto 20px;display:grid;place-items:center;box-shadow:0 14px 32px rgba(247,92,134,.24);animation:breathe 4s ease-in-out infinite}
 .welcome .wl svg{width:38px;height:38px}
 .welcome h2{margin:0 0 8px;font-size:23px;letter-spacing:1px}
 .welcome p{color:var(--ink2);font-size:13px;margin:0 0 24px;line-height:1.7}
@@ -507,7 +508,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .cf-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .cf-btn{padding:12px 0;border-radius:13px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--ui-surface);color:var(--ink2);transition:transform .15s}
 .cf-btn:active{transform:scale(.97)}
-.cf-btn.yes{background:var(--ui-primary-strong);color:var(--ui-on-primary);border:0;box-shadow:0 6px 16px rgba(190,59,104,.22)}
+.cf-btn.yes{background:var(--ui-primary-strong);color:var(--ui-on-primary);border:0;box-shadow:0 6px 16px rgba(247,92,134,.22)}
 .check{position:fixed;inset:0;z-index:80;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .3s}
 .check.show{opacity:1}
 .check .bubble{width:86px;height:86px;border-radius:50%;background:rgba(255,255,255,.96);box-shadow:0 14px 38px rgba(176,104,140,.24);display:grid;place-items:center;animation:checkPop .5s cubic-bezier(.22,1,.36,1)}
@@ -522,7 +523,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .btn-row.three{grid-template-columns:repeat(3,1fr);gap:8px}
 .btn-row.three .btn{padding:13px 4px;font-size:13px}
-.cell.is-period-end::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--ui-surface);box-shadow:0 0 0 2px rgba(238,109,142,.6);z-index:3}
+.cell.is-period-end::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--ui-surface);box-shadow:0 0 0 2px rgba(255,118,150,.6);z-index:3}
 .hist-date small{display:block;font-size:12px;color:var(--ink3);line-height:1.35}
 /* 预测设置智能推荐 */
 .tune-entry{background:var(--ui-surface-muted);border:0;border-radius:16px;padding:14px 15px;margin:0 0 8px}
@@ -611,11 +612,11 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
   --ui-surface:#FFFFFF; --ui-surface-muted:#F2F2F5;
   --ui-line:rgba(60,60,67,.09); --ui-line-strong:rgba(60,60,67,.16);
   --ui-ink:#1C1C1E; --ui-ink-2:#48484A; --ui-ink-3:#8E8E93;
-  --ui-primary:#E64980; --ui-primary-2:#EE8CAE;
-  --ui-primary-strong:#C2255C; --ui-primary-soft:#FCEAF1; --ui-on-primary:#FFFFFF;
+  --ui-primary:#FF86A6; --ui-primary-2:#FFC2D3;
+  --ui-primary-strong:#FF7696; --ui-primary-soft:#FFF0F5; --ui-on-primary:#FFFFFF;
   --ui-gold:#A98A4E; --ui-gold-ink:#6B5A2E;
   --ui-warn:#C45A4A; --ui-warn-ink:#9C3B2E;
-  --ui-info:#4E6E86; --ui-focus:#C2255C;
+  --ui-info:#4E6E86; --ui-focus:#FF7696;
   --ui-alert-soft:#F2F2F5; --ui-alert-ink:#6B5A2E;
   --ui-radius-sm:12px; --ui-radius-md:18px; --ui-radius-lg:28px;
   --ui-shadow-sm:0 1px 2px rgba(0,0,0,.03),0 2px 8px rgba(0,0,0,.025);
@@ -624,7 +625,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
   --ui-shadow-lg:0 18px 48px rgba(0,0,0,.14);
   --ui-glass-bg:rgba(255,255,255,.84);
   --ui-glass-shadow:0 10px 34px rgba(0,0,0,.10),0 1px 2px rgba(0,0,0,.04);
-  --ui-heat-0:#F2F2F5; --ui-heat-1:#FBE3EC; --ui-heat-2:#F5B3CC; --ui-heat-3:#E64980; --ui-heat-4:#C2255C;
+  --ui-heat-0:#F2F2F5; --ui-heat-1:#FFE8F0; --ui-heat-2:#FFC4D6; --ui-heat-3:#FF86A6; --ui-heat-4:#FF7696;
   --r:28px; --shadow:var(--ui-shadow-card); --shadow-s:var(--ui-shadow-sm);
 }
 body{background:var(--ui-bg);color:var(--ui-ink)}
@@ -697,7 +698,6 @@ body::before,body::after{display:none!important}
 .cal-week span{font-size:12px;font-weight:500;color:var(--ui-ink-3)}
 .cal-week span.sun{color:var(--ui-ink-3)}
 .cell .num{font-weight:500}
-.cell.is-follicular,.cell.is-luteal{background:transparent}
 .cell.is-period,.cell.is-ovu{box-shadow:none}
 .cell.is-today{border:0;box-shadow:0 0 0 2px var(--ui-primary-strong)}
 .cell.is-selected{box-shadow:0 0 0 2px var(--ui-ink)}
@@ -735,7 +735,7 @@ body::before,body::after{display:none!important}
 .chart .ax-label{fill:var(--ui-ink-3)}
 .chart .ax-label.l{fill:var(--ui-primary-strong)}
 .chart .ax-label.r{fill:var(--ui-ink-3)}
-.chart .area{fill:rgba(230,73,128,.06)}
+.chart .area{fill:rgba(247,92,134,.06)}
 .chart-legend{color:var(--ui-ink-2);font-size:12px}
 .chart-legend i.lg-cycle{background:var(--ui-primary-strong)}
 .chart-legend i.lg-period{background:repeating-linear-gradient(90deg,var(--ui-ink-3) 0 4px,transparent 4px 7px)}
@@ -758,9 +758,9 @@ body::before,body::after{display:none!important}
 .ai-config-arrow{color:var(--ui-ink-3);font-size:18px}
 .ai-config-status.ok{color:var(--ui-ink-2)}
 .key-input,.ai-select,.note-input,.date-input,.bulk-ta{background:var(--ui-surface-muted);border-radius:16px}
-.key-input:focus,.ai-select:focus,.note-input:focus,.date-input:focus,.bulk-ta:focus{box-shadow:0 0 0 2px rgba(230,73,128,.35)}
+.key-input:focus,.ai-select:focus,.note-input:focus,.date-input:focus,.bulk-ta:focus{box-shadow:0 0 0 2px rgba(247,92,134,.35)}
 .key-eye{background:var(--ui-surface-muted);border-radius:16px;color:var(--ui-ink-2)}
-.ai-link{color:var(--ui-primary-strong);border-bottom-color:rgba(194,37,92,.3)}
+.ai-link{color:var(--ui-primary-strong);border-bottom-color:rgba(247,92,134,.3)}
 .ai-preview summary::before,.algo-note summary::before{color:var(--ui-ink-3)}
 .ai-preview pre{background:var(--ui-surface-muted);border-radius:14px}
 .ai-sec{border-left:0;border-radius:24px;box-shadow:var(--ui-shadow-card);padding:18px 20px}
@@ -857,6 +857,56 @@ body.bg-custom .page > .tiny{color:var(--ui-ink-2);background:rgba(255,255,255,.
 .tune-val .same{color:var(--ui-primary-strong)}
 .bulk-pre .ok{color:var(--ui-primary-strong)}
 .bulk-mode input{accent-color:var(--ui-primary-strong)}
+
+/* ============================================================
+   更换壁纸页 · Melody 分组卡片结构
+   ============================================================ */
+.bg-tip{margin:0 4px 12px;font-size:12.5px;line-height:1.65;color:var(--ui-ink-3)}
+body.bg-custom .bg-tip{color:rgba(255,255,255,.95);text-shadow:0 1px 14px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.22)}
+
+.bg-card{padding:0;border-radius:24px;overflow:hidden}
+body.bg-custom .card.bg-card{
+  background:rgba(255,255,255,calc(var(--ui-card-alpha,.8) * .5 + .5));
+  -webkit-backdrop-filter:blur(calc(var(--ui-card-blur,0px) + 18px)) saturate(1.2);
+  backdrop-filter:blur(calc(var(--ui-card-blur,0px) + 18px)) saturate(1.2)}
+.bg-card .bg-sec-title{margin:0;padding:16px 20px 10px;font-size:13px;font-weight:600;color:var(--ui-ink-3);letter-spacing:.01em}
+.bg-card .bg-act-list{margin:0;border-radius:0;background:transparent}
+.bg-card .bg-act-row{min-height:54px;padding:0 20px;font-size:15px;font-weight:500}
+.bg-card .bg-act-row:active{background:rgba(60,60,67,.05);transform:none}
+.bg-card .bg-act-row.bg-act-danger{color:var(--ui-primary-strong);font-weight:600}
+.bg-card .bg-act-row i{font-size:20px;color:#C7C7CC}
+
+/* 预设画廊：横向滑动缩略图 */
+.bg-gallery{padding-bottom:16px}
+.bg-presets{display:flex;gap:10px;overflow-x:auto;padding:6px 20px 4px;scroll-padding-left:20px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.bg-presets::-webkit-scrollbar{display:none}
+.bg-opt{flex:0 0 74px;gap:7px;color:var(--ui-ink-3);font-size:11px;scroll-snap-align:start}
+.bg-swatch{width:74px;height:98px;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(60,60,67,.07),0 2px 8px rgba(0,0,0,.05);transition:transform .28s var(--ease-spring),box-shadow .2s}
+.bg-opt.on .bg-swatch{box-shadow:0 0 0 2px var(--ui-surface),0 0 0 4px var(--ui-primary-strong),0 6px 14px rgba(0,0,0,.08);transform:none}
+.bg-opt.on span{color:var(--ui-primary-strong);font-weight:600}
+
+/* 取景预览：手机框 */
+.bg-card .bg-framer-wrap{display:none;margin:0;padding:2px 20px 0;gap:10px}
+.bg-card .bg-framer-wrap.show{display:flex}
+.bg-framer{width:164px;height:354px;border-radius:26px;background:var(--ui-surface-muted);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 14px 34px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06)}
+.bg-framer::after{content:"";position:absolute;left:50%;top:9px;width:40px;height:5px;border-radius:99px;background:rgba(20,20,24,.20);transform:translateX(-50%);z-index:3;pointer-events:none}
+.bg-framer.dragging{transform:scale(.982);box-shadow:0 18px 44px rgba(0,0,0,.2),0 2px 6px rgba(0,0,0,.08)}
+.bg-framer-hint{font-size:11.5px;color:var(--ui-ink-3)}
+
+/* 滑块分组 */
+.bg-card .bg-slider-list{margin:0;border-top:0}
+.bg-card .bg-slider-row{padding:12px 20px 10px;border-bottom:0}
+.bg-card .bg-slider-row + .bg-slider-row{border-top:1px solid var(--ui-line)}
+.bg-card .bg-slider-head{font-size:15px;font-weight:500;margin-bottom:5px}
+.bg-card .bg-slider-head em{font-size:13px;font-weight:500}
+.bg-card .bg-slider-row input[type=range]::-webkit-slider-thumb{box-shadow:0 2px 7px rgba(0,0,0,.18)}
+.bg-card .bg-slider-row input[type=range]:active::-webkit-slider-thumb{box-shadow:0 3px 12px rgba(0,0,0,.22)}
+.bg-card .bg-slider-row input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--ui-primary-strong) var(--pct,0%),#E5E5EA var(--pct,0%))}
+.bg-card .bg-slider-list:last-child{padding-bottom:4px}
+.bg-scale-list{padding:0 0 10px}
+.bg-scale-list .bg-slider-row{border-top:1px solid var(--ui-line);margin-top:2px}
 </style>
 </head>
 <body data-page-node-id="dMUOU4NSieFj8UkLLzUr1P">
@@ -931,6 +981,8 @@ body.bg-custom .page > .tiny{color:var(--ui-ink-2);background:rgba(255,255,255,.
           <span data-page-node-id="BWKqWnfxnvm6ffvB9lwEtB" class="lg"><i data-page-node-id="taXWDCTAU4bRAsk3hkHAVL" style="background:var(--cal-predict-b); border:1px dashed var(--cal-predict-line)"></i><!--pnid:o26pEypeMBkIWpz6Vwfhy1-->预测经期</span>
           <span data-page-node-id="WV5g8en0VT8WT4ULD6tXlU" class="lg"><i data-page-node-id="2DzpwLnCFlLqX9WY33gJLn" style="background:var(--cal-fertile-bg)"></i><!--pnid:UzjptsyEOSOIK1KArlX2VT-->易孕期</span>
           <span data-page-node-id="Uyhdjv29tV0ohh9WCaeTXD" class="lg"><i data-page-node-id="XHlP4ewyq3AfJRRGxb7YuK" style="background:var(--cal-ovu-2)"></i><!--pnid:NJnQdl6fek2z6Yz7AyyljW-->排卵日</span>
+          <span class="lg"><i style="background:var(--cal-follicular);box-shadow:inset 0 0 0 1px rgba(60,60,67,.12)"></i>卵泡期</span>
+          <span class="lg"><i style="background:var(--cal-luteal);box-shadow:inset 0 0 0 1px rgba(60,60,67,.12)"></i>黄体期</span>
         </div>
       </div>
       <div class="card daylog" id="daylogCard">
@@ -1051,46 +1103,60 @@ body.bg-custom .page > .tiny{color:var(--ui-ink-2);background:rgba(255,255,255,.
             <div data-page-node-id="bZkzlkUca4oKV39L9TBZqf" class="stepper" data-key="luteal" data-max="20" data-min="10"><button data-page-node-id="yHKfKyTpQqUJrTuXWdIMZk" data-d="-1"><!--pnid:tjqWPGbonirrIcsWCWOp5w-->−</button><span data-page-node-id="gK3vrwmDm0DAufakP34WeY"></span><button data-page-node-id="ROXVUA5n1HupgLHzfUl0de" data-d="1"><!--pnid:EjEj4b6OEhU0it9wspwVqu-->+</button></div></div>
         </div>
 </div></div>
-        <div class="me-sub-body" data-sub="bg"><div class="stagger">                <div class="card" style="--i:1">
-          <div class="sec-title" style="margin:0 0 6px">更换壁纸</div>
-          <p class="muted" style="margin:0 0 12px">建议配合调整模糊与卡片不透明度，使视觉效果更佳。</p>
-          <div class="bg-presets" id="bgPresets"></div>
-          <div class="bg-act-list">
-            <button type="button" class="bg-act-row" id="btnBgPick"><span id="btnBgPickLabel">选择壁纸</span><i aria-hidden="true">›</i></button>
-            <div class="bg-act-row" id="bgEnableRow"><span>关闭壁纸</span><button type="button" class="sw" id="bgEnableSw" role="switch" aria-checked="false"></button></div>
-            <button type="button" class="bg-act-row bg-act-danger" id="btnBgReset"><span>移除壁纸</span></button>
+        <div class="me-sub-body" data-sub="bg"><div class="stagger">
+          <p class="bg-tip" style="--i:0">建议配合调整模糊与卡片不透明度，使视觉效果更佳。</p>
+
+          <div class="card bg-card" style="--i:1">
+            <div class="bg-act-list">
+              <button type="button" class="bg-act-row" id="btnBgPick"><span id="btnBgPickLabel">选择壁纸</span><i aria-hidden="true">›</i></button>
+              <div class="bg-act-row" id="bgEnableRow"><span>关闭壁纸</span><button type="button" class="sw" id="bgEnableSw" role="switch" aria-checked="false"></button></div>
+              <button type="button" class="bg-act-row bg-act-danger" id="btnBgReset"><span>移除壁纸</span></button>
+            </div>
+            <input accept="image/*" id="bgFileInput" type="file" style="display:none">
           </div>
-          <input accept="image/*" id="bgFileInput" type="file" style="display:none">
+
+          <div class="card bg-card bg-gallery" style="--i:2">
+            <div class="bg-sec-title">内置预设</div>
+            <div class="bg-presets" id="bgPresets"></div>
+          </div>
+
           <div id="bgCustomBox">
-            <div class="bg-framer-wrap" id="bgFramerWrap">
-              <div class="bg-framer" id="bgFramer"><img id="bgFrameImg" alt=""></div>
-              <div class="bg-framer-hint" id="bgFramerHint">先调缩放，再按住图片拖动取景</div>
+            <div class="card bg-card">
+              <div class="bg-sec-title">取景</div>
+              <div class="bg-framer-wrap" id="bgFramerWrap">
+                <div class="bg-framer" id="bgFramer"><img id="bgFrameImg" alt=""></div>
+                <div class="bg-framer-hint" id="bgFramerHint">先调缩放，再按住图片拖动取景</div>
+              </div>
+              <div class="bg-slider-list bg-scale-list">
+                <div class="bg-slider-row">
+                  <div class="bg-slider-head"><span>背景缩放</span><em id="bgScaleVal">1.00×</em></div>
+                  <input type="range" id="bgScale" min="1" max="2" step="0.05" value="1">
+                </div>
+              </div>
             </div>
-            <div class="bg-slider-list">
-              <div class="bg-slider-row">
-                <div class="bg-slider-head"><span>背景缩放</span><em id="bgScaleVal">1.00×</em></div>
-                <input type="range" id="bgScale" min="1" max="2" step="0.05" value="1">
-              </div>
-              <div class="bg-slider-row">
-                <div class="bg-slider-head"><span>壁纸模糊</span><em id="bgBlurVal">0 px</em></div>
-                <input type="range" id="bgBlur" min="0" max="30" step="1" value="0">
-              </div>
-              <div class="bg-slider-row">
-                <div class="bg-slider-head"><span>壁纸压暗</span><em id="bgDimVal">20%</em></div>
-                <input type="range" id="bgDim" min="0" max="85" step="5" value="20">
-              </div>
-              <div class="bg-slider-row">
-                <div class="bg-slider-head"><span>卡片不透明度</span><em id="bgOpacityVal">80%</em></div>
-                <input type="range" id="bgOpacity" min="10" max="100" step="1" value="80">
-              </div>
-              <div class="bg-slider-row">
-                <div class="bg-slider-head"><span>卡片模糊</span><em id="bgCardBlurVal">0 px</em></div>
-                <input type="range" id="bgCardBlur" min="0" max="24" step="3" value="0">
+            <div class="card bg-card">
+              <div class="bg-sec-title">显示效果</div>
+              <div class="bg-slider-list">
+                <div class="bg-slider-row">
+                  <div class="bg-slider-head"><span>壁纸模糊</span><em id="bgBlurVal">0 px</em></div>
+                  <input type="range" id="bgBlur" min="0" max="30" step="1" value="0">
+                </div>
+                <div class="bg-slider-row">
+                  <div class="bg-slider-head"><span>壁纸压暗</span><em id="bgDimVal">20%</em></div>
+                  <input type="range" id="bgDim" min="0" max="85" step="5" value="20">
+                </div>
+                <div class="bg-slider-row">
+                  <div class="bg-slider-head"><span>卡片不透明度</span><em id="bgOpacityVal">80%</em></div>
+                  <input type="range" id="bgOpacity" min="10" max="100" step="1" value="80">
+                </div>
+                <div class="bg-slider-row">
+                  <div class="bg-slider-head"><span>卡片模糊</span><em id="bgCardBlurVal">0 px</em></div>
+                  <input type="range" id="bgCardBlur" min="0" max="24" step="3" value="0">
+                </div>
               </div>
             </div>
           </div>
-        </div>
-</div></div>
+        </div></div>
         <div class="me-sub-body" data-sub="data"><div class="stagger"><div data-page-node-id="tiUYbShVlNpMuq4XQCOdzj" class="card" style="--i:1">
           <p data-page-node-id="KjAec0UeXgrVVJMI70U3qA" class="muted" style="margin:0 0 12px"><!--pnid:waYe9YoIAyAYsslw6UgyPy-->默认完全离线：记录只存在本机，无账号、无后台。只有你在「洞察」页主动点「生成分析」，才会向 DeepSeek 发送一份统计摘要，发送范围可在洞察页切换；API Key 不会写进备份文件。清除浏览器数据或换设备前请先导出备份。</p>
           <div data-page-node-id="Q9XHz9gCKkAVIXdKY2jUrZ" class="link-row">
@@ -1113,6 +1179,8 @@ body.bg-custom .page > .tiny{color:var(--ui-ink-2);background:rgba(255,255,255,.
           ovumcy/ovumcy-web（AGPL-3.0）：公开的周期预测规格与测试向量；<br data-page-node-id="WrR2Dj6CoRiZ0Hxov24loF"><!--pnid:0B7amdNWzu0Yi2hxTYXwim-->
           getify/youperiod.app（MIT）：本地优先、无账号的隐私架构。<br data-page-node-id="DqDkR9w8Xnf7JZtsNfvy5k"><!--pnid:uaL5MwsLxwZw9xMIS7fIIK-->
           预测逻辑按公开规格独立实现，未复制上述项目的源码。<br data-page-node-id="OmTpdXNt1GXQbu8xrgIaGW"><br data-page-node-id="RxTv0NtCei4VtAmkwdgMIk">
+          <b>项目地址</b><br>
+          <a href="https://github.com/qqq80/xinle-care" target="_blank" rel="noopener">github.com/qqq80/xinle-care</a><br><br>
           <b data-page-node-id="LNJjwV0PWFZr9A4YqomgRh"><!--pnid:6A5T8v7UwQycmV86sbh9vM-->免责声明</b><br data-page-node-id="4PN13m38lRFW2CtASkCDAE"><!--pnid:NznfmSNWjeuEYXCkqOywdS-->
           预测为统计学估算，不规律周期误差较大，不构成医疗建议或避孕依据。
         </div>
@@ -2991,6 +3059,17 @@ function applyBg(){
   applyBgVisuals();
   renderBgSettings();
 }
+function scrollBgPresetIntoView(){
+  var box = $('bgPresets');
+  if(!box) return;
+  var on = box.querySelector('.bg-opt.on');
+  if(!on) return;
+  var br = box.getBoundingClientRect();
+  if(br.width <= 0) return;
+  var or = on.getBoundingClientRect();
+  if(or.left < br.left + 20) box.scrollLeft -= (br.left + 20 - or.left) + 8;
+  else if(or.right > br.right - 20) box.scrollLeft += (or.right - (br.right - 20)) + 8;
+}
 function renderBgSettings(){
   var box = $('bgPresets');
   if(!box) return;
@@ -3003,6 +3082,7 @@ function renderBgSettings(){
           '<i class="bg-swatch bg-p-custom"' + (bg.image ? ' style="background-image:url(' + bg.image + ')"' : '') + '>' +
           (bg.image ? '' : '<b>＋</b>') + '</i><span>自选</span></button>';
   box.innerHTML = html;
+  scrollBgPresetIntoView();
   var hasCustom = (bg.preset === 'custom' && !!bg.image);
   $('bgCustomBox').style.display = hasCustom ? 'block' : 'none';
   $('bgFramerWrap').classList.toggle('show', hasCustom);
@@ -3157,7 +3237,7 @@ function renderAll(){
 
 
 /* ---- 我的页二级菜单 ---- */
-var ME_SUB_TITLES = { tune:'预测设置', bg:'背景图', data:'数据管理', about:'关于月记' };
+var ME_SUB_TITLES = { tune:'预测设置', bg:'更换壁纸', data:'数据管理', about:'关于月记' };
 function openMeSub(key){
   if(!ME_SUB_TITLES[key]) return;
   $('meMenu').style.display = 'none';
@@ -3174,6 +3254,7 @@ function openMeSub(key){
     }
   });
   window.scrollTo(0, 0);
+  if(key === 'bg') requestAnimationFrame(scrollBgPresetIntoView);
 }
 function closeMeSub(){
   $('meSub').style.display = 'none';
@@ -3181,6 +3262,22 @@ function closeMeSub(){
   Array.prototype.forEach.call(document.querySelectorAll('.me-sub-body'), function(el){ el.classList.remove('on'); });
   window.scrollTo(0, 0);
 }
+
+/* 系统返回键：按层级逐级返回，返回 true 表示已消费 */
+window.__yuejiBack = function(){
+  var cf = $('cfBox');
+  if(cf && cf.classList.contains('open')){ closeConfirm(false); return true; }
+  if(typeof tuneOpen !== 'undefined' && tuneOpen){
+    tuneOpen = false; tuneChecked = {}; tuneRec = null; renderTuner(); return true;
+  }
+  if(typeof bulkOpen !== 'undefined' && bulkOpen){
+    bulkOpen = false; bulkParsed = null; renderBulk(); return true;
+  }
+  if($('meSub') && $('meSub').style.display !== 'none'){ closeMeSub(); return true; }
+  var activeTab = document.querySelector('.tab.active');
+  if(activeTab && activeTab.dataset.page !== 'today'){ switchPage('today'); return true; }
+  return false;
+};
 $('meMenu').addEventListener('click', function(e){
   var btn = e.target.closest('.me-nav-item');
   if(btn) openMeSub(btn.dataset.sub);
