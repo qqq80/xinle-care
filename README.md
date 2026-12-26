@@ -21,14 +21,15 @@
 - 桌面提醒与备份导出
 - 自定义背景图（6 套柔和预设 + 相册自选，可调取景、壁纸模糊/压暗、卡片不透明度/模糊，换图与切换带淡入淡出）
 - 「我的」页二级菜单（预测设置 / 背景图 / 数据管理 / 关于月记）
-- 界面视觉：中性灰白底 + 应用图标同款粉色强调，大圆角卡片、毛玻璃胶囊导航、统一超大页头
+- 界面视觉：中性灰白底 + 应用图标同款玫红强调，大圆角卡片、毛玻璃胶囊导航、统一超大页头
+- 动效与无障碍：切页按方向滑入、指示器与图标回弹、按压微缩；键盘焦点环、跟随系统「减弱动态效果」、正文小字不小于 12px
 
 ## 校验安装包签名
 
 每个正式版都用同一把签名密钥签署，升级能否覆盖安装取决于此。下载 APK 后可以用 Android SDK 的 `apksigner` 核对证书指纹：
 
 ```bash
-apksigner verify --print-certs xinle-care-v1.4.1.apk
+apksigner verify --print-certs xinle-care-v1.5.0.apk
 ```
 
 对得上的证书 SHA-256 指纹应是：
@@ -58,7 +59,7 @@ build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / ap
 环境：Android SDK（build-tools 34.0.0、platforms/android-34）、JDK 8+、Python 3。
 
 ```bash
-VERSION_CODE=26 VERSION_NAME=1.4.1 ./build.sh
+VERSION_CODE=27 VERSION_NAME=1.5.0 ./build.sh
 ```
 
 输出 `鑫乐关心-v{版本}.apk`。首次构建如缺少密钥会自动生成；**官方安装包的签名密钥仅本地备份，不随仓库公开**，要发布可覆盖安装的升级包必须使用自己的原密钥。
@@ -66,10 +67,10 @@ VERSION_CODE=26 VERSION_NAME=1.4.1 ./build.sh
 ## 发布流程
 
 1. 改 `app/assets/yueji.html`（页面与业务逻辑都在这一个文件里）
-2. 升版本号：`VERSION_CODE` **只能单调递增，不能回退**（当前 26），`VERSION_NAME` 同步改成如 `1.5.0`
-3. 构建：`VERSION_CODE=26 VERSION_NAME=1.4.1 ./build.sh`
-4. 校验指纹：`apksigner verify --print-certs 鑫乐关心-v1.4.1.apk`，确认为上面的 `72:F9:…:A2:EF`
-5. 打 tag 并发 Release：tag 用 `v1.4.1`，把 APK 作为附件上传（命名建议 `xinle-care-v1.4.1.apk`）
+2. 升版本号：`VERSION_CODE` **只能单调递增，不能回退**（当前 27），`VERSION_NAME` 同步改成如 `1.5.1`
+3. 构建：`VERSION_CODE=27 VERSION_NAME=1.5.0 ./build.sh`
+4. 校验指纹：`apksigner verify --print-certs 鑫乐关心-v1.5.0.apk`，确认为上面的 `72:F9:…:A2:EF`
+5. 打 tag 并发 Release：tag 用 `v1.5.0`，把 APK 作为附件上传（命名建议 `xinle-care-v1.5.0.apk`）
 6. 升级回归：先装旧版并录入几条记录 → 直接覆盖装新版 → 确认记录、设置、提醒都还在
 
 ## 数据与升级
@@ -91,9 +92,10 @@ VERSION_CODE=26 VERSION_NAME=1.4.1 ./build.sh
 
 ## 当前版本
 
-v1.4.1（versionCode 26）
+v1.5.0（versionCode 27）
 
-- 修复日历卵泡期 / 黄体期底色丢失，补齐六项图例
-- 关于页加入项目地址；系统返回键先逐级返回应用内页面
-- 重排「更换壁纸」页：操作卡、横向预设画廊、手机框取景、显示效果分组
-- 主色统一为应用图标同款粉色渐变 `#FF95B3 → #FF7696`
+- 按设计规范校色：主色、经期色、排卵色加深，正文文字对比度 ≥ 4.5:1、图形元素 ≥ 3:1
+- 动效升级：切页按前进 / 后退方向滑入 24px，底栏指示器与图标回弹、按压微缩、统计分段淡入
+- 无障碍：全局键盘焦点环；系统开启「减弱动态效果」时动画只播一遍、数字直接落值、不触发平滑滚动；11px 小字统一抬到 12px
+- 今日与经期 / 预测重叠时改为白间隙 + 深色描边环，状态不再互相遮挡
+- 图标进度环改用高对比主色，深色壁纸下也看得清
