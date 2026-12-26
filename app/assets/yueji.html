@@ -30,7 +30,7 @@
   --cal-predict-a:#fff0f5; --cal-predict-b:#ffe4ed; --cal-predict-line:#f4a9bf;
   --cal-fertile-bg:#f1e7fb; --cal-fertile-ink:#8353ad;
   --cal-ovu-1:#8C59BD; --cal-ovu-2:#7C4BB0;
-  --cal-follicular:#f4fbf8; --cal-luteal:#fff8f1;
+  --cal-follicular:#E1F3EC; --cal-luteal:#FCEADB;
   --cal-sel-ring:#a877d4; --cal-sel-glow:rgba(168,119,212,.16);
   --ui-space-4:4px; --ui-space-8:8px; --ui-space-12:12px; --ui-space-16:16px;
   --ui-space-20:20px; --ui-space-24:24px; --ui-space-32:32px; --ui-space-40:40px;
@@ -78,7 +78,7 @@ body::after{width:320px;height:320px;bottom:60px;right:-130px;background:var(--u
 .bg-layer.show-img-next .bg-img-next{display:block}
 .bg-layer .bg-img-next.in{opacity:1}
 .bg-layer .bg-veil{z-index:1}
-body.bg-custom .card,body.bg-custom .mini-grid,body.bg-custom .care-card,body.bg-custom .stat-row,body.bg-custom .me-nav-list{
+body.bg-custom .card,body.bg-custom .mini-grid,body.bg-custom .care-card,body.bg-custom .stat-row,body.bg-custom .me-nav-list,body.bg-custom .ai-sec,body.bg-custom .ai-empty,body.bg-custom .ai-loading{
   background:rgba(255,255,255,var(--ui-card-alpha,.80));
   backdrop-filter:blur(var(--ui-card-blur,0px));-webkit-backdrop-filter:blur(var(--ui-card-blur,0px))
 }
@@ -240,7 +240,7 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .cell.blank{cursor:default;animation:none}
 .cell.blank:active{transform:none}
 .cell .num{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;position:relative;z-index:2}
-.cell.future .num{color:var(--ink3)}
+.cell.future .num{color:#5F6A64}
 .cell .mark{width:4px;height:4px;border-radius:50%;position:absolute;bottom:4px;left:50%;transform:translateX(-50%);z-index:2}
 .cell.is-period{background:linear-gradient(150deg,var(--cal-period-1),var(--cal-period-2));box-shadow:0 5px 13px rgba(255,118,150,.28)}
 .cell.is-period .num{color:var(--ui-surface);font-weight:700}
@@ -830,9 +830,9 @@ body::before,body::after{display:none!important}
 .tab{color:var(--ui-ink-3);font-weight:500;font-size:11px;gap:2px}
 .tab svg{width:22px;height:22px;stroke-width:1.8}
 .tab.active{color:var(--ui-ink);font-weight:700}
-.tab.active svg{transform:none;stroke-width:2.1;animation:tabPop .5s var(--ease-spring)}
-.tab:active{transform:scale(.94);transition:transform .10s var(--ease-standard),color .25s}
-@keyframes tabPop{0%{transform:scale(.82)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
+.tab.active svg{transform:none;stroke-width:2.1}
+.tab{border-radius:23px}
+.tab:active{background:rgba(118,118,128,.10)}
 
 /* 弹层 / 提示 */
 .toast{background:rgba(28,28,30,.92);border-radius:999px;padding:10px 18px;font-size:12.5px;box-shadow:0 8px 22px rgba(0,0,0,.16)}
@@ -3252,7 +3252,8 @@ function switchPage(name){
     // 再次进入：抑制 pageIn/rise 自动重播，避免闪烁
     active.classList.add('no-anim');
   }
-  window.scrollTo({ top: 0, behavior: prefersReduce() ? 'auto' : 'smooth' });
+  // 直接跳到顶部：切页时内容已整体替换，平滑滚动会让固定底栏的毛玻璃层跟不上而抖动
+  window.scrollTo(0, 0);
 }
 function renderAll(){
   renderToday(); renderCalendar(); renderStats(); renderMe(); renderTuner();

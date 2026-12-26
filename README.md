@@ -22,14 +22,14 @@
 - 自定义背景图（6 套柔和预设 + 相册自选，可调取景、壁纸模糊/压暗、卡片不透明度/模糊，换图与切换带淡入淡出）
 - 「我的」页二级菜单（预测设置 / 背景图 / 数据管理 / 关于月记）
 - 界面视觉：中性灰白底 + 应用图标同款玫红强调，大圆角卡片、毛玻璃胶囊导航、统一超大页头
-- 动效与无障碍：切页按方向滑入、指示器与图标回弹、按压微缩；键盘焦点环、跟随系统「减弱动态效果」、正文小字不小于 12px
+- 动效与无障碍：切页按方向滑入、底栏指示器弹性滑动、按钮按压反馈；键盘焦点环、跟随系统「减弱动态效果」、正文小字不小于 12px
 
 ## 校验安装包签名
 
 每个正式版都用同一把签名密钥签署，升级能否覆盖安装取决于此。下载 APK 后可以用 Android SDK 的 `apksigner` 核对证书指纹：
 
 ```bash
-apksigner verify --print-certs xinle-care-v1.5.0.apk
+apksigner verify --print-certs xinle-care-v1.5.1.apk
 ```
 
 对得上的证书 SHA-256 指纹应是：
@@ -62,19 +62,19 @@ build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / ap
 ./build.sh            # 版本号读仓库根目录 version.env
 ```
 
-`version.env` 里是 `VERSION_CODE` 与 `VERSION_NAME`，发版改这一处即可；临时覆盖也可以 `VERSION_CODE=27 VERSION_NAME=1.5.0 ./build.sh`。
+`version.env` 里是 `VERSION_CODE` 与 `VERSION_NAME`，发版改这一处即可；临时覆盖也可以 `VERSION_CODE=28 VERSION_NAME=1.5.1 ./build.sh`。
 
 输出 `鑫乐关心-v{版本}.apk`。首次构建如缺少密钥会自动生成；**官方安装包的签名密钥仅本地备份，不随仓库公开**，要发布可覆盖安装的升级包必须使用自己的原密钥。
 
 ## 发布流程
 
-仓库配了 GitHub Actions（`.github/workflows/release.yml`），推送 tag 就自动构建、校验指纹并发 Release。签名密钥放在仓库 Secrets 里（`KEYSTORE_B64` = `keystore/xinlecare.jks` 的 base64，`KEYSTORE_PASSWORD` = 密钥口令，`KEY_ALIAS` 可省，默认 `xinlecare`）。
+仓库配了 GitHub Actions（`.github/workflows/release.yml`），推送 tag 就自动构建、校验指纹并发 Release。签名密钥放在仓库 Secrets 里（`XINLE_KEYSTORE_B64` = `keystore/xinlecare.jks` 的 base64，`XINLE_STORE_PASS` / `XINLE_KEY_PASS` = 密钥口令，`XINLE_KEY_ALIAS` 可省，默认 `xinlecare`）。
 
 1. 改 `app/assets/yueji.html`（页面与业务逻辑都在这一个文件里）
-2. 改 `version.env`：`VERSION_CODE` **只能单调递增，不能回退**（当前 27），`VERSION_NAME` 同步改成如 `1.5.1`
+2. 改 `version.env`：`VERSION_CODE` **只能单调递增，不能回退**（当前 28），`VERSION_NAME` 同步改成如 `1.5.2`
 3. 提交推送；把本次改动写进 `release-notes/v{版本}.md`（没有这个文件就用自动生成的提交列表）
-4. 打 tag 并推送：`git tag v1.5.1 && git push origin v1.5.1`，Actions 会构建 APK、比对证书指纹 `72:F9:…:A2:EF`、发布 Release 并挂上 `xinle-care-v{版本}.apk`
-5. 本地出包同样可以：`./build.sh`，再用 `apksigner verify --print-certs 鑫乐关心-v1.5.1.apk` 核对指纹，手动建 Release 上传
+4. 打 tag 并推送：`git tag v1.5.2 && git push origin v1.5.2`，Actions 会构建 APK、比对证书指纹 `72:F9:…:A2:EF`、发布 Release 并挂上 `xinle-care-v{版本}.apk`
+5. 本地出包同样可以：`./build.sh`，再用 `apksigner verify --print-certs 鑫乐关心-v1.5.2.apk` 核对指纹，手动建 Release 上传
 6. 升级回归：先装旧版并录入几条记录 → 直接覆盖装新版 → 确认记录、设置、提醒都还在
 
 ## 数据与升级
@@ -96,10 +96,17 @@ build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / ap
 
 ## 当前版本
 
-v1.5.0（versionCode 27）
+v1.5.1（versionCode 28）
+
+- 修复底栏切换时下沉、闪烁的问题（移除按下缩放与图标弹跳，切页直接回到顶部）
+- 日历相位重新配色：卵泡期柔薄荷 `#E1F3EC`、黄体期柔暖杏 `#FCEADB`，两种底色一眼可分，也不与易孕期 / 排卵日 / 经期混淆
+- 未来日期数字加深，落在浅色相位底色上仍 ≥ 4.5:1
+- 壁纸模式下，洞察页生成的观察与建议卡片跟随整体做透明 + 模糊
+
+### v1.5.0（versionCode 27）
 
 - 按设计规范校色：主色、经期色、排卵色加深，正文文字对比度 ≥ 4.5:1、图形元素 ≥ 3:1
-- 动效升级：切页按前进 / 后退方向滑入 24px，底栏指示器与图标回弹、按压微缩、统计分段淡入
+- 动效升级：切页按前进 / 后退方向滑入 24px，底栏指示器弹性滑动、按钮按压微缩、统计分段淡入
 - 无障碍：全局键盘焦点环；系统开启「减弱动态效果」时动画只播一遍、数字直接落值、不触发平滑滚动；11px 小字统一抬到 12px
 - 今日与经期 / 预测重叠时改为白间隙 + 深色描边环，状态不再互相遮挡
 - 图标进度环改用高对比主色，深色壁纸下也看得清
