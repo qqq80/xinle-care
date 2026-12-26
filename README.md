@@ -56,21 +56,25 @@ build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / ap
 
 ## 构建
 
-环境：Android SDK（build-tools 34.0.0、platforms/android-34）、JDK 8+、Python 3。
+环境：Android SDK（build-tools 34.x、platforms/android-34）、JDK 8+、Python 3。
 
 ```bash
-VERSION_CODE=27 VERSION_NAME=1.5.0 ./build.sh
+./build.sh            # 版本号读仓库根目录 version.env
 ```
+
+`version.env` 里是 `VERSION_CODE` 与 `VERSION_NAME`，发版改这一处即可；临时覆盖也可以 `VERSION_CODE=27 VERSION_NAME=1.5.0 ./build.sh`。
 
 输出 `鑫乐关心-v{版本}.apk`。首次构建如缺少密钥会自动生成；**官方安装包的签名密钥仅本地备份，不随仓库公开**，要发布可覆盖安装的升级包必须使用自己的原密钥。
 
 ## 发布流程
 
+仓库配了 GitHub Actions（`.github/workflows/release.yml`），推送 tag 就自动构建、校验指纹并发 Release。签名密钥放在仓库 Secrets 里（`KEYSTORE_B64` = `keystore/xinlecare.jks` 的 base64，`KEYSTORE_PASSWORD` = 密钥口令，`KEY_ALIAS` 可省，默认 `xinlecare`）。
+
 1. 改 `app/assets/yueji.html`（页面与业务逻辑都在这一个文件里）
-2. 升版本号：`VERSION_CODE` **只能单调递增，不能回退**（当前 27），`VERSION_NAME` 同步改成如 `1.5.1`
-3. 构建：`VERSION_CODE=27 VERSION_NAME=1.5.0 ./build.sh`
-4. 校验指纹：`apksigner verify --print-certs 鑫乐关心-v1.5.0.apk`，确认为上面的 `72:F9:…:A2:EF`
-5. 打 tag 并发 Release：tag 用 `v1.5.0`，把 APK 作为附件上传（命名建议 `xinle-care-v1.5.0.apk`）
+2. 改 `version.env`：`VERSION_CODE` **只能单调递增，不能回退**（当前 27），`VERSION_NAME` 同步改成如 `1.5.1`
+3. 提交推送；把本次改动写进 `release-notes/v{版本}.md`（没有这个文件就用自动生成的提交列表）
+4. 打 tag 并推送：`git tag v1.5.1 && git push origin v1.5.1`，Actions 会构建 APK、比对证书指纹 `72:F9:…:A2:EF`、发布 Release 并挂上 `xinle-care-v{版本}.apk`
+5. 本地出包同样可以：`./build.sh`，再用 `apksigner verify --print-certs 鑫乐关心-v1.5.1.apk` 核对指纹，手动建 Release 上传
 6. 升级回归：先装旧版并录入几条记录 → 直接覆盖装新版 → 确认记录、设置、提醒都还在
 
 ## 数据与升级

@@ -2,7 +2,8 @@
 # 鑫乐关心 · Android 离线构建脚本（纯原生 WebView 壳，无 Gradle / 无第三方依赖）
 #
 # 首次构建：  ./build.sh
-# 升级出包：  VERSION_CODE=2 VERSION_NAME=1.0.1 ./build.sh
+# 升级出包：  先改仓库根目录 version.env（VERSION_CODE 递增 / VERSION_NAME），再 ./build.sh
+#             也可临时用环境变量覆盖：VERSION_CODE=28 VERSION_NAME=1.5.1 ./build.sh
 #
 # ── 覆盖安装为什么能继承数据 ────────────────────────────────
 # 数据存在 WebView 的 localStorage['yueji.v1']（origin 固定为 https://localhost/），
@@ -21,10 +22,25 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-SDK="${ANDROID_HOME:-/opt/android-sdk}"
-BT="$SDK/build-tools/34.0.0"
-AJAR="$SDK/platforms/android-34/android.jar"
+SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/opt/android-sdk}}"
 OUT="$ROOT/build"
+
+# 版本号：环境变量优先，其次仓库根目录 version.env（发版以 version.env 为准，CI 靠它对齐 tag）
+if [[ -f "$ROOT/version.env" ]]; then
+  _VC="${VERSION_CODE:-}"; _VN="${VERSION_NAME:-}"
+  set -a; . "$ROOT/version.env"; set +a
+  [[ -n "$_VC" ]] && VERSION_CODE="$_VC"
+  [[ -n "$_VN" ]] && VERSION_NAME="$_VN"
+fi
+
+# build-tools：优先 34.0.0，没有就用 34 系列里最高的那个
+if [[ -z "${BT:-}" ]]; then
+  BT="$SDK/build-tools/34.0.0"
+  if [[ ! -d "$BT" ]]; then
+    BT="$(ls -d "$SDK"/build-tools/34.* 2>/dev/null | sort -V | tail -1 || true)"
+  fi
+fi
+AJAR="${ANDROID_JAR:-$SDK/platforms/android-34/android.jar}"
 
 VC="${VERSION_CODE:-1}"
 VN="${VERSION_NAME:-1.0.0}"
@@ -37,6 +53,12 @@ KSP="$ROOT/keystore/keystore.properties"
 [[ -f "$ROOT/app/assets/yueji.html" ]] || { echo "[x] 缺少 app/assets/yueji.html"; exit 1; }
 
 mkdir -p "$ROOT/keystore" "$OUT"
+
+# 已部署环境（CI）必须用既有密钥：缺了就失败，绝不悄悄生成新密钥（新密钥 = 老用户无法覆盖升级）
+if [[ -n "${YUEJI_REQUIRE_EXISTING_KEY:-}" && ! -f "$KS" ]]; then
+  echo "[x] 未找到签名密钥 $KS（YUEJI_REQUIRE_EXISTING_KEY 已开启，拒绝新生成密钥）"
+  exit 1
+fi
 
 # --- 签名密钥：首次生成后必须长期复用，改密钥 = 无法覆盖安装 ---
 if [[ ! -f "$KS" ]]; then
