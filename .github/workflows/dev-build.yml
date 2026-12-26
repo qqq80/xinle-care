@@ -1,0 +1,134 @@
+name: Dev Test APK
+
+# 仅测试用途：dev 分支每次推送（或手动触发）出一个可覆盖安装的测试 APK。
+# 不碰 version.env、不打 v* tag、不触发正式 Release。
+# 产物挂在滚动预发布「dev-latest」上，手机浏览器打开即可下载安装。
+on:
+  push:
+    branches: ["dev"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dev-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dev-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 计算测试版本号
+        id: meta
+        run: |
+          set -euo pipefail
+          set -a; . ./version.env; set +a
+          # 沿用正式 versionCode（保证能直接覆盖手机上已装的同版正式包），
+          # 版本名追加 -dev.<run> 便于分辨；正式发版仍由 version.env 决定。
+          SHORT="$(git rev-parse --short HEAD)"
+          echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "name=${VERSION_NAME}-dev.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "short=$SHORT" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: 准备 Android SDK（platform 34 + build-tools 34.0.0）
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "SDK=$SDK"
+          SDKM="$(command -v sdkmanager || true)"
+          for c in "$SDK/cmdline-tools/latest/bin/sdkmanager" "$SDK/cmdline-tools/bin/sdkmanager" "$SDK/tools/bin/sdkmanager"; do
+            [[ -z "$SDKM" && -x "$c" ]] && SDKM="$c"
+          done
+          [[ -n "$SDKM" ]] || { echo "::error::找不到 sdkmanager"; exit 1; }
+          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+          need=()
+          [[ -f "$SDK/platforms/android-34/android.jar" ]] || need+=("platforms;android-34")
+          [[ -x "$SDK/build-tools/34.0.0/aapt2" ]] || need+=("build-tools;34.0.0")
+          if [[ ${#need[@]} -gt 0 ]]; then
+            "$SDKM" "${need[@]}" | tail -3
+          else
+            echo "已具备所需 SDK 组件"
+          fi
+
+      - name: 写入签名密钥（仓库 Secrets）
+        env:
+          KEYSTORE_B64: ${{ secrets.XINLE_KEYSTORE_B64 }}
+          STORE_PASS: ${{ secrets.XINLE_STORE_PASS }}
+          KEY_PASS: ${{ secrets.XINLE_KEY_PASS }}
+          KEY_ALIAS: ${{ secrets.XINLE_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$KEYSTORE_B64" || -z "$STORE_PASS" || -z "$KEY_PASS" ]]; then
+            echo "::error::缺少仓库 Secrets：XINLE_KEYSTORE_B64 / XINLE_STORE_PASS / XINLE_KEY_PASS"
+            exit 1
+          fi
+          mkdir -p keystore
+          umask 077
+          printf '%s' "$KEYSTORE_B64" | base64 -d > keystore/xinlecare.jks
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\n' \
+            "$STORE_PASS" "$KEY_PASS" "${KEY_ALIAS:-xinlecare}" > keystore/keystore.properties
+          ls -l keystore
+
+      - name: 构建测试 APK
+        env:
+          VC: ${{ steps.meta.outputs.code }}
+          VN: ${{ steps.meta.outputs.name }}
+        run: |
+          set -euo pipefail
+          YUEJI_REQUIRE_EXISTING_KEY=1 ./build.sh
+          ls -lh "鑫乐关心-v${VN}.apk"
+
+      - name: 校验签名指纹
+        env:
+          VN: ${{ steps.meta.outputs.name }}
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          APK="鑫乐关心-v${VN}.apk"
+          "$SDK/build-tools/34.0.0/apksigner" verify --print-certs "$APK" | tee certs.txt
+          EXPECT="72F9C9D7DA98693E549C702FAE2D07DE636342D8DAF2EEBB7ED8EC871182A2EF"
+          GOT="$(grep -i 'certificate SHA-256 digest' certs.txt | head -1 | awk '{print $NF}' | tr -d ':' | tr 'a-f' 'A-F')"
+          if [[ "$GOT" != "$EXPECT" ]]; then
+            echo "::error::签名指纹不匹配：$GOT"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-apk-${{ github.run_number }}
+          path: 鑫乐关心-v${{ steps.meta.outputs.name }}.apk
+          if-no-files-found: error
+
+      - name: 更新滚动预发布 dev-latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VN: ${{ steps.meta.outputs.name }}
+          SHORT: ${{ steps.meta.outputs.short }}
+        run: |
+          set -euo pipefail
+          APK="xinle-care-dev-latest.apk"
+          mv "鑫乐关心-v${VN}.apk" "$APK"
+          { 
+            printf 'dev 分支测试包 · 版本名 %s · commit %s\n\n' "$VN" "$SHORT"
+            printf '%s\n' '- 仅用于测试，未改 version.env、未打正式 tag。'
+            printf '%s\n' '- 与正式包同签名、同 versionCode，可直接覆盖安装，数据保留。'
+            printf '%s\n' '- 该资产文件名固定为 xinle-care-dev-latest.apk，每次构建覆盖更新。'
+            printf '%s\n' '- 正式发版请等 dev 合并 main 后走 Release APK 流程。'
+          } > note.md
+          if gh release view dev-latest >/dev/null 2>&1; then
+            gh release upload dev-latest "$APK" --clobber
+            gh release edit dev-latest --title "鑫乐关心 · 测试包 (dev)" --notes-file note.md --prerelease >/dev/null
+          else
+            gh release create dev-latest "$APK" \
+              --title "鑫乐关心 · 测试包 (dev)" \
+              --notes-file note.md --prerelease --target "$(git rev-parse HEAD)"
+          fi
+          echo "下载页: https://github.com/${{ github.repository }}/releases/tag/dev-latest"

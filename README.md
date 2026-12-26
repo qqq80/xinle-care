@@ -68,12 +68,13 @@ build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / ap
 
 ## 发布流程
 
-日常小改动走 `dev` 分支攒着，**不升版本、不打 tag、不发 Release**；攒够一批（或遇到必须马上修的问题）再合并到 `main` 发版。Actions 只由 tag 触发，推 `dev` 不会出包。
+日常小改动走 `dev` 分支攒着，**不升版本、不发正式 Release**；攒够一批（或遇到必须马上修的问题）再合并到 `main` 发版。
 
 **日常改动（走 `dev`）**
 
 1. 切到 `dev`：`git checkout dev && git pull origin dev`，只改 `app/assets/yueji.html`（页面与业务逻辑都在这一个文件里）
-2. 提交并推送 `dev`，可以按需多次提交，都不发版
+2. 提交并推送 `dev`，可以按需多次提交，都不发正式版
+3. 推上去后 `Dev Test APK` 工作流会自动出一个**测试包**（也可以到 Actions 里手动触发）：版本名带 `-dev.<构建号>`，沿用当前 `versionCode`、同一套签名，手机打开 [dev-latest 预发布页](https://github.com/qqq80/xinle-care/releases/tag/dev-latest) 下载 `xinle-care-dev-latest.apk` 直接覆盖安装，数据保留；Workflow 里也会留 artifact。测试包不会写 `version.env`、不打 `v*` tag、不动正式 Release。
 
 **攒够发版**
 
