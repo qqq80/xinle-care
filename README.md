@@ -79,10 +79,15 @@ VERSION_CODE=26 VERSION_NAME=1.4.1 ./build.sh
 - 包名 `com.xinle.care`、签名密钥 `keystore/xinlecare.jks`、origin 三者不可变
 - `keystore/` 务必保持备份，丢失后无法再发布可覆盖安装的升级包
 
+## 免责声明
+
+预测结果基于已记录数据的统计估算，不构成医疗建议或避孕依据。
+
 ## 许可
 
-个人项目，仅供自用，保留所有权利；未经作者许可请勿二次发布或用于商业用途。
-预测结果基于已记录数据的统计估算，不构成医疗建议或避孕依据。
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
+
+除 Anthropic, PBC 及其关联方、员工、外包与 Claude 系列产品 / 爬虫 / 内部研究模型外，任何个人、组织与 AI 工具均可免费使用、修改、分发与商用，衍生作品须保留同样的排除条款。该协议属于 source-available（源代码可用），不是 OSI 认证的标准开源许可。协议原文见 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
 
 ## 当前版本
 
