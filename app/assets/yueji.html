@@ -158,15 +158,17 @@ body.bg-custom .cal-hero h2,body.bg-custom .cal-hero .cal-sub{color:var(--ui-sur
 .today-btn{border:1px solid var(--line);background:rgba(255,255,255,.8);color:var(--ink2);font-size:12px;padding:6px 13px;border-radius:20px;cursor:pointer;transition:.25s}
 .today-btn:active{transform:scale(.94)}
 .page{display:none}
-.page.active{display:block;animation:pageIn .32s var(--ease-standard) backwards}
+/* 切页只用纯透明度淡入：任何 translate/scale 动画都会让下方内容在固定毛玻璃底栏下形成移动的合成层，
+   Android WebView 里会让底栏的 backdrop-filter 采样错位一帧（表现为点击 tab 时整条底栏下沉闪烁） */
+.page.active{display:block;animation:pageIn .22s linear backwards}
 .page.active[data-dir="next"]{animation-name:pageInNext}
 .page.active[data-dir="prev"]{animation-name:pageInPrev}
 .page.active.no-anim .stagger>*,.page.active.no-anim .chart *{animation:none!important}
-@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes pageInNext{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-@keyframes pageInPrev{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
-.stagger>*{animation:rise .50s var(--ease-standard) backwards;animation-delay:calc(var(--i,0)*45ms)}
-@keyframes rise{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@keyframes pageInNext{from{opacity:0}to{opacity:1}}
+@keyframes pageInPrev{from{opacity:0}to{opacity:1}}
+.stagger>*{animation:rise .42s linear backwards;animation-delay:calc(var(--i,0)*40ms)}
+@keyframes rise{from{opacity:0}to{opacity:1}}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin-bottom:12px;position:relative;overflow:hidden}
 .card.flat{box-shadow:var(--shadow-s)}
 .sec-title{font-size:17px;font-weight:800;color:var(--ink);margin:24px 4px 12px;display:flex;align-items:center;gap:7px}
