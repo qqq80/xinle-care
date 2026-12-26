@@ -32,7 +32,8 @@
   --ui-alert-soft:#F4DFD9; --ui-alert-ink:#A34B35;
   /* 日历相位配色（保留粉→紫→薄荷/暖杏层次） */
   --cal-period-1:#FF95B3; --cal-period-2:#FF7696;
-  --cal-predict-a:#fff0f5; --cal-predict-b:#ffe4ed; --cal-predict-line:#f4a9bf;
+  --cal-period-ink:#5A0F2A; --cal-period-shadow:rgba(255,118,150,.28);
+  --cal-predict-a:#fff0f5; --cal-predict-b:#ffe4ed; --cal-predict-line:#f4a9bf; --cal-predict-ink:#C9255F;
   --cal-fertile-bg:#f1e7fb; --cal-fertile-ink:#8353ad;
   --cal-ovu-1:#8C59BD; --cal-ovu-2:#7C4BB0;
   --cal-follicular:#E1F3EC; --cal-luteal:#FCEADB;
@@ -275,10 +276,10 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 .cell .num{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;position:relative;z-index:2}
 .cell.future .num{color:#5F6A64}
 .cell .mark{width:4px;height:4px;border-radius:50%;position:absolute;bottom:4px;left:50%;transform:translateX(-50%);z-index:2}
-.cell.is-period{background:linear-gradient(150deg,var(--cal-period-1),var(--cal-period-2));box-shadow:0 5px 13px rgba(255,118,150,.28)}
-.cell.is-period .num{color:var(--ui-primary-ink);font-weight:700}
+.cell.is-period{background:linear-gradient(150deg,var(--cal-period-1),var(--cal-period-2));box-shadow:0 5px 13px var(--cal-period-shadow)}
+.cell.is-period .num{color:var(--cal-period-ink);font-weight:700}
 .cell.is-predict{background:repeating-linear-gradient(135deg,var(--cal-predict-a),var(--cal-predict-a) 5px,var(--cal-predict-b) 5px,var(--cal-predict-b) 10px);border:1px dashed var(--cal-predict-line)}
-.cell.is-predict .num{color:var(--pink-d)}
+.cell.is-predict .num{color:var(--cal-predict-ink)}
 .cell.is-fertile{background:var(--cal-fertile-bg)}
 .cell.is-fertile .num{color:var(--cal-fertile-ink)}
 .cell.is-ovu{background:linear-gradient(150deg,var(--cal-ovu-1),var(--cal-ovu-2));box-shadow:0 5px 13px rgba(168,119,212,.3)}
@@ -286,10 +287,9 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 .cell.is-follicular{background:var(--cal-follicular)}
 .cell.is-luteal{background:var(--cal-luteal)}
 .cell.has-log .mark{background:var(--pink)}
-.cell.is-period.has-log .mark{background:var(--ui-primary-ink)}
+.cell.is-period.has-log .mark{background:var(--cal-period-ink)}
 .cell.is-ovu.has-log .mark{background:var(--ui-surface)}
-.cell.is-today{border:2px solid var(--pink);box-shadow:0 0 0 3px rgba(255,118,150,.13)}
-.cell.is-selected{box-shadow:0 0 0 3px var(--cal-sel-ring),0 0 0 5px var(--cal-sel-glow);z-index:3}
+.cell.is-today{border:2px solid var(--pink);box-shadow:0 0 0 3px rgba(var(--ui-primary-rgb),.13)}.cell.is-selected{box-shadow:0 0 0 3px var(--cal-sel-ring),0 0 0 5px var(--cal-sel-glow);z-index:3}
 .cell.is-selected .num{font-weight:800}
 .cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 20px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
 .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
@@ -562,7 +562,7 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:.01ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}}
 .btn-row.three{grid-template-columns:repeat(3,1fr);gap:8px}
 .btn-row.three .btn{padding:13px 4px;font-size:13px}
-.cell.is-period-end::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--ui-primary-ink);box-shadow:0 0 0 2px rgba(255,255,255,.7);z-index:3}
+.cell.is-period-end::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--cal-period-ink);box-shadow:0 0 0 2px rgba(255,255,255,.7);z-index:3}
 .hist-date small{display:block;font-size:12px;color:var(--ink3);line-height:1.35}
 /* 预测设置智能推荐 */
 .tune-entry{background:var(--ui-surface-muted);border:0;border-radius:16px;padding:14px 15px;margin:0 0 8px}
@@ -676,8 +676,8 @@ body{background:var(--ui-bg);color:var(--ui-ink)}
 
 /* ============================================================
    外观预设：主色系 / 日历色系 / 图标风格
-   主色系只换主色令牌（按钮、选中态、环形进度、热力等全部跟随）；
-   日历色系只换相位配色（经期/预测仍跟随主色系）；
+   主色系只换主色令牌（按钮、选中态、环形进度、热力等全部跟随），不碰日历；
+   日历色系完整拥有日历页配色（经期/预测/易孕/排卵/卵泡/黄体），与主色系互不影响；
    默认值（樱粉 / 柔彩 / 圆润）不写属性，保持与旧版完全一致。
    配色均按 WCAG 与 sRGB-LAB ΔE 校过：正文字对比度 ≥4.5，相位底色两两 ΔE ≥10。
    ============================================================ */
@@ -687,7 +687,6 @@ html[data-theme="peach"]{
   --ui-primary-bright:#FF8A63; --ui-primary-grad:linear-gradient(135deg,#FFB08E,#FF8A63);
   --ui-primary-accent:#D9562C; --ui-primary-ink:#5C1F0C; --ui-focus:#B84B24; --ui-primary-rgb:240,110,70;
   --ui-heat-1:#FFEDE4; --ui-heat-2:#FFD2BF; --ui-heat-3:#FFA98C; --ui-heat-4:#FF8A63;
-  --cal-period-1:#FFB08E; --cal-period-2:#FF8A63; --cal-predict-a:#FFF3EC; --cal-predict-b:#FFE4D8; --cal-predict-line:#F2B49E;
 }
 /* 主色系：薄荷 */
 html[data-theme="mint"]{
@@ -695,7 +694,6 @@ html[data-theme="mint"]{
   --ui-primary-bright:#34B898; --ui-primary-grad:linear-gradient(135deg,#7BD8C0,#3FBF9E);
   --ui-primary-accent:#0E9479; --ui-primary-ink:#06382D; --ui-focus:#0C6E59; --ui-primary-rgb:30,160,130;
   --ui-heat-1:#E4F7F1; --ui-heat-2:#C2EEE2; --ui-heat-3:#8FDCC8; --ui-heat-4:#4CC4A8;
-  --cal-period-1:#7BD8C0; --cal-period-2:#3FBF9E; --cal-predict-a:#EDF9F5; --cal-predict-b:#DDF4ED; --cal-predict-line:#9BD8C8;
 }
 /* 主色系：雾蓝 */
 html[data-theme="sky"]{
@@ -703,7 +701,6 @@ html[data-theme="sky"]{
   --ui-primary-bright:#5C99E6; --ui-primary-grad:linear-gradient(135deg,#8FBFF2,#5C99E6);
   --ui-primary-accent:#2F74D4; --ui-primary-ink:#0B2648; --ui-focus:#235CA6; --ui-primary-rgb:60,120,210;
   --ui-heat-1:#E7F1FD; --ui-heat-2:#C9DFFA; --ui-heat-3:#9CC4F2; --ui-heat-4:#6FA8E8;
-  --cal-period-1:#8FBFF2; --cal-period-2:#5C99E6; --cal-predict-a:#EFF5FE; --cal-predict-b:#E1EDFC; --cal-predict-line:#A9C6EC;
 }
 /* 主色系：香芋 */
 html[data-theme="taro"]{
@@ -711,19 +708,22 @@ html[data-theme="taro"]{
   --ui-primary-bright:#9A7EDF; --ui-primary-grad:linear-gradient(135deg,#BFA6F2,#9A7EDF);
   --ui-primary-accent:#7A57D1; --ui-primary-ink:#26124F; --ui-focus:#613DAE; --ui-primary-rgb:120,90,210;
   --ui-heat-1:#F1EBFC; --ui-heat-2:#DED1F8; --ui-heat-3:#C0A9EF; --ui-heat-4:#A98BE6;
-  --cal-period-1:#BFA6F2; --cal-period-2:#9A7EDF; --cal-predict-a:#F5F0FD; --cal-predict-b:#EBE2FB; --cal-predict-line:#C0ADE8;
 }
-/* 日历色系：清冷（水墨青 + 冷雾紫） */
+/* 日历色系：清冷（雾蓝经期 + 水墨青卵泡 + 冷雾紫黄体） */
 html[data-cal="cool"]{
   --cal-follicular:#CFEDF0; --cal-luteal:#E5DDF7;
   --cal-fertile-bg:#FBE1EC; --cal-fertile-ink:#8A4F7D;
   --cal-ovu-1:#9656A6; --cal-ovu-2:#7F4590;
+  --cal-period-1:#8FBFF2; --cal-period-2:#5C99E6; --cal-period-ink:#0B2648; --cal-period-shadow:rgba(92,153,230,.28);
+  --cal-predict-a:#EFF5FE; --cal-predict-b:#E1EDFC; --cal-predict-line:#A9C6EC; --cal-predict-ink:#235CA6;
 }
-/* 日历色系：暖阳（奶油杏 + 暖蜜桃） */
+/* 日历色系：暖阳（蜜桃经期 + 奶油杏卵泡 + 暖蜜桃黄体） */
 html[data-cal="warm"]{
   --cal-follicular:#FBF0CE; --cal-luteal:#F7D7CE;
   --cal-fertile-bg:#EDE2F6; --cal-fertile-ink:#7E54A6;
   --cal-ovu-1:#8C5FB8; --cal-ovu-2:#7A4AA6;
+  --cal-period-1:#FFB08E; --cal-period-2:#FF8A63; --cal-period-ink:#5C1F0C; --cal-period-shadow:rgba(255,138,99,.28);
+  --cal-predict-a:#FFF3EC; --cal-predict-b:#FFE4D8; --cal-predict-line:#F2B49E; --cal-predict-ink:#B84B24;
 }
 /* 图标风格：细线 / 醒目（默认圆润不写属性） */
 html[data-icons="thin"] svg{stroke-width:1.5!important}
@@ -1782,9 +1782,9 @@ var LOOK_THEMES = [
   { id:'taro',  name:'香芋', sw:'linear-gradient(135deg,#BFA6F2,#9A7EDF)' }
 ];
 var LOOK_CALS = [
-  { id:'soft', name:'柔彩', desc:'薄荷卵泡 + 暖杏黄体 + 淡紫易孕', dots:['#E1F3EC','#FCEADB','#F1E7FB','#7C4BB0'] },
-  { id:'cool', name:'清冷', desc:'水墨青卵泡 + 冷雾紫黄体 + 淡玫易孕', dots:['#CFEDF0','#E5DDF7','#FBE1EC','#7F4590'] },
-  { id:'warm', name:'暖阳', desc:'奶油杏卵泡 + 暖蜜桃黄体 + 淡丁香易孕', dots:['#FBF0CE','#F7D7CE','#EDE2F6','#7A4AA6'] }
+  { id:'soft', name:'柔彩', desc:'樱粉经期 + 薄荷卵泡 + 暖杏黄体', dots:['#FF95B3','#E1F3EC','#FCEADB','#7C4BB0'] },
+  { id:'cool', name:'清冷', desc:'雾蓝经期 + 水墨青卵泡 + 冷雾紫黄体', dots:['#5C99E6','#CFEDF0','#E5DDF7','#7F4590'] },
+  { id:'warm', name:'暖阳', desc:'蜜桃经期 + 奶油杏卵泡 + 暖蜜桃黄体', dots:['#FF8A63','#FBF0CE','#F7D7CE','#7A4AA6'] }
 ];
 var LOOK_ICONS = [
   { id:'std',  name:'圆润（默认）' },
