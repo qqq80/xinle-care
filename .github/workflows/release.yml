@@ -57,20 +57,21 @@ jobs:
 
       - name: 写入签名密钥（仓库 Secrets）
         env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEYSTORE_B64: ${{ secrets.XINLE_KEYSTORE_B64 }}
+          STORE_PASS: ${{ secrets.XINLE_STORE_PASS }}
+          KEY_PASS: ${{ secrets.XINLE_KEY_PASS }}
+          KEY_ALIAS: ${{ secrets.XINLE_KEY_ALIAS }}
         run: |
           set -euo pipefail
-          if [[ -z "$KEYSTORE_B64" || -z "$KEYSTORE_PASSWORD" ]]; then
-            echo "::error::缺少仓库 Secrets：KEYSTORE_B64 / KEYSTORE_PASSWORD"
+          if [[ -z "$KEYSTORE_B64" || -z "$STORE_PASS" || -z "$KEY_PASS" ]]; then
+            echo "::error::缺少仓库 Secrets：XINLE_KEYSTORE_B64 / XINLE_STORE_PASS / XINLE_KEY_PASS"
             exit 1
           fi
           mkdir -p keystore
           umask 077
           printf '%s' "$KEYSTORE_B64" | base64 -d > keystore/xinlecare.jks
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\n' \
-            "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" "${KEY_ALIAS:-xinlecare}" > keystore/keystore.properties
+            "$STORE_PASS" "$KEY_PASS" "${KEY_ALIAS:-xinlecare}" > keystore/keystore.properties
           ls -l keystore
 
       - name: 构建 APK
