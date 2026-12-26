@@ -29,7 +29,7 @@
 每个正式版都用同一把签名密钥签署，升级能否覆盖安装取决于此。下载 APK 后可以用 Android SDK 的 `apksigner` 核对证书指纹：
 
 ```bash
-apksigner verify --print-certs xinle-care-v1.5.1.apk
+apksigner verify --print-certs xinle-care-v1.5.2.apk
 ```
 
 对得上的证书 SHA-256 指纹应是：
@@ -62,7 +62,7 @@ build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / ap
 ./build.sh            # 版本号读仓库根目录 version.env
 ```
 
-`version.env` 里是 `VERSION_CODE` 与 `VERSION_NAME`，发版改这一处即可；临时覆盖也可以 `VERSION_CODE=28 VERSION_NAME=1.5.1 ./build.sh`。
+`version.env` 里是 `VERSION_CODE` 与 `VERSION_NAME`，发版改这一处即可；临时覆盖也可以 `VERSION_CODE=29 VERSION_NAME=1.5.2 ./build.sh`。
 
 输出 `鑫乐关心-v{版本}.apk`。首次构建如缺少密钥会自动生成；**官方安装包的签名密钥仅本地备份，不随仓库公开**，要发布可覆盖安装的升级包必须使用自己的原密钥。
 
@@ -71,10 +71,10 @@ build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / ap
 仓库配了 GitHub Actions（`.github/workflows/release.yml`），推送 tag 就自动构建、校验指纹并发 Release。签名密钥放在仓库 Secrets 里（`XINLE_KEYSTORE_B64` = `keystore/xinlecare.jks` 的 base64，`XINLE_STORE_PASS` / `XINLE_KEY_PASS` = 密钥口令，`XINLE_KEY_ALIAS` 可省，默认 `xinlecare`）。
 
 1. 改 `app/assets/yueji.html`（页面与业务逻辑都在这一个文件里）
-2. 改 `version.env`：`VERSION_CODE` **只能单调递增，不能回退**（当前 28），`VERSION_NAME` 同步改成如 `1.5.2`
+2. 改 `version.env`：`VERSION_CODE` **只能单调递增，不能回退**（当前 29），`VERSION_NAME` 同步改成如 `1.5.3`
 3. 提交推送；把本次改动写进 `release-notes/v{版本}.md`（没有这个文件就用自动生成的提交列表）
-4. 打 tag 并推送：`git tag v1.5.2 && git push origin v1.5.2`，Actions 会构建 APK、比对证书指纹 `72:F9:…:A2:EF`、发布 Release 并挂上 `xinle-care-v{版本}.apk`
-5. 本地出包同样可以：`./build.sh`，再用 `apksigner verify --print-certs 鑫乐关心-v1.5.2.apk` 核对指纹，手动建 Release 上传
+4. 打 tag 并推送：`git tag v1.5.3 && git push origin v1.5.3`，Actions 会构建 APK、比对证书指纹 `72:F9:…:A2:EF`、发布 Release 并挂上 `xinle-care-v{版本}.apk`
+5. 本地出包同样可以：`./build.sh`，再用 `apksigner verify --print-certs 鑫乐关心-v1.5.3.apk` 核对指纹，手动建 Release 上传
 6. 升级回归：先装旧版并录入几条记录 → 直接覆盖装新版 → 确认记录、设置、提醒都还在
 
 ## 数据与升级
@@ -96,7 +96,13 @@ build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / ap
 
 ## 当前版本
 
-v1.5.1（versionCode 28）
+v1.5.2（versionCode 29）
+
+- 首页底部的提示条在开启壁纸后也跟随整体透明 + 模糊，不再有不透明灰白块
+- 视觉粉色统一回应用图标同款：进度环、今天描边、图标、滑块、图表改用亮粉 `#EB4C7E`（图形 ≥ 3:1）；主按钮、选中项与经期格改用图标渐变 `#FF95B3 → #FF7696` + 深玫红文字 `#5A0F2A`（≥ 5.3:1）
+- 深玫红 `#C9255F` 只保留给白底 / 浅粉底上的小字与链接
+
+### v1.5.1（versionCode 28）
 
 - 修复底栏切换时下沉、闪烁的问题（移除按下缩放与图标弹跳，切页直接回到顶部）
 - 日历相位重新配色：卵泡期柔薄荷 `#E1F3EC`、黄体期柔暖杏 `#FCEADB`，两种底色一眼可分，也不与易孕期 / 排卵日 / 经期混淆
