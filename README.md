@@ -68,14 +68,23 @@ build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / ap
 
 ## 发布流程
 
-仓库配了 GitHub Actions（`.github/workflows/release.yml`），推送 tag 就自动构建、校验指纹并发 Release。签名密钥放在仓库 Secrets 里（`XINLE_KEYSTORE_B64` = `keystore/xinlecare.jks` 的 base64，`XINLE_STORE_PASS` / `XINLE_KEY_PASS` = 密钥口令，`XINLE_KEY_ALIAS` 可省，默认 `xinlecare`）。
+日常小改动走 `dev` 分支攒着，**不升版本、不打 tag、不发 Release**；攒够一批（或遇到必须马上修的问题）再合并到 `main` 发版。Actions 只由 tag 触发，推 `dev` 不会出包。
 
-1. 改 `app/assets/yueji.html`（页面与业务逻辑都在这一个文件里）
+**日常改动（走 `dev`）**
+
+1. 切到 `dev`：`git checkout dev && git pull origin dev`，只改 `app/assets/yueji.html`（页面与业务逻辑都在这一个文件里）
+2. 提交并推送 `dev`，可以按需多次提交，都不发版
+
+**攒够发版**
+
+1. 合并回 `main`：`git checkout main && git pull origin main && git merge --no-ff dev && git push origin main`
 2. 改 `version.env`：`VERSION_CODE` **只能单调递增，不能回退**（当前 29），`VERSION_NAME` 同步改成如 `1.5.3`
-3. 提交推送；把本次改动写进 `release-notes/v{版本}.md`（没有这个文件就用自动生成的提交列表）
+3. 把这一批改动汇总写进 `release-notes/v{版本}.md`（没有这个文件就用自动生成的提交列表）
 4. 打 tag 并推送：`git tag v1.5.3 && git push origin v1.5.3`，Actions 会构建 APK、比对证书指纹 `72:F9:…:A2:EF`、发布 Release 并挂上 `xinle-care-v{版本}.apk`
 5. 本地出包同样可以：`./build.sh`，再用 `apksigner verify --print-certs 鑫乐关心-v1.5.3.apk` 核对指纹，手动建 Release 上传
 6. 升级回归：先装旧版并录入几条记录 → 直接覆盖装新版 → 确认记录、设置、提醒都还在
+
+签名密钥放在仓库 Secrets 里（`XINLE_KEYSTORE_B64` = `keystore/xinlecare.jks` 的 base64，`XINLE_STORE_PASS` / `XINLE_KEY_PASS` = 密钥口令，`XINLE_KEY_ALIAS` 可省，默认 `xinlecare`）。
 
 ## 数据与升级
 
