@@ -39,7 +39,6 @@
   --cal-fertile-bg:#f1e7fb; --cal-fertile-ink:#8353ad;
   --cal-ovu-1:#8C59BD; --cal-ovu-2:#7C4BB0;
   --cal-follicular:#E1F3EC; --cal-luteal:#FCEADB;
-  --cal-sel-ring:#a877d4; --cal-sel-glow:rgba(168,119,212,.16);
   --ui-space-4:4px; --ui-space-8:8px; --ui-space-12:12px; --ui-space-16:16px;
   --ui-space-20:20px; --ui-space-24:24px; --ui-space-32:32px; --ui-space-40:40px;
   --ui-content-max:520px; --ui-gutter:16px; --ui-tap-min:44px; --ui-row-min:48px;
@@ -291,7 +290,8 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 .cell.has-log .mark{background:var(--pink)}
 .cell.is-period.has-log .mark{background:var(--cal-period-ink)}
 .cell.is-ovu.has-log .mark{background:var(--ui-surface)}
-.cell.is-today{border:2px solid var(--pink);box-shadow:0 0 0 3px rgba(var(--ui-primary-rgb),.13)}.cell.is-selected{box-shadow:0 0 0 3px var(--cal-sel-ring),0 0 0 5px var(--cal-sel-glow);z-index:3}
+.cell.is-today{border:0;box-shadow:0 0 0 1.5px var(--ui-primary-accent)}
+.cell.is-selected{box-shadow:0 0 0 2px var(--ui-surface),0 0 0 4px var(--ui-primary-accent),0 6px 14px rgba(var(--ui-primary-rgb),.38);z-index:3;transform:scale(1.07)}
 .cell.is-selected .num{font-weight:800}
 .cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 20px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
 .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
@@ -805,10 +805,10 @@ body::before,body::after{display:none!important}
 .cal-week span.sun{color:var(--ui-ink-3)}
 .cell .num{font-weight:500}
 .cell.is-period,.cell.is-ovu{box-shadow:none}
-.cell.is-today{border:0;box-shadow:0 0 0 2px var(--ui-primary-accent)}
-.cell.is-selected{box-shadow:0 0 0 2px var(--ui-ink)}
-.cell.is-today.is-selected{box-shadow:0 0 0 2px var(--ui-primary-accent)}
-.cell.is-today.is-period,.cell.is-today.is-ovu,.cell.is-today.is-predict{box-shadow:0 0 0 2px var(--ui-surface),0 0 0 4px var(--ui-primary-accent)}
+.cell.is-today{border:0;box-shadow:0 0 0 1.5px var(--ui-primary-accent)}
+.cell.is-today.is-period,.cell.is-today.is-ovu,.cell.is-today.is-predict{box-shadow:0 0 0 1.5px var(--ui-surface),0 0 0 3px var(--ui-primary-accent)}
+/* 选中日：白隙 + 粗主色环 + 投影，明显区别于「今天」的细描边（今日同时被选中时也以粗环为准） */
+.cal-grid .cell.is-selected{box-shadow:0 0 0 2px var(--ui-surface),0 0 0 4px var(--ui-primary-accent),0 6px 14px rgba(var(--ui-primary-rgb),.38);z-index:3;transform:scale(1.07)}
 .cal-legend{border-top:1px solid var(--ui-line);padding-top:12px;margin-top:10px;gap:8px 16px}
 .lg{font-size:12px;color:var(--ui-ink-3)}
 #page-calendar .card{padding:18px}
