@@ -7,8 +7,8 @@
 <meta data-page-node-id="QOUXFHE0rvrkDknlgL7mlQ" content="月记" name="apple-mobile-web-app-title">
 <meta data-page-node-id="97naAhHxlfNremubRSivUO" content="default" name="apple-mobile-web-app-status-bar-style">
 <meta data-page-node-id="QKgeLRhdaAlUX8KnxiHSm7" content="#F5F5F7" name="theme-color">
-<meta name="app-version" content="1.5.3">
-<meta name="app-build" content="30">
+<meta name="app-version" content="1.5.4">
+<meta name="app-build" content="31">
 <title data-page-node-id="59uETyHdWagAoRAJcoOE0o" data-pnid-children="ppJxf8SfTg7BDfLzTAk7vl">月记 · 她的周期</title>
 <style data-page-node-id="SG5v3KL62QW9e9pEHuzVFe" data-pnid-children="fyYSBHQK5xtcrqOT9QGycr">
 :root{
@@ -290,7 +290,7 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 .cell.has-log .mark{background:var(--pink)}
 .cell.is-period.has-log .mark{background:var(--cal-period-ink)}
 .cell.is-ovu.has-log .mark{background:var(--ui-surface)}
-.cell.is-today{border:0;box-shadow:0 0 0 1.5px var(--ui-primary-accent)}
+.cell.is-today{border:0}
 .cell.is-selected{box-shadow:0 0 0 2px var(--ui-surface),0 0 0 4px var(--ui-primary-accent),0 6px 14px rgba(var(--ui-primary-rgb),.38);z-index:3;transform:scale(1.07)}
 .cell.is-selected .num{font-weight:800}
 .cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 20px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
@@ -805,9 +805,7 @@ body::before,body::after{display:none!important}
 .cal-week span.sun{color:var(--ui-ink-3)}
 .cell .num{font-weight:500}
 .cell.is-period,.cell.is-ovu{box-shadow:none}
-.cell.is-today{border:0;box-shadow:0 0 0 1.5px var(--ui-primary-accent)}
-.cell.is-today.is-period,.cell.is-today.is-ovu,.cell.is-today.is-predict{box-shadow:0 0 0 1.5px var(--ui-surface),0 0 0 3px var(--ui-primary-accent)}
-/* 选中日：白隙 + 粗主色环 + 投影，明显区别于「今天」的细描边（今日同时被选中时也以粗环为准） */
+/* 选中日：白隙 + 粗主色环 + 投影 + 轻放大；强调只跟随选中日（默认今天，选其他日期后转移） */
 .cal-grid .cell.is-selected{box-shadow:0 0 0 2px var(--ui-surface),0 0 0 4px var(--ui-primary-accent),0 6px 14px rgba(var(--ui-primary-rgb),.38);z-index:3;transform:scale(1.07)}
 .cal-legend{border-top:1px solid var(--ui-line);padding-top:12px;margin-top:10px;gap:8px 16px}
 .lg{font-size:12px;color:var(--ui-ink-3)}
@@ -1364,14 +1362,14 @@ details.ab-sec[open] summary::after{transform:rotate(90deg)}
             <span class="ab-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z" fill="#fff" opacity=".95"/></svg></span>
             <div class="ab-name">鑫乐关心</div>
             <div class="ab-tag">月记 · 她的周期 · 数据只留在本机</div>
-            <span class="ab-ver"><b id="aboutVer">v1.5.3</b><i id="aboutBuild">构建 30</i></span>
+            <span class="ab-ver"><b id="aboutVer">v1.5.4</b><i id="aboutBuild">构建 31</i></span>
           </div>
 
           <div class="ab-group" style="--i:1">
             <div class="ab-row">
               <span class="ab-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg></span>
               <span class="ab-row-main"><b>当前版本</b><small>升级时直接覆盖安装，记录与设置保留</small></span>
-              <span class="ab-row-val" id="aboutVerRow">1.5.3（30）</span>
+              <span class="ab-row-val" id="aboutVerRow">1.5.4（31）</span>
             </div>
             <a class="ab-row" href="https://github.com/qqq80/xinle-care" target="_blank" rel="noopener">
               <span class="ab-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
