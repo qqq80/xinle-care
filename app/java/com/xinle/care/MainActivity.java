@@ -258,6 +258,27 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void writeMirror(String data) { mirror.write(data); }
 
+        /** 深色模式：同步系统状态栏/导航栏图标颜色，避免深色背景下图标不可见。 */
+        @JavascriptInterface
+        public void setDarkStatusBar(final boolean dark) {
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    View d = getWindow().getDecorView();
+                    int flags = d.getSystemUiVisibility()
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+                    if (Build.VERSION.SDK_INT >= 23 && !dark) {
+                        flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                    }
+                    if (Build.VERSION.SDK_INT >= 26 && !dark) {
+                        flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                    }
+                    d.setSystemUiVisibility(flags);
+                }
+            });
+        }
+
         /** 导出备份：写到应用外部专属 Download 目录，无需存储权限，系统文件管理器可见。 */
         @JavascriptInterface
         public void saveBackup(final String content) {
