@@ -260,7 +260,10 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 .cal-to-stats{border:0;background:var(--ui-surface);color:var(--ui-ink-2);font-size:13px;font-family:inherit;font-weight:600;padding:7px 11px 7px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:1px;box-shadow:var(--ui-shadow-sm);flex:none;line-height:1.4}
 .cal-to-stats:active{opacity:.6}
 .cal-to-stats::after{content:'›';font-size:19px;line-height:1}
-.cal-head{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 4px 8px}
+.cal-head{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 4px 8px}
+.cal-today{position:absolute;right:2px;top:50%;transform:translateY(-50%);border:0;background:var(--ui-primary-soft);color:var(--ui-primary-strong);font-family:inherit;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;transition:opacity .2s,transform .2s}
+.cal-today:active{transform:translateY(-50%) scale(.93)}
+.cal-today.hide{opacity:0;pointer-events:none}
 .cal-head b{font-size:13px;letter-spacing:.5px;color:var(--ink2);font-weight:600}
 .cal-head .nav-btn{width:28px;height:28px;font-size:17px}
 .nav-btn{width:34px;height:34px;border-radius:12px;border:1px solid var(--line);background:var(--ui-surface);color:var(--ink2);font-size:19px;line-height:1;cursor:pointer;transition:.22s}
@@ -275,6 +278,7 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 .cell.blank{cursor:default;animation:none}
 .cell.blank:active{transform:none}
 .cell .num{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;position:relative;z-index:2}
+.cell.future{cursor:default}
 .cell.future .num{color:#5F6A64}
 .cell .mark{width:4px;height:4px;border-radius:50%;position:absolute;bottom:4px;left:50%;transform:translateX(-50%);z-index:2}
 .cell.is-period{background:linear-gradient(150deg,var(--cal-period-1),var(--cal-period-2));box-shadow:0 5px 13px var(--cal-period-shadow)}
@@ -496,40 +500,12 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 .tab.active svg{stroke-width:2.1}
 @keyframes tabIn{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:none}}
 
-/* 弹层 */
-.mask{position:fixed;inset:0;background:rgba(53,40,48,.34);z-index:40;opacity:0;pointer-events:none;transition:opacity .38s;backdrop-filter:blur(2px)}
-.mask.open{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(470px,100%);max-height:86vh;overflow-y:auto;background:var(--ui-surface);border-radius:32px 32px 0 0;z-index:41;padding:10px 20px calc(24px + max(env(safe-area-inset-bottom),var(--nbh,0px)));box-shadow:0 -14px 40px rgba(16,20,26,.14);transition:transform .46s var(--ease-pop)}
-.sheet.open{transform:translate(-50%,0)}
-.sheet-bar{width:36px;height:4px;border-radius:4px;background:var(--ui-line-strong);margin:4px auto 16px}
-.sheet h3{margin:0;font-size:17px}
-.sheet .sub{font-size:12px;color:var(--ink3);margin-top:2px}
-.sheet-sec{margin-top:20px}
-.sheet-sec>label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:9px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--ui-surface-muted);color:var(--ink2);padding:8px 13px;border-radius:12px;font-size:12px;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,color .25s,border-color .25s;font-family:inherit}
-.chip:active{transform:scale(.95)}
-.chip.on{background:var(--ui-primary-grad);border-color:transparent;color:var(--ui-primary-ink);box-shadow:0 6px 16px rgba(var(--ui-primary-rgb),.22);animation:chipPop .35s var(--ease-spring)}
-@keyframes chipPop{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
-.note-input{width:100%;border:0;background:var(--ui-surface-muted);border-radius:18px;padding:14px;font-size:13px;font-family:inherit;color:var(--ink);outline:none;transition:box-shadow .25s}
-.note-input:focus{box-shadow:0 0 0 2px var(--ui-primary-2)}
+/* 通用开关（壁纸开关等） */
 :focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
-.switch-row{display:flex;align-items:center;justify-content:space-between;background:var(--ui-surface-muted);border-radius:16px;padding:13px 15px}
-.switch-row b{font-size:13px}
-.switch-row p{margin:2px 0 0;font-size:12px;color:var(--ink3)}
 .sw{width:42px;height:24px;border-radius:999px;background:var(--ui-line-strong);position:relative;cursor:pointer;transition:background .3s;flex:none;border:0}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ui-surface);box-shadow:0 2px 6px rgba(0,0,0,.14);transition:transform .42s var(--ease-spring)}
 .sw.on{background:var(--ui-primary)}
 .sw.on::after{transform:translateX(18px)}
-/* 经期开始/结束合并为一行，让保存按钮无需下滑即可看到 */
-.switch-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.switch-duo .switch-row{margin-top:0;padding:10px 12px;gap:6px;min-width:0}
-.switch-duo .switch-row p{display:none}
-.switch-duo .switch-row b{font-size:12px;white-space:nowrap}
-.switch-duo .sw{width:40px;height:23px}
-.switch-duo .sw::after{width:17px;height:17px}
-.switch-duo .sw.on::after{transform:translateX(17px)}
-.sheet-foot{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:22px}
 
 /* 欢迎层 */
 .welcome{position:fixed;inset:0;z-index:60;background:var(--ui-bg);display:flex;align-items:center;justify-content:center;padding:26px;transition:opacity .5s,visibility .5s}
@@ -549,14 +525,14 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* 可撤销提示：参考 vela-ui toast-stack（计时条 + 弹性入场 + 堆叠卡片）加撤销动作 */
 .v-toasts{position:fixed;left:50%;bottom:112px;z-index:72;width:min(360px,88vw);transform:translateX(-50%);pointer-events:none;font-family:inherit}
-.v-toast{position:relative;display:flex;align-items:center;gap:10px;padding:11px 12px 13px 15px;border-radius:18px;background:var(--ui-surface);border:1px solid var(--ui-line);box-shadow:0 12px 32px rgba(16,20,26,.16);overflow:hidden;pointer-events:auto;opacity:0;transform:translateY(14px) scale(.96);transition:transform .42s var(--ease-spring),opacity .2s var(--ease-standard)}
+.v-toast{position:relative;display:flex;align-items:center;gap:10px;padding:11px 12px 13px 15px;border-radius:18px;background:var(--ui-surface);border:1px solid var(--ui-line);box-shadow:0 12px 32px rgba(16,20,26,.16);overflow:hidden;pointer-events:auto;opacity:0;transform:translateY(14px) scale(.96);transition:transform .42s var(--ease-spring),opacity .2s var(--ease-standard);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .v-toast.show{opacity:1;transform:translateY(0) scale(1)}
 .v-toast__dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ui-primary-accent);box-shadow:0 0 0 4px var(--ui-primary-soft)}
 .v-toast__text{flex:1;min-width:0}
 .v-toast__title{margin:0;font-size:13px;font-weight:600;color:var(--ink)}
 .v-toast__action{flex:none;border:0;background:var(--ui-primary-soft);color:var(--pink-d);font-family:inherit;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;transition:transform .2s,background .2s}
 .v-toast__action:active{transform:scale(.92)}
-.v-toast__timer{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ui-primary-accent);transform-origin:left center;animation:v-toast-timer var(--v-toast-ttl,5200ms) linear forwards}
+.v-toast__timer{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ui-primary-accent);transform-origin:left center;animation:v-toast-timer var(--v-toast-ttl,8000ms) linear forwards}
 @keyframes v-toast-timer{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.v-toast,.v-toast__action{transition-duration:1ms}.v-toast__timer{animation:none}}
 /* 自绘确认框：替代 WebView 原生 confirm（原生会带「网址为…」字样，样式不可控） */
@@ -892,8 +868,8 @@ body::before,body::after{display:none!important}
 .ai-config label{color:var(--ui-ink-2);font-weight:600}
 .ai-config-arrow{color:var(--ui-ink-3);font-size:18px}
 .ai-config-status.ok{color:var(--ui-ink-2)}
-.key-input,.ai-select,.note-input,.date-input,.bulk-ta{background:var(--ui-surface-muted);border-radius:16px}
-.key-input:focus,.ai-select:focus,.note-input:focus,.date-input:focus,.bulk-ta:focus{box-shadow:0 0 0 2px rgba(var(--ui-primary-rgb),.35)}
+.key-input,.ai-select,.date-input,.bulk-ta{background:var(--ui-surface-muted);border-radius:16px}
+.key-input:focus,.ai-select:focus,.date-input:focus,.bulk-ta:focus{box-shadow:0 0 0 2px rgba(var(--ui-primary-rgb),.35)}
 .key-eye{background:var(--ui-surface-muted);border-radius:16px;color:var(--ui-ink-2)}
 .ai-link{color:var(--ui-primary-strong);border-bottom-color:rgba(var(--ui-primary-rgb),.3)}
 .ai-preview summary::before,.algo-note summary::before{color:var(--ui-ink-3)}
@@ -945,8 +921,6 @@ body::before,body::after{display:none!important}
 .bulk-ta{background:var(--ui-surface)}
 .bg-act-list{background:var(--ui-surface-muted)}
 .bg-opt.on .bg-swatch{box-shadow:0 0 0 2px var(--ui-primary-accent),0 6px 14px rgba(0,0,0,.06)}
-.chip{border:0;background:var(--ui-surface-muted);color:var(--ui-ink-2);border-radius:14px}
-.chip.on{background:var(--ui-primary-grad);color:var(--ui-primary-ink);box-shadow:none}
 .scope-warn{background:var(--ui-surface-muted);border:0;color:var(--ui-ink-2);border-radius:14px}
 .scope-note b{color:var(--ui-ink)}
 
@@ -963,8 +937,6 @@ body::before,body::after{display:none!important}
 .v-toast{background:var(--ui-surface);border-color:var(--ui-line);border-radius:18px;box-shadow:0 12px 32px rgba(16,20,26,.14)}
 .v-toast__title{color:var(--ui-ink)}
 .v-toast__action{background:var(--ui-primary-soft);color:var(--ui-primary-strong)}
-.sheet{border-radius:28px 28px 0 0}
-.sheet-bar{background:rgba(60,60,67,.18)}
 .cf-mask{background:rgba(0,0,0,.32)}
 .cf-box{border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
 .cf-ico{background:var(--ui-primary-soft);color:var(--ui-primary-accent);border-radius:16px}
@@ -1157,6 +1129,7 @@ html[data-mode="dark"] .ab-logo svg path{fill:var(--ui-primary-ink)}
 html[data-mode="dark"] .me-nav-ico.ico-data svg{stroke:#7FD8C0}
 html[data-mode="dark"] body.has-bg .cal-hero .cal-to-stats{background:rgba(30,33,38,.88);color:var(--ui-ink);box-shadow:0 4px 14px rgba(0,0,0,.4)}
 html[data-mode="dark"] body.has-bg .cal-hero h2,html[data-mode="dark"] body.has-bg .cal-hero .cal-sub{text-shadow:0 1px 8px rgba(0,0,0,.65)}
+html[data-mode="dark"] body.bg-custom .cal-hero h2,html[data-mode="dark"] body.bg-custom .cal-hero .cal-sub{color:var(--ui-ink);text-shadow:0 1px 8px rgba(0,0,0,.65)}
 /* 暗色 + 自定义壁纸：卡片与档位胶囊统一改为深玻璃并提亮文字 */
 html[data-mode="dark"] body.bg-custom .card,
 html[data-mode="dark"] body.bg-custom .mini-grid,
@@ -1260,6 +1233,7 @@ html[data-mode="dark"] body.bg-custom .bg-tip{color:#fff;text-shadow:0 1px 14px 
           <button data-page-node-id="dkgfUBgxHjKHxsidYvJ79F" aria-label="上个月" class="nav-btn" id="prevM"><!--pnid:PSlzZqrqeWQYzoanBlXCsL-->‹</button>
           <b data-page-node-id="VS2fRI1jIn9PfVxzkohOjl" id="calTitle"><!--pnid:driW2uD1716Y1RCvkj334W-->—</b>
           <button data-page-node-id="0XbHGv3JnQus1XYw53TvEl" aria-label="下个月" class="nav-btn" id="nextM"><!--pnid:Pb7QwO9IJRqWIQovbkQOxM-->›</button>
+          <button type="button" class="cal-today hide" id="calToday">今天</button>
         </div>
         <div data-page-node-id="vKZwp7OBwyHf5DUaSFapXU" class="cal-week"><span data-page-node-id="yf80yKWdFagsoiex4SlQMq"><!--pnid:OqGsvMzexJXgUMUABVK6uO-->一</span><span data-page-node-id="Ra0rEaa7mhW2XZp6xPJc3C"><!--pnid:iYCn5oBu097qPt1gkXpbG4-->二</span><span data-page-node-id="72iTfci1971703DJoQ1Qps"><!--pnid:E4ZxE5RJuYSDPQbmBmkoNy-->三</span><span data-page-node-id="QyMcepQBnMWn1jp9ggAXO9"><!--pnid:1PkjLGZOlhn87TUOfW5f2Y-->四</span><span data-page-node-id="zNzlgxvUd88wY57jAJxsQt"><!--pnid:roH4wtZhOglbww2ckibzEN-->五</span><span data-page-node-id="B1EofggVTnjyehrFOLa01L"><!--pnid:kE7NSH2QJkWcm6fZvcoDaC-->六</span><span data-page-node-id="OERqFKX85OQq7xSCsc8pfz" class="sun"><!--pnid:ztztNJGHoPbVc6GnwRRV6X-->日</span></div>
         <div data-page-node-id="tXWrQquCRz2R63ZnqC7RmN" class="cal-grid" id="calGrid"></div>
@@ -1637,31 +1611,6 @@ html[data-mode="dark"] body.bg-custom .bg-tip{color:#fff;text-shadow:0 1px 14px 
     <button data-page-node-id="BlzY69YLlykZcWYQCX1sJn" class="tab" data-page="ai"><svg data-page-node-id="cFZhIJWPjprzcqO50zpSWh" viewBox="0 0 24 24"><path data-page-node-id="zHj3iebag8RuCXTSwXLTas" d="M12 3l1.7 4.6 4.6 1.7-4.6 1.7L12 15.6l-1.7-4.6-4.6-1.7 4.6-1.7z"/><path data-page-node-id="SOydXW8KOE364QEPyinwBV" d="M18.4 15.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg><span data-page-node-id="WAnuxiZVZE3p5LPIvCZuly"><!--pnid:8DBWDfdiDCrkO9v74eiDoT-->洞察</span></button>
     <button data-page-node-id="1P0n3FG1b3lauuSCl0l3F3" class="tab" data-page="me"><svg data-page-node-id="dTgc54LzxCB66ap0BlT4xf" viewBox="0 0 24 24"><circle data-page-node-id="XvTkpyLEVGzTZQC0aVm386" cx="12" cy="8.5" r="3.5"/><path data-page-node-id="OXQRr6rrEau5Z6aHFXo4rC" d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><span data-page-node-id="1CcbVk87NYp5IqcN6d1Ulk"><!--pnid:xqT2qPkBPnU3EojX3epI1H-->我的</span></button>
   </nav>
-</div>
-
-<div data-page-node-id="CNkA4FFaFuInRQIGm5FdQP" class="mask" id="mask"></div>
-<div data-page-node-id="BFGsNUYyGrs2uUbW0CcAOh" class="sheet" id="sheet">
-  <div data-page-node-id="mwi32jIaXn19KgdyLccVFq" class="sheet-bar"></div>
-  <h3 data-page-node-id="grBzgMcQ5G00X1TsQlknju" id="sheetTitle"><!--pnid:vMST9dRvRxPk6nhk7BQV1b-->记录一天</h3>
-  <div data-page-node-id="mXmVvOFctfjWnBVtI7gP2D" class="sub" id="sheetSub"></div>
-  <div data-page-node-id="lPamMfxkHylWDmVHpM2okl" class="sheet-sec switch-duo">
-    <div data-page-node-id="RfdP6HnL5OIaJdMCG1jPVA" class="switch-row">
-      <div data-page-node-id="NxhB1TU3rD3lniAZMbNHfL"><b data-page-node-id="uslbSfbI96t8VIwRIqx55q"><!--pnid:7o48Wb93i0o9ONGSkEqHvy-->经期开始</b><p data-page-node-id="1C5P2h4IqiKCZSqXJARKbI"><!--pnid:00SSNpvT0c6Ezgel7cYT5D-->同一周期内重复点击会自动去重</p></div>
-      <button data-page-node-id="nRJ09XsNeEyMvkBsY0F3Wt" aria-label="标记为经期开始" class="sw" id="swStart" role="switch"></button>
-    </div>
-    <div data-page-node-id="E8OWAvFcXbkDUfT9OJCDLu" class="switch-row">
-      <div data-page-node-id="lmvEkSMg19HC1KiwgCk9bS"><b data-page-node-id="xJrvr7RURk0iPEZLavzndM"><!--pnid:ICKMyrkz3q38GGwbOKOvpn-->经期结束</b><p data-page-node-id="GGscRBBaBO8124NOUuzMQV"><!--pnid:6FQfIjR82NfWNbnml7YnpJ-->记下这次经期哪天结束，日历按实际天数显示</p></div>
-      <button data-page-node-id="EmJUFqgZeGi6vNQQGksfyP" aria-label="标记为经期结束" class="sw" id="swEnd" role="switch"></button>
-    </div>
-  </div>
-  <div data-page-node-id="bkVZl1uhBGefucjWjzoXyl" class="sheet-sec"><label data-page-node-id="rTmfGdjv4A0vl12MHr2iH0"><!--pnid:XQdPhES8GAsomF1M0mE7Zz-->流量</label><div data-page-node-id="ghuZHyS5AON5a4u8Fp0HW7" class="chips" id="flowChips"></div></div>
-  <div class="sheet-sec"><label>痛经程度</label><div class="chips" id="painChips"></div></div>
-  <div data-page-node-id="KUyfK5iee5LM8mmLhiMTtu" class="sheet-sec"><label data-page-node-id="ATWByk0tXTe8XAruAnTlK1"><!--pnid:Z6XUe7U03prthTko8RJIVs-->心情</label><div data-page-node-id="L7FdDKRyiIWLV2XxBPNNgw" class="chips" id="moodChips"></div></div>
-  <div data-page-node-id="y06FlWU8NiebBglPzHwpoI" class="sheet-sec"><label data-page-node-id="UedPZ43gR0db8X9XzxxkWN"><!--pnid:WrSaFydDmBa9uvQgzr239I-->备注</label><input data-page-node-id="yWJYtbCzmoBIGCVhOqbTQL" class="note-input" id="noteInput" maxlength="120" placeholder="想记点什么…"></div>
-  <div data-page-node-id="iJQT00yiEDtP9xs8FF46A2" class="sheet-foot">
-    <button data-page-node-id="AvIVO8xgBVtR9bqVWj2QMV" class="btn btn-ghost" id="btnSheetCancel"><!--pnid:nZsqsoEVsxaRDl3ugR21ef-->取消</button>
-    <button data-page-node-id="bWWAlXuZvNwafXSQFs551s" class="btn btn-primary" id="btnSheetSave"><!--pnid:rCQim4ZKY1YRpbmcSAqsQG-->保存</button>
-  </div>
 </div>
 
 <div data-page-node-id="2fRXc1eUZgGQEyPslB4jLq" class="welcome" id="welcome">
@@ -2113,32 +2062,93 @@ function toast(msg){
   clearTimeout(t._tm);
   t._tm = setTimeout(function(){ t.classList.remove('show'); }, 2200);
 }
-/* 撤销提示（vela-ui toast-stack 结构）：点击经期开关直接生效，下方给 5.2 秒撤销窗口 */
-var undoTm = null, undoSnap = null;
+/* 撤销提示（vela-ui toast-stack 结构）：操作栈最多 3 步，按住提示条可暂停计时 */
+var UNDO_TTL = 8000, undoStack = [], undoTm = null, undoLeft = UNDO_TTL, undoStart = 0, undoPaused = false;
 function hideUndoToast(){
   $('undoBox').classList.remove('show');
-  clearTimeout(undoTm); undoTm = null; undoSnap = null;
+  clearTimeout(undoTm); undoTm = null;
+  undoStack = []; undoLeft = UNDO_TTL; undoPaused = false;
+}
+function snapshotFields(snap){
+  var out = {};
+  if(snap.starts || snap.ends) out = { starts: state.starts.slice(), ends: (state.ends || []).slice() };
+  else if(snap.profile) out = { profile: Object.assign({}, state.profile) };
+  return out;
+}
+function sameSnapshot(a, b){
+  if(!a || !b) return false;
+  if(a.starts && JSON.stringify(a.starts) !== JSON.stringify(b.starts)) return false;
+  if(a.ends && JSON.stringify(a.ends) !== JSON.stringify(b.ends)) return false;
+  if(a.profile && JSON.stringify(a.profile) !== JSON.stringify(b.profile)) return false;
+  return true;
+}
+function renderUndoToast(){
+  var top = undoStack[undoStack.length - 1];
+  if(!top) return;
+  $('undoMsg').textContent = top.msg + (undoStack.length > 1 ? ' · 可撤销 ' + undoStack.length + ' 步' : '');
+  $('undoBox').classList.add('show');
+}
+function armUndoTimer(resetAnim){
+  clearTimeout(undoTm);
+  undoStart = Date.now();
+  undoTm = setTimeout(hideUndoToast, undoLeft);
+  if(resetAnim){
+    var timer = $('undoTimer');
+    timer.style.animation = 'none'; void timer.offsetWidth;
+    timer.style.setProperty('--v-toast-ttl', UNDO_TTL + 'ms');
+    timer.style.animation = '';
+    timer.style.animationPlayState = undoPaused ? 'paused' : 'running';
+  }
+}
+function pauseUndoTimer(){
+  if(undoPaused || !undoStack.length) return;
+  undoPaused = true;
+  clearTimeout(undoTm); undoTm = null;
+  undoLeft = Math.max(600, undoLeft - (Date.now() - undoStart));
+  $('undoTimer').style.animationPlayState = 'paused';
+}
+function resumeUndoTimer(){
+  if(!undoPaused || !undoStack.length) return;
+  undoPaused = false;
+  $('undoTimer').style.animationPlayState = 'running';
+  armUndoTimer(false);
 }
 function showUndoToast(msg, snapshot){
-  var box = $('undoBox'), timer = $('undoTimer');
   $('toast').classList.remove('show');
-  $('undoMsg').textContent = msg;
-  undoSnap = snapshot;
-  box.classList.remove('show');
-  timer.style.animation = 'none'; void timer.offsetWidth; timer.style.animation = '';
-  box.classList.add('show');
-  clearTimeout(undoTm);
-  undoTm = setTimeout(hideUndoToast, 5200);
+  undoStack.push({ msg: msg, snap: snapshot, after: snapshotFields(snapshot) });
+  if(undoStack.length > 3) undoStack.shift();
+  undoLeft = UNDO_TTL; undoPaused = false;
+  renderUndoToast();
+  armUndoTimer(true);
 }
+$('undoBox').addEventListener('pointerdown', function(e){
+  if(e.target && e.target.closest && e.target.closest('#undoBtn')) return;
+  pauseUndoTimer();
+});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+  $('undoBox').addEventListener(ev, resumeUndoTimer);
+});
 $('undoBtn').addEventListener('click', function(){
-  var snap = undoSnap;
-  hideUndoToast();
-  if(!snap) return;
+  var item = undoStack.pop();
+  if(!item){ hideUndoToast(); return; }
+  if(!sameSnapshot(item.after, snapshotFields(item.snap))){
+    hideUndoToast();
+    toast('后续已有新改动，这一步无法撤销');
+    return;
+  }
+  var snap = item.snap;
   if(snap.starts) state.starts = snap.starts.slice();
   if(snap.ends) state.ends = snap.ends.slice();
   if(snap.profile) state.profile = Object.assign({}, snap.profile);
   saveState(); renderAll();
-  toast('已撤销');
+  if(undoStack.length){
+    renderUndoToast();
+    armUndoTimer(true);
+    toast('已撤销，还可撤销 ' + undoStack.length + ' 步');
+  }else{
+    hideUndoToast();
+    toast('已撤销');
+  }
 });
 // 自绘确认框：替代原生 confirm（原生带「网址为…」字样、样式不可控）。返回 Promise<boolean>
 var cfResolve = null;
@@ -2189,12 +2199,10 @@ function animateNum(el, to){
 }
 
 var viewMonth = todayISO().slice(0, 7);
-var sheetDate = todayISO();
 var logDate = todayISO(); // 记录卡当前选中的日期
 var calStaggerDone = false; // 日历 cellIn 入场动画是否已播过（只播一次，后续刷新不重播）
 var statsDirty = false; // 记录卡即时写入后标记统计页待刷新，切到统计页时静默重绘
 var todayRenderedDay = ''; // 「今天」页上次渲染的日期，跨天时静默重绘刷新数据
-var draft = null;
 var tuneOpen = false, tuneChecked = {}, tuneRec = null;
 var bulkOpen = false, bulkParsed = null;
 
@@ -2383,6 +2391,7 @@ function renderCalendar(){
   // cellIn 入场动画只在首次进入日历页播一次；后续刷新（选日期/编辑/保存）直接跳过，避免整月闪烁
   if(calStaggerDone) grid.classList.add('no-stagger');
   else calStaggerDone = true;
+  $('calToday').classList.toggle('hide', viewMonth === today.slice(0, 7) && logDate === today);
   renderDayLog();
 }
 
@@ -2524,6 +2533,17 @@ function renderDayLog(){
   if(ni.value !== note) ni.value = note;
   ni.disabled = iso > today;
 }
+// 备注输入防抖：中文输入法组合期间不落盘，停顿 220ms 或切日期/切页时立即写入
+var noteComposing = false, noteSaveTm = null;
+function flushNote(){
+  clearTimeout(noteSaveTm); noteSaveTm = null;
+  if(noteComposing) return;
+  var ni = $('dlNote');
+  if(!ni) return;
+  var iso = logDate, rec = state.days[iso] || {};
+  if((rec.note || '') === ni.value) return;
+  setTodayField('note', ni.value);
+}
 // 即时写入选中日期某项记录并持久化
 function setTodayField(type, value){
   var iso = logDate, today = todayISO();
@@ -2546,7 +2566,8 @@ function setTodayField(type, value){
 }
 // 打开某天：只切换记录卡选中的日期，不再弹出记录弹层
 function selectLogDate(iso){
-  if(iso > todayISO()) return; // 未来日期不可选中记录
+  if(iso > todayISO()){ toast('未来的日期还不能记录'); return; }
+  flushNote();
   logDate = iso;
   // 只切换选中态，不重建整月网格，避免 cellIn 动画重播造成闪烁
   var cells = $('calGrid').querySelectorAll('.cell[data-date]');
@@ -2558,9 +2579,15 @@ function selectLogDate(iso){
   if(card && card.scrollIntoView) card.scrollIntoView({behavior: prefersReduce() ? 'auto' : 'smooth', block:'nearest'});
 }
 function shiftMonth(n, animated){
+  flushNote();
   var y = Number(viewMonth.slice(0, 4)), m = Number(viewMonth.slice(5, 7)) + n;
   if(m < 1){ m = 12; y--; } else if(m > 12){ m = 1; y++; }
   viewMonth = y + '-' + String(m).padStart(2, '0');
+  // 切月后选中态跟随到新月份：当月回到今天，其他月落到 1 号，避免「看 1 月、卡片记 12 月」
+  if(logDate.slice(0, 7) !== viewMonth){
+    var t = todayISO();
+    logDate = viewMonth === t.slice(0, 7) ? t : viewMonth + '-01';
+  }
   renderCalendar();
   var grid = $('calGrid');
   grid.classList.add('no-stagger');
@@ -2829,96 +2856,6 @@ function applyTune(){
   showUndoToast('已应用 ' + keys.length + ' 项建议，预测已按新设置更新', snap);
 }
 
-/* ---------- 记录弹层 ---------- */
-function buildChips(){
-  $('flowChips').innerHTML = FLOWS.map(function(v){ return '<button class="chip" data-type="flow" data-v="' + v + '">' + v + '</button>'; }).join('');
-  $('moodChips').innerHTML = MOODS.map(function(v){ return '<button class="chip" data-type="mood" data-v="' + v + '">' + v + '</button>'; }).join('');
-  $('painChips').innerHTML = PAIN_LEVELS.map(function(v, i){ return '<button class="chip" data-type="pain" data-v="' + (i + 1) + '">' + v + '</button>'; }).join('');
-}
-function openSheet(iso){
-  sheetDate = iso;
-  var d = state.days[iso] || {};
-  draft = {
-    isStart: state.starts.indexOf(iso) >= 0,
-    isEnd: (state.ends || []).indexOf(iso) >= 0,
-    flow: d.flow || '',
-    symptoms: (Array.isArray(d.symptoms) ? d.symptoms : []).slice(),
-    mood: d.mood || '',
-    note: d.note || '',
-    painLevel: d.painLevel || 0
-  };
-  $('sheetTitle').textContent = fmtCN(iso) + ' 的记录';
-  var model = buildSegments(state, todayISO());
-  var seg = findSegment(iso, model.segs);
-  var ph = phaseOn(iso, seg);
-  $('sheetSub').textContent = (PHASE_INFO[ph] ? PHASE_INFO[ph].text : '未分类') + ' · 可补记或撤销任意一天';
-  syncSheet();
-  $('mask').classList.add('open');
-  $('sheet').classList.add('open');
-}
-function syncSheet(){
-  $('swStart').classList.toggle('on', draft.isStart);
-  $('swEnd').classList.toggle('on', draft.isEnd);
-  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
-    var t = c.dataset.type, v = c.dataset.v;
-    var on = t === 'flow' ? draft.flow === v : t === 'mood' ? draft.mood === v
-      : t === 'pain' ? Number(draft.painLevel) === Number(v) : draft.symptoms.indexOf(v) >= 0;
-    c.classList.toggle('on', on);
-  });
-  $('noteInput').value = draft.note;
-}
-function closeSheet(){
-  $('mask').classList.remove('open');
-  $('sheet').classList.remove('open');
-}
-function saveSheet(){
-  var today = todayISO();
-  var iso = sheetDate;
-  if(iso > today){ toast('还不能记录未来的日期'); return; }
-  if(!Array.isArray(state.ends)) state.ends = [];
-  if(draft.isStart){
-    // 同一次经期内的重复点击自动去重：与已有起始日相隔不足 15 天视为同一周期
-    var dup = state.starts.some(function(s){ return Math.abs(diffDays(s, iso)) < 15; });
-    if(dup && state.starts.indexOf(iso) < 0){
-      state.starts = state.starts.filter(function(s){ return Math.abs(diffDays(s, iso)) >= 15; });
-      toast('已按同一次经期去重');
-    }
-    if(state.starts.indexOf(iso) < 0) state.starts.push(iso);
-    state.starts.sort();
-  }else{
-    state.starts = state.starts.filter(function(s){ return s !== iso; });
-  }
-  if(draft.isEnd){
-    // 结束日必须归属于一次已记录的开始日（相距不超过 14 天）
-    var host = hostStartFor(iso);
-    if(host){
-      // 同一次经期只允许一个结束日：清掉该周期内所有其他结束日，再写入本次。
-      // 不能只删「早于本次」的，否则先记了较晚日期、再补记较早日期时会留下两个结束日。
-      state.ends = state.ends.filter(function(e){
-        return hostStartFor(e, state.starts) !== host;
-      });
-      state.ends.push(iso);
-      state.ends.sort();
-    }else{
-      toast('没找到对应的经期开始日，其他记录已保存');
-    }
-  }else{
-    state.ends = state.ends.filter(function(e){ return e !== iso; });
-  }
-  // 收尾归一化：清掉失去归属的结束日，并自愈历史遗留的「同周期多个结束日」
-  state.ends = uniqueEnds(state.ends, state.starts);
-  // 单字段：痛经验证只存 painLevel。老数据仅勾了「痛经」标签时兼容为默认 3 档，并移除该标签。
-  if(!draft.painLevel && draft.symptoms.indexOf('痛经') >= 0) draft.painLevel = 3;
-  draft.symptoms = draft.symptoms.filter(function(s){ return s !== '痛经'; });
-  var rec = { flow: draft.flow, symptoms: draft.symptoms, mood: draft.mood, note: draft.note, painLevel: draft.painLevel || 0 };
-  if(rec.flow || rec.symptoms.length || rec.mood || rec.note || rec.painLevel) state.days[iso] = rec;
-  else delete state.days[iso];
-  state.onboarded = true;
-  saveState();
-  closeSheet();
-  showCheck();
-  renderAll();
-}
 // 结束日所归属的最近一次经期开始日（默认用当前 state.starts）
 function hostStartFor(iso, starts){
   var list = starts || state.starts || [];
@@ -2942,13 +2879,6 @@ function uniqueEnds(ends, starts){
     if(!byHost[h] || e > byHost[h]) byHost[h] = e;
   });
   return Object.keys(byHost).map(function(h){ return byHost[h]; }).sort();
-}
-function quickPeriod(){
-  var iso = todayISO();
-  var already = state.starts.indexOf(iso) >= 0;
-  openSheet(iso);
-  draft.isStart = !already;
-  syncSheet();
 }
 // 记录卡智能开关：未开始→记开始；进行中→记结束；已结束→撤销结束。全部直接生效，下方给撤销窗口
 function togglePeriodSmart(){
@@ -3003,23 +2933,6 @@ function quickEndAt(iso, silent){
   if(!silent) toast(msg);
   return msg;
 }
-function quickEnd(){
-  var iso = todayISO();
-  if(!Array.isArray(state.ends)) state.ends = [];
-  var already = state.ends.indexOf(iso) >= 0;
-  var host = hostStartFor(iso);
-  if(!host && !already){ toast('先点「今天来了」记下开始日期'); return; }
-  // 与「今天来了」一致：不直接写入，打开记录弹层默认勾选，由用户确认后保存
-  openSheet(iso);
-  draft.isEnd = !already;
-  // 本周期若已在别的日期记过结束日，先说明会被替换，避免误覆盖
-  if(!already && host){
-    var prev = state.ends.filter(function(e){ return e !== iso && hostStartFor(e, state.starts) === host; });
-    if(prev.length) $('sheetSub').textContent = '本周期已在 ' + fmtCN(prev[prev.length-1]) + ' 记过结束日，保存将改为今天';
-  }
-  syncSheet();
-}
-
 /* ---------- AI 洞察 ---------- */
 var API_URL = 'https://api.deepseek.com/chat/completions';
 var AI_PHASE_NAMES = {
@@ -3702,6 +3615,7 @@ function moveTabIndicator(){
 var PAGE_ORDER = ['today', 'calendar', 'stats', 'ai', 'me'];
 var currentPage = null;
 function switchPage(name){
+  flushNote();
   if(name === 'today') checkDayRollover();
   if(name !== 'me') closeMeSub();
   var prevPage = currentPage; currentPage = name;
@@ -3899,10 +3813,17 @@ Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
     if(e && e.detail) t.blur();
   });
 });
-$('goToday').addEventListener('click', function(){
-  viewMonth = todayISO().slice(0, 7);
+function backToTodayInCalendar(){
+  flushNote();
+  logDate = todayISO();
+  viewMonth = logDate.slice(0, 7);
   $('calGrid').classList.remove('no-stagger', 'mo-in-l', 'mo-in-r');
-  switchPage('today'); renderCalendar();
+  renderCalendar();
+}
+$('calToday').addEventListener('click', backToTodayInCalendar);
+$('goToday').addEventListener('click', function(){
+  backToTodayInCalendar();
+  switchPage('today');
 });
 $('prevM').addEventListener('click', function(){ shiftMonth(-1, true); });
 $('nextM').addEventListener('click', function(){ shiftMonth(1, true); });
@@ -3968,30 +3889,13 @@ $('dlMood').addEventListener('click', function(e){
 $('dlPain').addEventListener('click', function(e){
   var b = e.target.closest('[data-pain]'); if(b) setTodayField('pain', b.dataset.pain);
 });
-$('dlNote').addEventListener('input', function(){ setTodayField('note', this.value); });
-$('btnSheetCancel').addEventListener('click', closeSheet);
-$('mask').addEventListener('click', closeSheet);
-$('btnSheetSave').addEventListener('click', saveSheet);
-$('swStart').addEventListener('click', function(){ draft.isStart = !draft.isStart; syncSheet(); });
-$('swEnd').addEventListener('click', function(){ draft.isEnd = !draft.isEnd; syncSheet(); });
-document.querySelector('.sheet').addEventListener('click', function(e){
-  var c = e.target.closest('.chip');
-  if(!c) return;
-  var t = c.dataset.type, v = c.dataset.v;
-  if(t === 'flow') draft.flow = (draft.flow === v ? '' : v);
-  else if(t === 'mood') draft.mood = (draft.mood === v ? '' : v);
-  else if(t === 'pain'){
-    var lv = Number(v);
-    draft.painLevel = (draft.painLevel === lv ? 0 : lv); // 再点同档取消
-  }
-  else {
-    var i = draft.symptoms.indexOf(v);
-    if(i >= 0) draft.symptoms.splice(i, 1); else draft.symptoms.push(v);
-  }
-  syncSheet();
+$('dlNote').addEventListener('compositionstart', function(){ noteComposing = true; });
+$('dlNote').addEventListener('compositionend', function(){ noteComposing = false; flushNote(); });
+$('dlNote').addEventListener('input', function(){
+  clearTimeout(noteSaveTm);
+  noteSaveTm = setTimeout(flushNote, 220);
 });
-$('noteInput').addEventListener('input', function(){ draft.note = this.value; });
-
+$('dlNote').addEventListener('blur', flushNote);
 Array.prototype.forEach.call(document.querySelectorAll('.stepper'), function(sp){
   sp.addEventListener('click', function(e){
     var b = e.target.closest('button');
@@ -4239,7 +4143,6 @@ Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
 visitedPages[bootHome] = true; // 默认页加载即已入场，首次点 tab 不再重播动画
 currentPage = bootHome;
 initDayLogControls();
-buildChips();
 $('aiKey').value = state.ai.key;
 $('aiModel').value = state.ai.model;
 if(state.onboarded) $('welcome').classList.add('hide');
