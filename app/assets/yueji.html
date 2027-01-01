@@ -296,7 +296,7 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 .cal-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 20px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
 .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
 .lg i{width:10px;height:10px;border-radius:50%;display:block}
-/* 日历下方：今日记录卡（西柚式一屏点选） */
+/* 日历下方：今日记录卡（分段控件 + 档位文字） */
 #page-calendar .card{padding:16px}
 .daylog{margin-top:12px}
 .dl-head{display:flex;align-items:baseline;gap:9px;padding:0 2px 3px}
@@ -310,16 +310,26 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 .dl-ico{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--pink-d)}
 .dl-ico svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .dl-label{font-size:14px;color:var(--ink);font-weight:600;min-width:0;flex:none}
-.dl-opts{display:flex;align-items:center;gap:clamp(4px,1.3vw,6px);margin-left:auto;flex-wrap:nowrap;justify-content:flex-end;padding-right:2px}
-.dl-opt{width:33px;height:33px;border-radius:50%;border:1.5px solid var(--line);background:var(--ui-surface);color:var(--ui-ink-3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;line-height:1;flex:none}
-.dl-opt svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.dl-opt:active{transform:scale(.88)}
-.dl-opt.on{background:var(--ui-primary-strong);border-color:transparent;color:var(--ui-on-primary);box-shadow:0 4px 11px rgba(var(--ui-primary-rgb),.22)}
-.dl-flow .dl-opt.on,.dl-mood .dl-opt.on{background:var(--ui-primary-strong);border-color:transparent;color:var(--ui-on-primary);box-shadow:0 4px 11px rgba(var(--ui-primary-rgb),.22)}
-/* 痛经闪电：选中档位实心填充 */
-.dl-pain .dl-opt.on svg path{fill:var(--ui-surface)}
-/* 水滴填充部分随选中变白 */
-.dl-flow .dl-opt.on svg rect{fill:var(--ui-surface)}
+/* 上排：项目名 + 当前档位文字 */
+.dl-field{display:block;padding:13px 2px}
+.dl-field-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.dl-name{display:flex;align-items:center;gap:8px;min-width:0}
+.dl-name .dl-ico{width:22px;height:22px}
+.dl-name .dl-ico svg{width:19px;height:19px}
+.dl-val{font-size:12px;font-weight:600;color:var(--ink3);background:var(--ui-surface-muted);padding:3px 10px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.dl-val.has{background:var(--ui-primary-soft);color:var(--pink-d)}
+/* 下排：5 个等宽胶囊；分段控件滑块只改 --x / --w，不重建 DOM */
+.dl-opts{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:100%;box-sizing:border-box;padding:3px;border-radius:15px;background:var(--ui-surface-muted)}
+.dl-seg-pill{position:absolute;top:3px;bottom:3px;left:0;width:var(--w,0px);transform:translateX(var(--x,0px));border-radius:12px;background:var(--ui-primary-grad);box-shadow:0 3px 9px rgba(var(--ui-primary-rgb),.2);opacity:0;pointer-events:none;transition:transform .42s var(--ease-spring),width .28s var(--ease-standard),opacity .2s}
+.dl-seg.has .dl-seg-pill{opacity:1}
+.dl-opt{position:relative;z-index:1;width:100%;height:38px;border:0;border-radius:12px;background:transparent;color:var(--ink3);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;line-height:1;transition:color .2s,background .2s,transform .2s}
+.dl-opt svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dl-opt:active{transform:scale(.9)}
+.dl-seg .dl-opt[aria-checked="true"]{color:var(--ui-primary-ink)}
+.dl-flow .dl-opt[aria-checked="true"] svg rect{fill:currentColor}
+/* 痛经：累计点亮前 N 个闪电 */
+.dl-stars .dl-opt[data-on="true"]{background:var(--ui-primary-soft);color:var(--pink-d)}
+.dl-stars .dl-opt[data-on="true"] svg path{fill:currentColor}
 /* 结束开关：与设置页开关同款 */
 .dl-sw{width:42px;height:24px;border-radius:999px;border:0;background:var(--ui-line-strong);position:relative;cursor:pointer;margin-left:auto;transition:background .25s;flex:none}
 .dl-sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ui-surface);box-shadow:0 2px 5px rgba(0,0,0,.15);transition:transform .42s var(--ease-spring)}
@@ -818,8 +828,13 @@ body::before,body::after{display:none!important}
 .dl-row{padding:12px 2px;border-top:1px solid var(--ui-line)}
 .dl-label{font-size:14px;font-weight:600}
 .dl-ico{color:var(--ui-primary)}
-.dl-opt{border:0;background:var(--ui-surface-muted);color:var(--ui-ink-3);width:clamp(30px,8.2vw,34px);height:clamp(30px,8.2vw,34px)}
-.dl-opt.on,.dl-flow .dl-opt.on,.dl-mood .dl-opt.on{background:var(--ui-primary-grad);color:var(--ui-primary-ink);box-shadow:none}
+.dl-val{color:var(--ui-ink-3);background:var(--ui-surface-muted)}
+.dl-val.has{background:var(--ui-primary-soft);color:var(--ui-primary-strong)}
+.dl-opts{background:var(--ui-surface-muted)}
+.dl-seg-pill{background:var(--ui-primary-grad);box-shadow:0 3px 9px rgba(var(--ui-primary-rgb),.2)}
+.dl-seg .dl-opt[aria-checked="true"]{color:var(--ui-primary-ink)}
+.dl-flow .dl-opt[aria-checked="true"] svg rect{fill:currentColor}
+.dl-stars .dl-opt[data-on="true"]{background:var(--ui-primary-soft);color:var(--ui-primary-strong)}
 .dl-note-input{font-size:13px}
 
 /* 统计 */
@@ -1147,20 +1162,26 @@ details.ab-sec[open] summary::after{transform:rotate(90deg)}
           <span class="dl-label" id="dlPeriodLabel">大姨妈来了</span>
           <button class="dl-sw" id="dlEnd" role="switch" aria-label="标记经期开始或结束"></button>
         </div>
-        <div class="dl-row dl-flow" id="dlFlowRow">
-          <span class="dl-ico"><svg viewBox="0 0 24 24"><path d="M12 2.5S5.5 10 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z"/></svg></span>
-          <span class="dl-label">流量</span>
-          <div class="dl-opts" id="dlFlow"></div>
+        <div class="dl-row dl-field dl-flow" id="dlFlowRow">
+          <div class="dl-field-top">
+            <span class="dl-name"><span class="dl-ico"><svg viewBox="0 0 24 24"><path d="M12 2.5S5.5 10 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z"/></svg></span><span class="dl-label">流量</span></span>
+            <span class="dl-val" id="dlFlowVal">未记录</span>
+          </div>
+          <div class="dl-opts dl-seg" id="dlFlow" role="radiogroup" aria-label="流量"><span class="dl-seg-pill" aria-hidden="true"></span></div>
         </div>
-        <div class="dl-row dl-pain" id="dlPainRow">
-          <span class="dl-ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
-          <span class="dl-label">痛经</span>
-          <div class="dl-opts" id="dlPain"></div>
+        <div class="dl-row dl-field dl-pain" id="dlPainRow">
+          <div class="dl-field-top">
+            <span class="dl-name"><span class="dl-ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><span class="dl-label">痛经</span></span>
+            <span class="dl-val" id="dlPainVal">未记录</span>
+          </div>
+          <div class="dl-opts dl-stars" id="dlPain" role="radiogroup" aria-label="痛经程度"></div>
         </div>
-        <div class="dl-row dl-mood" id="dlMoodRow">
-          <span class="dl-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><circle cx="9" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".6" fill="currentColor" stroke="none"/></svg></span>
-          <span class="dl-label">心情</span>
-          <div class="dl-opts" id="dlMood"></div>
+        <div class="dl-row dl-field dl-mood" id="dlMoodRow">
+          <div class="dl-field-top">
+            <span class="dl-name"><span class="dl-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><circle cx="9" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".6" fill="currentColor" stroke="none"/></svg></span><span class="dl-label">心情</span></span>
+            <span class="dl-val" id="dlMoodVal">未记录</span>
+          </div>
+          <div class="dl-opts dl-seg" id="dlMood" role="radiogroup" aria-label="心情"><span class="dl-seg-pill" aria-hidden="true"></span></div>
         </div>
         <div class="dl-row dl-note-row">
           <span class="dl-ico"><svg viewBox="0 0 24 24"><path d="M4 20h4l11-11a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14.5 6.5l3 3"/></svg></span>
@@ -2244,6 +2265,52 @@ function smartPeriodState(iso){
   }
   return 'notstarted';
 }
+/* 一次性建好 5 个等宽胶囊，之后只切状态与滑块 --x/--w，不重建 DOM */
+function initDayLogControls(){
+  function opt(attr, val, label, svg, i){
+    return '<button type="button" class="dl-opt" ' + attr + '="' + val + '" role="radio" aria-checked="false"'
+      + ' aria-label="' + label + '" title="' + label + '" data-i="' + i + '">' + svg + '</button>';
+  }
+  $('dlFlow').insertAdjacentHTML('beforeend', FLOWS.map(function(v, i){
+    return opt('data-flow', v, v, dropSVG(i), i);
+  }).join(''));
+  $('dlPain').innerHTML = PAIN_LEVELS.map(function(v, i){
+    return '<button type="button" class="dl-opt" data-pain="' + (i + 1) + '" role="radio" aria-checked="false"'
+      + ' data-on="false" aria-label="' + v + '" title="' + v + '" data-i="' + i + '">' + painSVG() + '</button>';
+  }).join('');
+  $('dlMood').insertAdjacentHTML('beforeend', MOODS.map(function(v, i){
+    return opt('data-mood', v, v, moodSVG(i), i);
+  }).join(''));
+  // 方向键在档位间移动（radiogroup 语义）
+  ['dlFlow', 'dlPain', 'dlMood'].forEach(function(id){
+    var list = $(id);
+    list.addEventListener('keydown', function(e){
+      var btns = list.querySelectorAll('.dl-opt');
+      var cur = Array.prototype.indexOf.call(btns, document.activeElement);
+      var next = -1;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (cur + 1) % btns.length;
+      else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (cur - 1 + btns.length) % btns.length;
+      else if(e.key === 'Home') next = 0;
+      else if(e.key === 'End') next = btns.length - 1;
+      if(next < 0) return;
+      e.preventDefault();
+      btns[next].click(); btns[next].focus();
+    });
+  });
+}
+function placeSegPill(list, idx){
+  var pill = list.querySelector('.dl-seg-pill');
+  if(!pill || idx < 0) return;
+  var btn = list.querySelectorAll('.dl-opt')[idx];
+  if(!btn) return;
+  pill.style.setProperty('--x', btn.offsetLeft + 'px');
+  pill.style.setProperty('--w', btn.offsetWidth + 'px');
+}
+function syncDayLogPills(){
+  var f = $('dlFlow'), m = $('dlMood');
+  placeSegPill(f, FLOWS.indexOf((state.days[logDate] || {}).flow || ''));
+  placeSegPill(m, MOODS.indexOf((state.days[logDate] || {}).mood || ''));
+}
 function renderDayLog(){
   var iso = logDate, today = todayISO();
   var rec = state.days[iso] || {};
@@ -2262,20 +2329,32 @@ function renderDayLog(){
   sw.classList.toggle('on', state2 === 'ended');
   sw.disabled = iso > today;
   $('dlPeriodLabel').textContent = state2 === 'notstarted' ? '大姨妈来了' : (state2 === 'ended' ? '本次已结束' : '大姨妈结束');
-  // 流量
-  $('dlFlow').innerHTML = FLOWS.map(function(v, i){
-    return '<button class="dl-opt' + (flow === v ? ' on' : '') + '" data-flow="' + v + '" title="' + v + '">' + dropSVG(i) + '</button>';
-  }).join('');
-  // 痛经：5 个闪电，点亮前 painLevel 个
-  $('dlPain').innerHTML = PAIN_LEVELS.map(function(v, i){
-    var lv = i + 1;
-    return '<button class="dl-opt' + (lv <= painLevel ? ' on' : '') + '" data-pain="' + lv + '" title="' + v + '">' + painSVG() + '</button>';
-  }).join('');
-  $('dlPainRow').dataset.level = painLevel;
-  // 心情
-  $('dlMood').innerHTML = MOODS.map(function(v, i){
-    return '<button class="dl-opt' + (mood === v ? ' on' : '') + '" data-mood="' + v + '" title="' + v + '">' + moodSVG(i) + '</button>';
-  }).join('');
+  // 流量：分段单选，滑块只改 --x/--w
+  var fIdx = FLOWS.indexOf(flow), fList = $('dlFlow'), fVal = $('dlFlowVal');
+  Array.prototype.forEach.call(fList.querySelectorAll('.dl-opt'), function(b, i){
+    b.setAttribute('aria-checked', i === fIdx ? 'true' : 'false');
+  });
+  fList.classList.toggle('has', fIdx >= 0);
+  fVal.textContent = fIdx >= 0 ? FLOWS[fIdx] : '未记录';
+  fVal.classList.toggle('has', fIdx >= 0);
+  placeSegPill(fList, fIdx);
+  // 痛经：累计点亮前 painLevel 个，当前档位文字直接显示等级
+  var pList = $('dlPain'), pVal = $('dlPainVal');
+  Array.prototype.forEach.call(pList.querySelectorAll('.dl-opt'), function(b, i){
+    b.dataset.on = i < painLevel ? 'true' : 'false';
+    b.setAttribute('aria-checked', i + 1 === painLevel ? 'true' : 'false');
+  });
+  pVal.textContent = painLevel ? PAIN_LEVELS[painLevel - 1] : '未记录';
+  pVal.classList.toggle('has', !!painLevel);
+  // 心情：分段单选，滑块只改 --x/--w
+  var mIdx = MOODS.indexOf(mood), mList = $('dlMood'), mVal = $('dlMoodVal');
+  Array.prototype.forEach.call(mList.querySelectorAll('.dl-opt'), function(b, i){
+    b.setAttribute('aria-checked', i === mIdx ? 'true' : 'false');
+  });
+  mList.classList.toggle('has', mIdx >= 0);
+  mVal.textContent = mIdx >= 0 ? MOODS[mIdx] : '未记录';
+  mVal.classList.toggle('has', mIdx >= 0);
+  placeSegPill(mList, mIdx);
   // 备注（仅在值变化时回填，避免输入时被重写打断光标）
   var ni = $('dlNote');
   if(ni.value !== note) ni.value = note;
@@ -3477,6 +3556,8 @@ function switchPage(name){
     t.classList.toggle('active', t.dataset.page === name);
   });
   moveTabIndicator();
+  // 页面变为可见后再按实际宽度定位分段滑块（隐藏时 offset 为 0）
+  if(name === 'calendar') requestAnimationFrame(syncDayLogPills);
   // 切到统计页时若数据已变，静默重绘（抑制图表动画重播，避免闪一下）
   if(name === 'stats' && statsDirty){
     var statsPage = $('page-stats');
@@ -3988,6 +4069,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
 });
 visitedPages[bootHome] = true; // 默认页加载即已入场，首次点 tab 不再重播动画
 currentPage = bootHome;
+initDayLogControls();
 buildChips();
 $('aiKey').value = state.ai.key;
 $('aiModel').value = state.ai.model;
@@ -4000,6 +4082,7 @@ renderAll();
 renderBulk();
 moveTabIndicator();
 window.addEventListener('resize', moveTabIndicator);
+window.addEventListener('resize', syncDayLogPills);
 window.addEventListener('resize', layoutBgImage);
 // app 从后台切回前台 = 一次新的打开：静默重绘今天页，贴士重新随机取一条
 document.addEventListener('visibilitychange', function(){
