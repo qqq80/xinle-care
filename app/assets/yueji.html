@@ -314,20 +314,17 @@ body.has-bg .cal-hero .cal-to-stats{text-shadow:none;background:rgba(255,255,255
 .dl-ico{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--pink-d)}
 .dl-ico svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .dl-label{font-size:14px;color:var(--ink);font-weight:600;min-width:0;flex:none}
-/* 上排：项目名 + 当前档位文字 */
-.dl-field{display:block;padding:13px 2px}
-.dl-field-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-.dl-name{display:flex;align-items:center;gap:8px;min-width:0}
+/* 记录项：项目名在左，5 格分段条在右，一行放下 */
+.dl-row.dl-field{gap:10px;padding:8px 2px}
+.dl-name{display:flex;align-items:center;gap:8px;min-width:0;flex:none}
 .dl-name .dl-ico{width:22px;height:22px}
 .dl-name .dl-ico svg{width:19px;height:19px}
-.dl-val{font-size:12px;font-weight:600;color:var(--ink3);background:var(--ui-surface-muted);padding:3px 10px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
-.dl-val.has{background:var(--ui-primary-soft);color:var(--pink-d)}
-/* 下排：5 个等宽胶囊；分段控件滑块只改 --x / --w，不重建 DOM */
-.dl-opts{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:100%;box-sizing:border-box;padding:3px;border-radius:15px;background:var(--ui-surface-muted)}
-.dl-seg-pill{position:absolute;top:3px;bottom:3px;left:0;width:var(--w,0px);transform:translateX(var(--x,0px));border-radius:12px;background:var(--ui-primary-grad);box-shadow:0 3px 9px rgba(var(--ui-primary-rgb),.2);opacity:0;pointer-events:none;transition:transform .42s var(--ease-spring),width .28s var(--ease-standard),opacity .2s}
+/* 5 个等宽胶囊；分段控件滑块只改 --x / --w，不重建 DOM */
+.dl-opts{position:relative;flex:1 1 auto;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;box-sizing:border-box;padding:3px;border-radius:11px;background:var(--ui-surface-muted)}
+.dl-seg-pill{position:absolute;top:3px;bottom:3px;left:0;width:var(--w,0px);transform:translateX(var(--x,0px));border-radius:8px;background:var(--ui-primary-grad);box-shadow:0 3px 9px rgba(var(--ui-primary-rgb),.2);opacity:0;pointer-events:none;transition:transform .42s var(--ease-spring),width .28s var(--ease-standard),opacity .2s}
 .dl-seg.has .dl-seg-pill{opacity:1}
-.dl-opt{position:relative;z-index:1;width:100%;height:38px;border:0;border-radius:12px;background:transparent;color:var(--ink3);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;line-height:1;transition:color .2s,background .2s,transform .2s}
-.dl-opt svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dl-opt{position:relative;z-index:1;width:100%;height:32px;border:0;border-radius:8px;background:transparent;color:var(--ink3);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;line-height:1;transition:color .2s,background .2s,transform .2s}
+.dl-opt svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .dl-opt:active{transform:scale(.9)}
 .dl-seg .dl-opt[aria-checked="true"]{color:var(--ui-primary-ink)}
 .dl-flow .dl-opt[aria-checked="true"] svg rect{fill:currentColor}
@@ -816,8 +813,6 @@ body::before,body::after{display:none!important}
 .dl-row{padding:12px 2px;border-top:1px solid var(--ui-line)}
 .dl-label{font-size:14px;font-weight:600}
 .dl-ico{color:var(--ui-primary)}
-.dl-val{color:var(--ui-ink-3);background:var(--ui-surface-muted)}
-.dl-val.has{background:var(--ui-primary-soft);color:var(--ui-primary-strong)}
 .dl-opts{background:var(--ui-surface-muted)}
 .dl-seg-pill{background:var(--ui-primary-grad);box-shadow:0 3px 9px rgba(var(--ui-primary-rgb),.2)}
 .dl-seg .dl-opt[aria-checked="true"]{color:var(--ui-primary-ink)}
@@ -962,9 +957,9 @@ body.bg-custom .page > .tiny{color:var(--ui-ink);background:rgba(255,255,255,var
 /* 日历记录卡：备注输入在透出壁纸时给一层柔白底，文字与占位符都加深，避免在杂色壁纸上糊掉 */
 body.bg-custom .dl-note-input{background:rgba(255,255,255,.62);border-radius:12px;padding:8px 11px;color:#151916}
 body.bg-custom .dl-note-input::placeholder{color:#2C3530;opacity:1}
-/* 记录卡档位胶囊与当前值也跟随卡片透明度与模糊，不再是不透明灰块 */
-body.bg-custom .dl-opts,body.bg-custom .dl-val{background:rgba(255,255,255,calc(var(--ui-card-alpha,.8) * .7));-webkit-backdrop-filter:blur(var(--ui-card-blur,0px));backdrop-filter:blur(var(--ui-card-blur,0px))}
-body.bg-custom .dl-val.has,body.bg-custom .dl-stars .dl-opt[data-on="true"]{background:rgba(var(--ui-primary-rgb),.16);color:var(--ui-primary-strong)}
+/* 记录卡分段条跟随卡片透明度与模糊，不再是不透明灰块 */
+body.bg-custom .dl-opts{background:rgba(255,255,255,calc(var(--ui-card-alpha,.8) * .7));-webkit-backdrop-filter:blur(var(--ui-card-blur,0px));backdrop-filter:blur(var(--ui-card-blur,0px))}
+body.bg-custom .dl-stars .dl-opt[data-on="true"]{background:rgba(var(--ui-primary-rgb),.16);color:var(--ui-primary-strong)}
 body.bg-custom .dl-stars .dl-opt[data-on="true"] svg path{fill:currentColor}
 /* 预设选中态：白间隙 + 玫红细环 */
 .bg-opt.on .bg-swatch{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ui-primary-accent),0 6px 14px rgba(0,0,0,.06);transform:none}
@@ -1150,8 +1145,8 @@ html[data-mode="dark"] body.bg-custom .card.bg-card{background:rgba(20,22,26,cal
 html[data-mode="dark"] body.bg-custom .page > .tiny{color:var(--ui-ink);background:rgba(20,22,26,var(--ui-card-alpha,.80))}
 html[data-mode="dark"] body.bg-custom .dl-note-input{background:rgba(255,255,255,.10);color:#F2F3F5}
 html[data-mode="dark"] body.bg-custom .dl-note-input::placeholder{color:#B8BEC6;opacity:1}
-html[data-mode="dark"] body.bg-custom .dl-opts,html[data-mode="dark"] body.bg-custom .dl-val{background:rgba(20,22,26,calc(var(--ui-card-alpha,.8) * .7))}
-html[data-mode="dark"] body.bg-custom .dl-val.has,html[data-mode="dark"] body.bg-custom .dl-stars .dl-opt[data-on="true"]{background:rgba(var(--ui-primary-rgb),.22);color:var(--ui-primary)}
+html[data-mode="dark"] body.bg-custom .dl-opts{background:rgba(20,22,26,calc(var(--ui-card-alpha,.8) * .7))}
+html[data-mode="dark"] body.bg-custom .dl-stars .dl-opt[data-on="true"]{background:rgba(var(--ui-primary-rgb),.22);color:var(--ui-primary)}
 html[data-mode="dark"] body.bg-custom .bg-tip{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.7)}
 
 /* Vela UI · theme-toggle：日月切换（滑块位移与图标旋转共用弹性曲线） */
@@ -1254,24 +1249,15 @@ html[data-mode="dark"] body.bg-custom .bg-tip{color:#fff;text-shadow:0 1px 14px 
           <button class="dl-sw" id="dlEnd" role="switch" aria-label="标记经期开始或结束"></button>
         </div>
         <div class="dl-row dl-field dl-flow" id="dlFlowRow">
-          <div class="dl-field-top">
-            <span class="dl-name"><span class="dl-ico"><svg viewBox="0 0 24 24"><path d="M12 2.5S5.5 10 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z"/></svg></span><span class="dl-label">流量</span></span>
-            <span class="dl-val" id="dlFlowVal">未记录</span>
-          </div>
+          <span class="dl-name"><span class="dl-ico"><svg viewBox="0 0 24 24"><path d="M12 2.5S5.5 10 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z"/></svg></span><span class="dl-label">流量</span></span>
           <div class="dl-opts dl-seg" id="dlFlow" role="radiogroup" aria-label="流量"><span class="dl-seg-pill" aria-hidden="true"></span></div>
         </div>
         <div class="dl-row dl-field dl-pain" id="dlPainRow">
-          <div class="dl-field-top">
-            <span class="dl-name"><span class="dl-ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><span class="dl-label">痛经</span></span>
-            <span class="dl-val" id="dlPainVal">未记录</span>
-          </div>
+          <span class="dl-name"><span class="dl-ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span><span class="dl-label">痛经</span></span>
           <div class="dl-opts dl-stars" id="dlPain" role="radiogroup" aria-label="痛经程度"></div>
         </div>
         <div class="dl-row dl-field dl-mood" id="dlMoodRow">
-          <div class="dl-field-top">
-            <span class="dl-name"><span class="dl-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><circle cx="9" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".6" fill="currentColor" stroke="none"/></svg></span><span class="dl-label">心情</span></span>
-            <span class="dl-val" id="dlMoodVal">未记录</span>
-          </div>
+          <span class="dl-name"><span class="dl-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><circle cx="9" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".6" fill="currentColor" stroke="none"/></svg></span><span class="dl-label">心情</span></span>
           <div class="dl-opts dl-seg" id="dlMood" role="radiogroup" aria-label="心情"><span class="dl-seg-pill" aria-hidden="true"></span></div>
         </div>
         <div class="dl-row dl-note-row">
@@ -2503,30 +2489,24 @@ function renderDayLog(){
   sw.disabled = iso > today;
   $('dlPeriodLabel').textContent = state2 === 'notstarted' ? '大姨妈来了' : (state2 === 'ended' ? '本次已结束' : '大姨妈结束');
   // 流量：分段单选，滑块只改 --x/--w
-  var fIdx = FLOWS.indexOf(flow), fList = $('dlFlow'), fVal = $('dlFlowVal');
+  var fIdx = FLOWS.indexOf(flow), fList = $('dlFlow');
   Array.prototype.forEach.call(fList.querySelectorAll('.dl-opt'), function(b, i){
     b.setAttribute('aria-checked', i === fIdx ? 'true' : 'false');
   });
   fList.classList.toggle('has', fIdx >= 0);
-  fVal.textContent = fIdx >= 0 ? FLOWS[fIdx] : '未记录';
-  fVal.classList.toggle('has', fIdx >= 0);
   placeSegPill(fList, fIdx);
-  // 痛经：累计点亮前 painLevel 个，当前档位文字直接显示等级
-  var pList = $('dlPain'), pVal = $('dlPainVal');
+  // 痛经：累计点亮前 painLevel 个
+  var pList = $('dlPain');
   Array.prototype.forEach.call(pList.querySelectorAll('.dl-opt'), function(b, i){
     b.dataset.on = i < painLevel ? 'true' : 'false';
     b.setAttribute('aria-checked', i + 1 === painLevel ? 'true' : 'false');
   });
-  pVal.textContent = painLevel ? PAIN_LEVELS[painLevel - 1] : '未记录';
-  pVal.classList.toggle('has', !!painLevel);
   // 心情：分段单选，滑块只改 --x/--w
-  var mIdx = MOODS.indexOf(mood), mList = $('dlMood'), mVal = $('dlMoodVal');
+  var mIdx = MOODS.indexOf(mood), mList = $('dlMood');
   Array.prototype.forEach.call(mList.querySelectorAll('.dl-opt'), function(b, i){
     b.setAttribute('aria-checked', i === mIdx ? 'true' : 'false');
   });
   mList.classList.toggle('has', mIdx >= 0);
-  mVal.textContent = mIdx >= 0 ? MOODS[mIdx] : '未记录';
-  mVal.classList.toggle('has', mIdx >= 0);
   placeSegPill(mList, mIdx);
   // 备注（仅在值变化时回填，避免输入时被重写打断光标）
   var ni = $('dlNote');
