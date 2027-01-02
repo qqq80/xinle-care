@@ -51,6 +51,7 @@ app/
   res/                   图标与资源
 keystore/                签名密钥（仅本地保存，不入库）
 tests/                   验证脚本
+docs/pitfalls.md         踩坑记录（改版、发版前对照）
 build.sh                 离线构建脚本（aapt2 / javac / d8 / zipalign / apksigner）
 ```
 
